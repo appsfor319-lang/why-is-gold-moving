@@ -2,7 +2,7 @@
   "source": "Automated multi-source market snapshot",
   "snapshot_type": "live_heuristic",
   "snapshot_date": "2026-11-28",
-  "updated_at": "2026-11-28T18:24:38.997Z",
+  "updated_at": "2026-11-28T23:53:39.122Z",
   "live": true,
   "engine": "XAUS gold spot + cross-market Yahoo data + headline keyword heuristic",
   "caveat": "Automated quote snapshot, not calibrated prediction or verified analyst consensus. Each market input includes its own timestamp and freshness; stale or timestamp-unverified inputs are excluded from the heuristic. Headline links are Google News RSS redirects, not verified original article URLs; publisher labels are feed attribution. Check timestamps and broker price before decisions.",
@@ -26,7 +26,7 @@
     3650
   ],
   "short_term_direction": "Bullish lean",
-  "short_term_confidence": "53% heuristic score (not statistical confidence)",
+  "short_term_confidence": "52% heuristic score (not statistical confidence)",
   "long_term_direction": "Not modeled",
   "summary": "Lean uses the latest verified gold quote, fresh cross-market inputs where available, and keyword counts from recent headlines. It is not an AI forecast or institutional consensus.",
   "range_usd": [
@@ -90,9 +90,9 @@
       "detail": "Excluded: stale or timestamp-unverified nominal yield"
     },
     {
-      "bias": "positive",
+      "bias": "mixed",
       "title": "Headline tone",
-      "detail": "4 positive / 3 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
+      "detail": "0 positive / 0 negative keyword hits from 0 headlines · headline sentiment is not causal evidence"
     }
   ],
   "analyst_consensus": {
@@ -108,8 +108,8 @@
       "high_5d": 3691,
       "low_5d": 3453.8,
       "source": "XAUS spot API",
-      "as_of": "2026-11-28T18:24:29.866Z",
-      "age_seconds": 9,
+      "as_of": "2026-11-28T23:53:07.221Z",
+      "age_seconds": 32,
       "freshness": "fresh"
     },
     "dxy": {
@@ -117,7 +117,7 @@
       "change_5d_pct": null,
       "source": "Yahoo Finance",
       "as_of": "2026-11-27T18:00:00.000Z",
-      "age_seconds": 87879,
+      "age_seconds": 107619,
       "freshness": "stale"
     },
     "silver": {
@@ -125,7 +125,7 @@
       "change_5d_pct": null,
       "source": "Yahoo Finance",
       "as_of": "2026-11-27T18:00:00.000Z",
-      "age_seconds": 87879,
+      "age_seconds": 107619,
       "freshness": "stale"
     },
     "us10y": {
@@ -133,7 +133,7 @@
       "change_5d_points": null,
       "source": "Yahoo Finance",
       "as_of": "2026-11-27T19:00:00.000Z",
-      "age_seconds": 84279,
+      "age_seconds": 104019,
       "freshness": "stale"
     },
     "oil": {
@@ -141,177 +141,16 @@
       "change_5d_pct": null,
       "source": "Yahoo Finance",
       "as_of": "2026-11-27T18:00:00.000Z",
-      "age_seconds": 87879,
+      "age_seconds": 107619,
       "freshness": "stale"
     },
     "real_yield_10y": null,
     "headline_sentiment": {
-      "positive": 4,
-      "negative": 3,
-      "net": 1
+      "positive": 0,
+      "negative": 0,
+      "net": 0
     },
-    "headlines": [
-      {
-        "title": "Gold Price Forecast: Why Gold Is Rising Despite a Strong Dollar; Can Prices Reach ₹1.50 Lakh in One Year? - theopenpress.in",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPdWtQSUxLdTVpQmtxR0s5Y0R4WEd6Nkh2Wk1xakVOcDk1SGdnT0wzdjN4dUdETlVyaW9ZbTQ5NC1DZkxSN3lSaGNKMGQzTVZ0SDd2Y1pjZTNoX1RTTHgxcFNFUmg5WERZZExqSi1PYTdoN2NXTFZIcF9EYlJWWlVaT2UwTFI5RWc?oc=5",
-        "published_at": "Sat, 28 Nov 2026 18:17:46 GMT",
-        "source": "theopenpress.in",
-        "publisher_home": "https://theopenpress.in",
-        "summary": ""
-      },
-      {
-        "title": "US Dollar Technical Outlook: DXY Hits 2026 High—Major Trend Resistance Puts Rally to the Test - StoneX",
-        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNRGVYWmExNnltN2M5bW9OVXM0cXl4RFAxVWlkYVFfZGFsQTZ4ckx1MEd3SDFvUnFTVERxMjU5MlluVlREQ0xSaFd3eGp2b24tQ1BSVGtzNkQyYkl0cTMzcHZFaWF3MGFKY05mdjgtYVp5cV9VZWVGS3F6ZjRqd1BEUTdXNlFEamZRQmozeXdQdWEta19FQWRneGo4S182XzNrN0taSTlDcEk1YzZqRExNY3RJUzJkTXY0QW9KQ1JXUWE1d3R5UGlKaHJ3ZFZEbWYxR1lFcEVGSQ?oc=5",
-        "published_at": "Sat, 28 Nov 2026 17:51:50 GMT",
-        "source": "StoneX",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Analysis: Is the XAU/USD Recovery Running Out of Steam? - StoneX",
-        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdjdyTGl3SFpDaW5YWmIxY2hmNTdqSWR1WGZTaDhPaWFCaGFzTlZIb2s3a3dhYWM1OERkdTRxM1lrM1hMTXA0QlBzMFFaNWxDRkVldEYwUjJxeDFhR0NHTkNGU25WT19lQzROR3NXcmo5Q3QxcUUzcThjUUpmMi1LSk42RGJIdWhZc1RZZjliYmM0NXVIWDdzNHZET0pmcXVEekxTVm9fTnhqUQ?oc=5",
-        "published_at": "Sat, 28 Nov 2026 17:51:37 GMT",
-        "source": "StoneX",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Rate Today: Check 22K and 24K Gold Prices in Mumbai, Delhi, Chennai, Kolkata and Other Cities - theopenpress.in",
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQc0JURlhwVnN2dHE5TTdqMmhKa2ZNZThSR1FodTVna2JVTmVZRXo3V0UyanMyWXhEXzJCX2l3TUs1ZVo3N2puQkwzTm1Cb2hBMGpZeVcxVGRKcUhSdDV5TXJxeVBhdlJyNGI5Z09SWW9GUFUwdUFtdnJLaWdsRDNRSTlfd2x2YUx0?oc=5",
-        "published_at": "Sat, 28 Nov 2026 17:46:23 GMT",
-        "source": "theopenpress.in",
-        "publisher_home": "https://theopenpress.in",
-        "summary": ""
-      },
-      {
-        "title": "Gold weekly outlook: XAU/USD finally finds support but overhead resistance looms - FOREX.com",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPN2p0dW1wQ1dnUkZsWjd2bnhfWmdOcVpMYkdfRVAxWUp4Mm16REY5U3ZRMGo5TmZVUjR5QUVxSnNjLW02RlVveVlOY19ZUFBWcUtxZHgyb2Q3ZHh4R3ZsMk42cUZOZUQ5a2VUeEQ3a2ZCODMtU3NidTZmcUFra0hodEwxa19kTHZ6R0FNTWlYMEJEYkw3b2t5X1JHcF9mZnRyeDdpN2xrbTlGS1o2dGotLUtNdXFCU0hOeXhGVks3bnjSAcwBQVVfeXFMUEpvbF9hcDRvQ1FtREU0MU5wNUJGQ0NXd0d0bzExd0ZHLUE4UXdfbUFNYmdMQ2xoeklCNnUtd3VkX3VVb1V3bjVvbmFIUUIyTE8tYXNydzN3SUxiR2JMSDduRVJ0WVJTSFVBU255ZVpCWWlleFNxcDdVeDNFbEhZQUY0cktERjlRR3BnUmZXeEpCUlNoOTNXWHNOVEJ1c2JwdXlLNnhVNjlTbTNEODkzU25pRXJ2dHNXaVo2dVExOTBZcnRMcnB3cEt5MUtQ?oc=5",
-        "published_at": "Sat, 28 Nov 2026 17:14:08 GMT",
-        "source": "FOREX.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Forecast: XAU/USD Breaks Multi-Year Uptrend in Worst Week Since March - StoneX",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOS0V0aXctMHhmVjRnZXFxRnZyVzRBMUxVUklISmhWTEEtNlk2RWYzbFcxd3kxOXpFUGJZNU15YlN1MkpPOXd4d1EtRVpfeHByTkVhOVNrcGROWnh6WEhWQ2xLSW53QXZVdXdialViRWl2WXFHcUxET1N6cDRkR0hHZnZXLVBJbndPSV9mbkhRZWtsN1ZLWUx0LWFWTkJRNXhwYndoeEZXVmN1MkI5NDNFbWk2QzJzU3VwMVdaLVV2QTd5Sk9hNGc?oc=5",
-        "published_at": "Sat, 28 Nov 2026 16:00:53 GMT",
-        "source": "StoneX",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold steadies as dollar regains ground, with Fed hawkishness keeping bullion below key averages - VT Markets",
-        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTjRfdklrTG1DTkgyS0pGdFUzTk9KdDFyN19UajVOektLUklLVEtDcjExUWNHLU1TQlB3VWpBNUFfVEQyczUzdHYtcWJSTVVHVi1LV1RjOXZsMHZJR20zbzFRcTExajZvZVU3ZWhBWjJOQTVTOE4wNmZZMEtaWU1CVERQZWRybTZJNjF2VVI2TmN5NGwxUkxKVkktWlFPNm9sOVBMdTZ5Ym9VRjloNTFDU1NGLWJOM1FBZ0hVMGYydFJhWTZPMnJXX2RURUI3cm8zVmRBb3BXQQ?oc=5",
-        "published_at": "Sat, 28 Nov 2026 15:11:15 GMT",
-        "source": "VT Markets",
-        "publisher_home": "https://www.vtmarkets.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold prices on November 28th: ​​Global gold prices record their first weekly gain after two weeks of decline, domestic gold prices surge sharply. - Vietnam.vn",
-        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTzhFaFV1Q2k5RGtMQXd2dDNYSjY5SGk1aFpXZmFjdDJxNVR0eUk5ZFF2aTNRVnMxSmZpWEg5NjFWeVY3N1o1ci1iY09pMDdoakhvY2FxTGRlUVd1VXVHOXZ2VnVGenBuYjVMcWstY2pFUFBuVlBjaklGc0x2c1hydVdXZ0cycldoVzVxTnY1RjhVaC01cEVQV1ZVTzhBT2ZyV2V2NHVLRDc5QW5UTEQteFFRMFpEY0JBWkk0X3lNdE5YeHpQbzdZSGNkS204QzQ?oc=5",
-        "published_at": "Sat, 28 Nov 2026 13:43:50 GMT",
-        "source": "Vietnam.vn",
-        "publisher_home": "https://www.vietnam.vn",
-        "summary": ""
-      },
-      {
-        "title": "From bonds to gold: UBS outlines how to build resilient portfolios for 2027 - Investing.com UK",
-        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTE5SWGJ1UGFMQ2tIS1N2SVRwcHNXR2JtSHpWWjFEVElYMTVFeHRJUzJSdzFpZTBGYVVHUEt3UXpMVHFMSU5JSGJLM1NuenRTbS1iM2dWZzZta3ptYzgzX1JqZkx5OFpyTHNzTm55dFV4MWhvUG45cXVQR0QwMTB4dFQtYzNfWEt3dXNiZDlPWjNySXZDM0hjS19ndXdER0RZcWZZU2Nyc2lHYk16N0ttZmpTVF91dUxXblRrLUtiZmppUDBrUWRFbw?oc=5",
-        "published_at": "Sat, 28 Nov 2026 12:22:00 GMT",
-        "source": "Investing.com UK",
-        "publisher_home": "https://uk.investing.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Futures Rebound as Nvidia News Lifts Markets - WSJ",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ1lDUDJKYnppMTFtNDdCYUoyWkVjdTBJYWpOaWY3OHFRUTMxT0VSUTR0UWN4SEFQVVZJUlhqNjU4OFlDeXdHZkh4ZUFFSTNzWXhEcWpRQ0h0eVk3Q1ZmU2I5OURqdnhEc1hlQmRDcGVVLXZ5YW8yTWQ4dWYwRHE4V0dLTGZhd0p2S3A1V0l6MUs4M3RXaFh0TlJDZUdQYkdPRWNoclFEMl9sY2JTQzNZcDJn?oc=5",
-        "published_at": "Sat, 28 Nov 2026 11:56:31 GMT",
-        "source": "WSJ",
-        "publisher_home": "https://www.wsj.com",
-        "summary": ""
-      },
-      {
-        "title": "BCA Research Identifies US Dollar Reversal as Key Condition for Renewed Gold Investment - Yahoo Finance UK",
-        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNXJoaFBTZEx6TEJVVWgyNjgwQTd5S3VyS0gzX2s0RzlSU2lCSEVibllGNjFpSHpsd1Y2N0QydGdtM29paHJ5Y0N1YXVDZG9rVFc0QTNyaTlyVmtBeEk4cTYtMl9FbjBjdE5LMTJYQzhfNnZqSnpqZmRnaTM4UEtZV1ZkZjZXZjdJSnc?oc=5",
-        "published_at": "Sat, 28 Nov 2026 11:40:00 GMT",
-        "source": "Yahoo Finance UK",
-        "publisher_home": "https://uk.finance.yahoo.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold, Silver Prices Fall in Pakistan as Global Rates Drop - ARYnews.tv",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPV1lMT0s0dmxXMmRMd3N4LVZ4a3J5RS14ZHZxX0wxRXZ1VC13SDR0WE5IRERkWnh6S01fcGRua0hVek5uVGt5TVJxdlpHZ1k5Y0pRMlQyTFdrRUZUcEdlaUZvS2cyYmJvS3Fkdmo2X3NUZjd5MGh2M1B0ZnNyS05aaVVybmFldlhjX2djeDUwSnJVVzBBZmc?oc=5",
-        "published_at": "Sat, 28 Nov 2026 09:39:05 GMT",
-        "source": "ARYnews.tv",
-        "publisher_home": "https://arynews.tv",
-        "summary": ""
-      },
-      {
-        "title": "Gold forecast: XAU/USD steadies as the dollar rally runs out of steam - StoneX",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaHhxMVhVRXJyNlJHcWh4bXJDWmFiS09ERG5vNEFaOVY1RWFvelV4YVg4Y3BkSDVISjNza0hzMmR0YldNZHlOVlQ4NXl3Q1dRSk96cWJkQ2o4X3JTdWZQcDVWNndKZFVQbm9aV2toSk5Za29sRGdOdENMc3hvZXN5ak9uMDFEM0hDVlJJRDdlYVpvRW1vU2FsYzRJYmljem8wT0lHTmVBYWtZYUVEUWVfTzBlOHRIeGc?oc=5",
-        "published_at": "Sat, 28 Nov 2026 09:22:52 GMT",
-        "source": "StoneX",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "Dubai gold rates edge lower after volatile week, 24K trades at Dh440.25 per gram - Travels Dubai",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMk1SWE9yZVA0YVlUYVpjTU9DdGtIWXQ5RlNlejdqRFRjN3I5UG4tWGZXLXBJZk5DMmJ0TVVhTkNDQnN5MkR6UzFEc0RPaTNWYUtob1dnRUxzUUp5bGpZSkpUeENWQWRzdmRtc2xjM19TdF9ZWXhveUNkOUQ3VzlYejFkYlExdE1lbVJCR3FHM0U0RTQwXzVvSWVGTUxCV1NtQ2NpQnFBeEdXUlk2aHZjVQ?oc=5",
-        "published_at": "Sat, 28 Nov 2026 08:43:00 GMT",
-        "source": "Travels Dubai",
-        "publisher_home": "https://www.travelsdubai.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold, GBP/USD Forecast: Two trades to watch - StoneX",
-        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOalh3MGtqbl9JYmxIWDc1MV9Yb0g2ZmhuVmhqeHc4WHZONjMxWVBYemVSR2VublNjREZnZzZLZDF3ZnFnWXp5enhmdXZRUGpULUE2THEwQjR0Wi05bXBCdFc5Rmp0WkNHV1d2bFl2U29oc09RcDdrU3ZEbDhDc1BiMXdubTFCNUpoNkRoRklJTU5WTlk?oc=5",
-        "published_at": "Sat, 28 Nov 2026 08:20:49 GMT",
-        "source": "StoneX",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold's 2027 Rebound Hinges on Fed Pivot as MCX Futures Climb Back Above ₹1.25 Lakh - BigGo Finance",
-        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zSGpNbENvTFdBN3oyY1IydW5Zb3JNRlYxQ0J5RlhqRnM4ay11c1oxcHIxUVAtbzNYQmYwNmgtd0dvM1hzdjRvWVJRQUloY2czX29lRlhfSlA0NWp6TGx6QndLZmMwQmRhWk5YdTdXYmk4eDdOZnc?oc=5",
-        "published_at": "Sat, 28 Nov 2026 08:05:00 GMT",
-        "source": "BigGo Finance",
-        "publisher_home": "https://finance.biggo.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Analysis: Why Does XAU/USD Keep Losing Ground? - FOREX.com",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNlhCYUlDbkM2Um9SQ0s2U0lfRzBnenlsYTlwcnRvWllrYU1SRUpPZE9mQjBsTzlCcTFQV3QzRW1SMXdOOHgwN2Y2NFpQX2w4dWQ4b0ZaTzYtSGRmR2Nac1A5RmdMMXpLb1pPYkdtNDhSOWJoODhRRXhuV0RrRkktbVd5LTdfT2N1MFFOZ1pJanBoUVN5VmNpTzVIQ1E?oc=5",
-        "published_at": "Sat, 28 Nov 2026 07:57:02 GMT",
-        "source": "FOREX.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold, silver prices stage stunning comeback after 15-month low: Can the rally sustain? Key levels, trading strategy - Livemint",
-        "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPWVU2UWxHMlRLbzkyeGxEVWxPNWhSN3NmcmpzcDhRbFVKUng3aW1aOGNSRTU4c1VMblQzV2lnRE93a19wbHFobFFYRG1COW53ekM4Z0VUa0JNQWZRUzJaWEVVam1fQUQ2ckNucUdzM0lpVFo3OGZRLWluY2pvNnlPa1ZETWJTUGEzUDFMZkNVSUw1dnZ5RlRKRlZEYmc3U2I5dU9odXdJVWdRbTRqXzk5UWhOaHl2NmthYy1JWU9FX0lnZXlHVk1VUXlzbkFKYUtMX2xuVXhTdllaRmlYbkh0V2swaFhiSVdSN091LVF4TEFfcGdSZ1ZIb2c0ZVo1YTJ1anpSTjBsQXRGOU9HTVHSAZMCQVVfeXFMT0o1bVZIWFVKcWRKMXU1TXNybVZTb2psTUlPNXQ0Y1JIekxsMHhEU184LThPekEzTW11SVVya3ZBSVA5NTZyZ2FBQW5JMFl0NGFXTGNSSmlzZjBVd25YcDV3SlZqcEd6Y2RYY05lS2hzak51V19GNHpkV0g0MVhFamVtZ09mQ2RGQk0tR1laQzRKQkxVQ1F1QTZ2RzhtLXJONlZqdzZmUFFQRzM4QVlWYklHVUdUdEQ4NFpNOHVsNVZIY0doVWZuSFZ2dkVDcDFXcTFnb09ZV3RwSWN1NzdlZUg0RGdnekxkcTBqcDJVelY2bXBtR3JTLUM5c2ZqVzdRajNMbHljSE1UTXdMYU9tN0VkTzA?oc=5",
-        "published_at": "Sat, 28 Nov 2026 07:50:03 GMT",
-        "source": "Livemint",
-        "publisher_home": "https://www.livemint.com",
-        "summary": ""
-      },
-      {
-        "title": "Outlook On Gold For 1H 2027: Will The Shine Return - BusinessToday Malaysia",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdTlxVjBVdEJMTEhLdFdETGdMQmNDWUctS1p0NkNxWG1aZlcwUUV5LTQzYjBPU1BiNm9jWDRhLTZWQWhDZWpDVGtaTzlreEpNcl9vMEdaOG9XdEVnNS1telBVOTZOZUxxN0U4RFV1T25sM3pRazNLNzh2bDdmRDgwTXRqZENramo0OVZfdWVJbmFacXhTRzZFY0JR?oc=5",
-        "published_at": "Sat, 28 Nov 2026 07:39:50 GMT",
-        "source": "BusinessToday Malaysia",
-        "publisher_home": "https://www.businesstoday.com.my",
-        "summary": ""
-      },
-      {
-        "title": "Gold stages 3.9% weekly recovery after worst decline in eight months - Businessamlive",
-        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWE55T3VnMEY3N051R1ViMVoxd2dFY0plN1BTSmJnYTljN0xTRzluOW5CQXJwTzlWbHZkMnRzX0luZERDaC15WXItTGdUZHJ3MzgxRUtsWTlvbTFBRm9LTmVmZEZsR0ZzbkdPRGtMSXM3NXM3R3BwQzZjSW1YOWFnZDRoUTduMEFuTHRqMU1rNFFFdDdORUxjaTVfaw?oc=5",
-        "published_at": "Sat, 28 Nov 2026 07:37:34 GMT",
-        "source": "Businessamlive",
-        "publisher_home": "https://businessamlive.com",
-        "summary": ""
-      }
-    ]
+    "headlines": []
   },
   "sources": [
     {
@@ -330,5 +169,8 @@
       "url": "https://news.google.com/"
     }
   ],
-  "errors": []
+  "errors": [
+    "News feed: RSS HTTP 503",
+    "News feed: RSS HTTP 503"
+  ]
 }
