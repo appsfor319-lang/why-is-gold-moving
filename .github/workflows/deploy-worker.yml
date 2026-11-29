@@ -128,8 +128,14 @@ jobs:
               if (invalidNews.length) throw new Error("A headline lacks an original-publisher link, source or publication timestamp");
               const stale = Object.entries(body.market).filter(([, value]) => value && (value.stale === true || value.freshness === "stale")).map(([name]) => name);
               if (stale.length && !/stale|excluded/i.test(briefingText)) throw new Error("Stale market readings are not clearly excluded from the briefing");
-              const missingSourceTimestamps = body.sources.filter(source => ["ok", "stale"].includes(source.status) && !source.timestamp).map(source => source.name);
+              const missingSourceTimestamps = body.sources.filter(source => ["ok", "stale"].includes(source.status) && !source.timestamp && source.name !== "Economic calendar").map(source => source.name);
               if (missingSourceTimestamps.length) throw new Error("Source status is missing a timestamp: " + missingSourceTimestamps.join(", "));
+              const calendarSource = body.sources.find(source => source.name === "Economic calendar");
+              if (!calendarSource) throw new Error("Economic calendar source status is missing");
+              if (!["source_updated_at", "unavailable"].includes(calendarSource.timestamp_type)) throw new Error("Economic calendar timestamp type is missing or invalid");
+              if (calendarSource.timestamp_type === "source_updated_at" && !calendarSource.timestamp) throw new Error("Economic calendar says it has a source update timestamp but none is present");
+              if (calendarSource.timestamp_type === "unavailable" && calendarSource.timestamp) throw new Error("Economic calendar incorrectly uses a release date as its source timestamp");
+              if (body.calendar.length && calendarSource.next_event_date !== body.calendar[0].datetime) throw new Error("Calendar next_event_date is not the first chronologically sorted release");
               const publishers = [...new Set(body.news.map(item => item.source))];
               const staleLabel = value => "STALE · " + (value?.timestamp ? String(value.timestamp).slice(0, 10) : "timestamp unavailable");
               const missingChange = value => value?.value != null ? "CHANGE MISSING" : "—";

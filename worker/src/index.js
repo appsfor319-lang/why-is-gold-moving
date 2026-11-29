@@ -87,7 +87,7 @@ async function economicCalendar(env){
       Object.entries({from:start,to:end,country:"US",impact:"high,medium",tz:"America/New_York",limit:"250"}).forEach(([k,v])=>u.searchParams.set(k,v));
       const d=await get(u,{"X-API-Key":env.FINANCE_CALENDAR_API_KEY});
       if(!Array.isArray(d.events))throw Error("Finance Calendar returned an unexpected response");
-      const rows=d.events.filter(x=>/CPI|consumer price|employment situation|nonfarm|payroll|personal income and outlays|PCE|federal reserve|FOMC|GDP|producer price/i.test((x.name||"")+" "+(x.title||""))).map(x=>({datetime:x.release_at_utc||x.time_utc||x.date,event:x.title||x.name||x.series_name,country:x.country||"US",impact:x.impact||"HIGH",actual:x.actual??null,forecast:x.consensus??(Array.isArray(x.forecasts)?x.forecasts.map(v=>v.value+" "+v.measure).join(" / "):null),surprise:surpriseValue(x.actual,x.consensus),previous:x.prior??null,source:x.source_name||"Finance Calendar",source_url:x.source_url||x.url||"https://www.financecalendar.com/",updated_at:x.updated_at||null,release_status:x.status||null,period:x.period||null,all_day:x.all_day===true})).filter(x=>x.datetime).slice(0,80);
+      const rows=d.events.filter(x=>/CPI|consumer price|employment situation|nonfarm|payroll|personal income and outlays|PCE|federal reserve|FOMC|GDP|producer price/i.test((x.name||"")+" "+(x.title||""))).map(x=>({datetime:x.release_at_utc||x.time_utc||x.date,event:x.title||x.name||x.series_name,country:x.country||"US",impact:x.impact||"HIGH",actual:x.actual??null,forecast:x.consensus??(Array.isArray(x.forecasts)?x.forecasts.map(v=>v.value+" "+v.measure).join(" / "):null),surprise:surpriseValue(x.actual,x.consensus),previous:x.prior??null,source:x.source_name||"Finance Calendar",source_url:x.source_url||x.url||"https://www.financecalendar.com/",updated_at:x.updated_at||null,release_status:x.status||null,period:x.period||null,all_day:x.all_day===true})).filter(x=>x.datetime).sort((a,b)=>Date.parse(a.datetime)-Date.parse(b.datetime)).slice(0,80);
       if(cache)await cache.put(cacheKey,new Response(JSON.stringify(rows),{headers:{"content-type":"application/json","cache-control":"public, max-age=21600"}}));
       return rows;
     }catch(e){console.error("Finance Calendar failed; using FRED release dates:",e.message)}
@@ -579,6 +579,7 @@ async function terminalData(env){
     return{name,status,timestamp:timestamp||null,freshness,error:error||null,...extra};
   };
   const statusFor=(status,data)=>status==='ok'&&(data?.stale||data?.freshness==='stale')?'stale':status==='ok'&&data?.freshness==='unknown'?'unknown':status;
+  const calendarSourceTimestamp=(cal.data||[]).map(x=>x.updated_at).filter(x=>x&&Number.isFinite(Date.parse(x))).sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1)||null;
   const sources=[
     sourceEntry('Gold spot',statusFor(g.status,market.gold),market.gold,g.error),
     sourceEntry('Silver spot',statusFor(s.status,market.silver),market.silver,s.error),
@@ -586,7 +587,7 @@ async function terminalData(env){
     sourceEntry('US 10Y',statusFor(y.status,market.yield),market.yield,y.error),
     sourceEntry('WTI oil · FRED daily',statusFor(o.status,market.oil),market.oil,o.error),
     sourceEntry('Gold newsdesk',n.status==='ok'&&!news.length?'empty':n.status,news[0]||null,n.error,news.length?'current':'no headlines'),
-    sourceEntry('Economic calendar',cal.status==='ok'&&(!Array.isArray(cal.data)||!cal.data.length)?'empty':cal.status,cal.data,cal.error,cal.data?.length?'release schedule':'no matching releases',{next_event_date:cal.data?.[0]?.datetime||null}),
+    sourceEntry('Economic calendar',cal.status==='ok'&&(!Array.isArray(cal.data)||!cal.data.length)?'empty':cal.status,cal.data,cal.error,calendarSourceTimestamp?'source timestamp supplied':'timestamp unavailable',{next_event_date:cal.data?.[0]?.datetime||null,timestamp:calendarSourceTimestamp,timestamp_type:calendarSourceTimestamp?'source_updated_at':'unavailable',freshness:calendarSourceTimestamp?'source timestamp supplied; freshness not independently verified':'timestamp unavailable'}),
     sourceEntry('CFTC gold futures positioning',statusFor(cot.status,cot.data),cot.data,cot.error),
     sourceEntry('World Gold Council ETF flows',statusFor(wgc.status,wgc.data),wgc.data,wgc.error),
     sourceEntry('Gemini AI analysis',briefing.ai_status==='ok'?'ok':'fallback',briefing,briefing.ai_error),
