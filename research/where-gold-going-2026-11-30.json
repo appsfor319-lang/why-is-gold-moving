@@ -1,0 +1,837 @@
+{
+  "updated_at": "2026-11-30T09:08:40Z",
+  "review_timestamp": "2026-11-30T09:08:40Z",
+  "snapshot_label": "Source-checked research · Monday 30 Nov 2026 · market open · quote 09:02 UTC",
+  "price_reference": {
+    "low": 3654,
+    "high": 3654,
+    "spot": 3654,
+    "currency": "USD per troy ounce",
+    "quote_source": "Kitco live spot bid reference",
+    "quote_time_utc": "2026-11-30T09:02:00Z",
+    "quote_time_algeria": "2026-11-30T10:02:00+01:00",
+    "retrieved_at_utc": "2026-11-30T09:08:40Z",
+    "market_status": "Open · Monday 30 Nov; London session underway, New York not yet open at review time. Indicative spot, not the user's broker executable price.",
+    "futures": {
+      "contract": "COMEX December 2026 gold futures",
+      "price": 3660.1,
+      "quote_time_utc": "2026-11-30T07:28:00Z",
+      "source": "Reuters",
+      "note": "Earlier quote; contract/spot basis and timestamp differ."
+    },
+    "secondary_quotes": [
+      {
+        "source": "XAU Meter · median of 1 broker feed",
+        "price": 3651.89,
+        "quote_time_utc": "2026-11-30T08:30:00Z",
+        "status": "Timestamped; one-feed median, indicative"
+      },
+      {
+        "source": "Reuters spot report",
+        "price": 3661.37,
+        "quote_time_utc": "2026-11-30T07:28:00Z",
+        "status": "Earlier Monday reference"
+      },
+      {
+        "source": "FXEmpire spot reference",
+        "price": 3659.36,
+        "quote_time_utc": "2026-11-30T06:50:00Z",
+        "status": "Earlier Monday reference"
+      },
+      {
+        "source": "TradingView XAUUSD symbol page",
+        "price": 3667.031,
+        "quote_time_utc": null,
+        "status": "Timestamp not exposed; excluded from current-price decision"
+      }
+    ],
+    "cross_feed_range": {
+      "low": 3651.89,
+      "high": 3661.37,
+      "note": "Timestamped Monday references from XAU Meter, Reuters and FXEmpire, not a same-time consolidated quote. Latest Kitco is $3,654.00; differences are timing/provider basis."
+    },
+    "session_range": {
+      "source": "Kitco live page",
+      "low": 3645.7,
+      "high": 3703.7,
+      "updated_at": "2026-11-30T09:02:00Z",
+      "note": "Kitco range conflicts with XAU Meter's session window ($3,610.86–$3,666.71 at 08:30 UTC). Session definitions/provider data differ; do not combine."
+    },
+    "note": "Latest timestamped quote is Kitco $3,654.00 at 09:02 UTC (10:02 Algeria), about 6 minutes old at review. Reuters $3,661.37 at 07:28 UTC, FXEmpire $3,659.36 at 06:50 UTC and XAU Meter $3,651.89 at 08:30 UTC are earlier feed-specific references. COMEX Dec futures $3,660.10 at 07:28 UTC. No OANDA broker executable quote or tick/order-flow feed independently verified."
+  },
+  "bias": "Intraday and 1–5 sessions: neutral-to-cautious bearish below $3,690–$3,706 supply; relief bounce remains intact above $3,590–$3,632. Medium-term downtrend; structural long-term case constructive but conditional.",
+  "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Intraday uses indicative spot and cross-feed levels, not OANDA execution or order-flow.",
+  "bottom_line": "Monday gold is open near $3,654 at 09:02 UTC. It rebounded from $3,426.35 but failed to sustain the early move toward $3,700–$3,705; current price is near a disputed daily pivot ($3,653.2 on one source versus $3,632.3 on two others). The dollar is near a 20-month high and a Dec 9 Fed 25bp hike is described as a near certainty, keeping rallies vulnerable. Intraday: watch $3,632–$3,650 support; a loss opens $3,610–$3,625 then $3,594/$3,590. Reclaim $3,683–$3,692 and accept above $3,705 opens $3,728/$3,760. Short swing remains cautious below $3,705. No probabilities or live order-flow claims.",
+  "drivers": [
+    {
+      "name": "Dollar and Fed repricing",
+      "bias": "negative",
+      "detail": "Reuters DXY 104.19 (+0.14%) near a 20-month high; quarter-point Dec 9 Fed hike described as near certainty. FXEmpire later placed DXY near 104.20. Strong USD/rate expectations increase gold's opportunity cost.",
+      "source_url": "https://www.reuters.com/world/africa/dollar-hovers-near-20-month-high-ai-rally-hawkish-fed-bets-2026-11-30/",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "Gold rebound, but rejection near $3,700",
+      "bias": "mixed / tactical positive",
+      "detail": "Reuters 07:28 UTC reference $3,661.37 spot and $3,660.10 December futures; gold was down about 5.5% in November and on track for a third monthly decline. Recovery is not confirmed trend change.",
+      "source_url": "https://www.reuters.com/world/india/gold-poised-third-monthly-decline-focus-shifts-us-jobs-data-2026-11-30/",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "Employment and Fed catalysts",
+      "bias": "negative if strong / positive if softer",
+      "detail": "JOLTS and ISM Manufacturing Tuesday, ADP Wednesday, ISM Services Thursday and November payrolls Friday. Softer data could reduce hike urgency; stronger data reinforce USD/yields.",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "Nominal and real yields",
+      "bias": "negative / data stale",
+      "detail": "Latest automated snapshot nominal 10Y 4.936% dated 27 Nov 19:00 UTC; latest real 10Y 2.79% dated 24 Nov. Neither is a fresh Monday quote.",
+      "source_url": "https://fred.stlouisfed.org/series/DFII10",
+      "published": "Nominal 2026-11-27; real 2026-11-24"
+    },
+    {
+      "name": "Silver and precious metals",
+      "bias": "mixed",
+      "detail": "Silver reported near $44.36 Monday, but quote timestamp not exposed; not used as synchronous confirmation. Reuters says silver and platinum are also on track for a third monthly decline.",
+      "source_url": "https://www.reuters.com/world/india/gold-poised-third-monthly-decline-focus-shifts-us-jobs-data-2026-11-30/",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "Oil and Middle East risk",
+      "bias": "mixed",
+      "detail": "Reuters 07:27 UTC: Brent Jan $96.37, WTI $83.90; both headed for about -19% in November despite Monday rebound. Strait incidents and attacks add risk premium, but exports/supply concerns limit rally. Oil can support safe-haven gold while raising inflation/rate risk.",
+      "source_url": "https://www.reuters.com/business/energy/oil-heads-first-monthly-loss-five-middle-east-exports-2026-11-30/",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "ETF flows",
+      "bias": "negative near-term / mixed by period",
+      "detail": "WGC weekly through 20 Nov: -$2.15bn and holdings -20.4t to 4,247.7t; Reuters says largest weekly outflow since late June. October monthly flows were +$2.7bn and holdings +19t to 4,275t. Different periods.",
+      "source_url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11",
+      "published": "Weekly to 2026-11-20; monthly Oct"
+    },
+    {
+      "name": "Central-bank demand",
+      "bias": "positive structural",
+      "detail": "WGC Q3 central-bank purchases 321t (+42% y/y), 675t YTD. China added ~26t in October and continued monthly buying. Structural support, not intraday timing.",
+      "source_url": "https://www.gold.org/news-and-events/press-releases/central-bank-buying-and-etf-inflows-support-gold-demand-q3",
+      "published": "2026-11-03"
+    },
+    {
+      "name": "Technical structure",
+      "bias": "negative higher-timeframe / mixed short-term",
+      "detail": "Daily and 4H structure remains down; price below 20D/50D/200D averages, RSI reported near 36–38. Rebound has lifted price above some short averages, but not reclaimed 20D near $3,704 or major lower-high structure.",
+      "source_url": "https://vexoda.com/en/analysis/xauusd",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "Fresh source review",
+      "bias": "neutral",
+      "detail": "No authenticated original X posts or reliable live order-flow data found. TradingView ideas disagree around $3,650–$3,700; individual pages blocked, so summaries are listing snippets.",
+      "source_url": "https://www.tradingview.com/symbols/XAUUSD/ideas/?sort=recent&video=yes",
+      "published": "2026-11-30"
+    }
+  ],
+  "levels": [
+    {
+      "label": "Current spot reference",
+      "price": 3654,
+      "note": "Kitco bid reference at 09:02 UTC; indicative, broker may differ."
+    },
+    {
+      "label": "Intraday decision area",
+      "price": 3650,
+      "note": "$3,650–$3,660; XAU Meter 08:30 quote and community pullback zone."
+    },
+    {
+      "label": "Daily pivot · source A",
+      "price": 3653.2,
+      "note": "XAUUSD Global pivot from 27 Nov OHLC; close to current spot."
+    },
+    {
+      "label": "Daily pivot · source B",
+      "price": 3632.31,
+      "note": "FXEmpire/Vexoda from different prior-session OHLC; do not average pivots."
+    },
+    {
+      "label": "Near support",
+      "price": 3636,
+      "note": "$3,632–$3,640 technical references and current pullback plans."
+    },
+    {
+      "label": "Lower intraday support",
+      "price": 3618,
+      "note": "$3,610–$3,625 area; XAU Meter session low $3,610.86 at 08:30, but range windows differ."
+    },
+    {
+      "label": "First breakdown support",
+      "price": 3594,
+      "note": "XAUUSD Global S1 $3,594.1; Vexoda S1 $3,579.21 is separate calculation."
+    },
+    {
+      "label": "Key swing support",
+      "price": 3590,
+      "note": "StoneX weekend support; holding preserves relief-bounce structure."
+    },
+    {
+      "label": "Secondary support",
+      "price": 3578.21,
+      "note": "FXEmpire/Vexoda prior-session S1; feed/session-dependent."
+    },
+    {
+      "label": "Lower reaction band",
+      "price": 3560,
+      "note": "$3,550–$3,565 previous reaction area."
+    },
+    {
+      "label": "Psychological support",
+      "price": 3500,
+      "note": "Round number and former resistance; StoneX flags $3,400–$3,500 higher-timeframe support."
+    },
+    {
+      "label": "Major swing low",
+      "price": 3426.35,
+      "note": "Reuters-reported 25 Nov low; loss invalidates current rebound structure."
+    },
+    {
+      "label": "Near supply",
+      "price": 3687,
+      "note": "$3,682–$3,692 reaction/supply zone on Vexoda and current TradingView ideas."
+    },
+    {
+      "label": "R1 / upper resistance",
+      "price": 3706,
+      "note": "FXEmpire $3,705.91 and Vexoda $3,706.98; Kitco high $3,703.70, range-window differences."
+    },
+    {
+      "label": "Next upside reference",
+      "price": 3728,
+      "note": "XAUUSD Global R1 $3,727.7 from a different prior-session calculation."
+    },
+    {
+      "label": "Upside extension",
+      "price": 3760,
+      "note": "Vexoda R2 $3,760.08; only after sustained acceptance above $3,705."
+    },
+    {
+      "label": "Major overhead supply",
+      "price": 3843,
+      "note": "$3,832–$3,852 zone; not near-term absent confirmed recovery."
+    },
+    {
+      "label": "Structural trend-change reference",
+      "price": 4148,
+      "note": "StoneX says a break of recent local high $4,148 is needed to end lower-high/lower-low pattern."
+    }
+  ],
+  "paths": [
+    {
+      "name": "Base · pivot/range retest",
+      "trigger": "Fails to sustain $3,683–$3,692 and remains below $3,705; tests $3,632–$3,650 support.",
+      "target": "$3,632–$3,650 first; if lost $3,610–$3,625 then $3,594/$3,590.",
+      "invalidation": "Acceptance above $3,705 and follow-through through $3,728 weakens stall/retest."
+    },
+    {
+      "name": "Bear continuation",
+      "trigger": "Acceptance below $3,632, then failure to reclaim $3,610–$3,625; stronger confirmation below $3,590.",
+      "target": "$3,594/$3,590, then $3,578–$3,565, $3,550–$3,500; major $3,426.35.",
+      "invalidation": "Reclaim $3,683–$3,692 and sustain above $3,705; stronger invalidation above $3,760."
+    },
+    {
+      "name": "Bull recovery",
+      "trigger": "Hold $3,632–$3,650, reclaim $3,683–$3,692 and accept above $3,705.",
+      "target": "$3,728 then $3,760; extension $3,835–$3,852 if momentum and macro permit.",
+      "invalidation": "Lose $3,632 and fail to recover $3,610–$3,625; decisive loss of $3,590 cancels recovery."
+    }
+  ],
+  "professional_views": [
+    {
+      "source": "Reuters · Monday market report",
+      "view": "Near-term pressure: spot $3,661.37 at 07:28 UTC and Dec futures $3,660.10; gold down about 5.5% in November, stronger dollar and expected Fed tightening. Jobs data are next catalyst.",
+      "horizon": "Intraday / short swing",
+      "url": "https://www.reuters.com/world/india/gold-poised-third-monthly-decline-focus-shifts-us-jobs-data-2026-11-30/",
+      "published": "Nov 30 · quote 07:28 UTC",
+      "short_term_bias": "Cautious / bearish under USD/rates",
+      "long_term_bias": "Not the focus"
+    },
+    {
+      "source": "Reuters · long-term outlook",
+      "view": "Central-bank buying, geopolitical and currency concerns support longer term, but rebound expected slow/uneven. Sellers may sell rallies; buyers in Asia/Europe accumulate dips. $5,000 return is delayed/conditional, not near-term.",
+      "horizon": "Medium / long",
+      "url": "https://www.reuters.com/world/india/golds-bullish-outlook-remains-bright-rebound-likely-be-slow-2026-11-30/",
+      "published": "Nov 30 · 03:39 UTC",
+      "short_term_bias": "Cautious",
+      "long_term_bias": "Constructive but slow"
+    },
+    {
+      "source": "FXEmpire · James Hyerczyk",
+      "view": "Friday reversal low near $3,426.80 supports countertrend recovery; break above $3,689.87 turns minor trend up. Strong dollar/yields leave rallies vulnerable. Prior-session pivot $3,631.80, S1 $3,578.21, R1 $3,705.91.",
+      "horizon": "Intraday / short swing",
+      "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-price-forecast-rebound-faces-3689-87-test-as-dollar-holds-firm-1648310",
+      "published": "Nov 30 · updated 00:40 UTC",
+      "short_term_bias": "Conditional recovery",
+      "long_term_bias": "Not stated"
+    },
+    {
+      "source": "FXEmpire · dollar outlook",
+      "view": "DXY near 104.20, close to 20-month highs; a 25bp Dec 9 Fed hike described as near certainty. USD is a headwind unless data softens or momentum breaks.",
+      "horizon": "Short swing / macro",
+      "url": "https://www.fxempire.com/forecasts/article/us-dollar-price-forecast-dxy-eyes-104-40-near-20-month-high-as-eur-usd-gbp-usd-slip-1648394",
+      "published": "Nov 30 · updated 07:03 UTC",
+      "short_term_bias": "Negative for gold",
+      "long_term_bias": "Not stated"
+    },
+    {
+      "source": "StoneX · Fawad Razaqzada weekend outlook",
+      "view": "Rebound may be an oversold bounce; only tentatively bullish while $3,590 holds. Resistance $3,835–$3,870, $3,942/$4,000; $4,148 local high needed to break lower-high structure.",
+      "horizon": "1–5 sessions / weeks",
+      "url": "https://www.stonex.com/en-gb/news-and-analysis/gold-weekly-outlook-xau-usd-finally-finds-support-but-overhead-resistance-looms/",
+      "published": "Nov 28 · 17:00, timezone not exposed",
+      "short_term_bias": "Tentatively bullish if support holds; cautious",
+      "long_term_bias": "Trend reversal not confirmed"
+    },
+    {
+      "source": "WSJ · OCBC view",
+      "view": "Rebound uneven; elevated real yields and strong dollar constrain gains. OCBC cited $3,400–$3,500 support, stronger $3,250, medium-term positive and $4,500 end-2027 target. Secondary reporting.",
+      "horizon": "Medium / long",
+      "url": "https://www.wsj.com/finance/commodities-futures/golds-rebound-likely-to-remain-uneven-7e11b5f6",
+      "published": "Nov 30 · exact time not exposed",
+      "short_term_bias": "Cautious",
+      "long_term_bias": "Positive medium-term"
+    },
+    {
+      "source": "Kitco News · weekly survey",
+      "view": "15 analysts: 40% bullish (6), 33% bearish (5), 27% neutral (4). Main Street: 43% bearish (68), 36% bullish (57), 21% neutral (34), 159 votes. Poll, not consensus.",
+      "horizon": "Next week",
+      "url": "https://www.kitco.com/news/article/2026-11-27/wall-streets-bullish-bets-tick-higher-after-gold-bounces-back-above-3600",
+      "published": "Nov 27; updated Nov 28",
+      "short_term_bias": "Analyst poll slight bullish; retail slight bearish",
+      "long_term_bias": "Not stated"
+    },
+    {
+      "source": "Goldman Sachs · dated forecast revision",
+      "view": "Reported Nov 6 cut end-2026 to $4,150 and end-2027 to $4,800. Structural constructive but near-term caution; dated target, not current consensus.",
+      "horizon": "Year-end 2026 / 2027",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/goldman-lowers-end-gold-price-081423381.html",
+      "published": "Nov 6, 2026",
+      "short_term_bias": "Cautious",
+      "long_term_bias": "Constructive, revised lower"
+    },
+    {
+      "source": "World Gold Council · Q3 demand",
+      "view": "Official-sector buying 321t in Q3 (+42% y/y), 675t YTD. Structural evidence only.",
+      "horizon": "Months / years",
+      "url": "https://www.gold.org/news-and-events/press-releases/central-bank-buying-and-etf-inflows-support-gold-demand-q3",
+      "published": "Nov 3, 2026",
+      "short_term_bias": "Not stated",
+      "long_term_bias": "Supportive"
+    }
+  ],
+  "community_views": [
+    {
+      "source": "TradingView · Sophia_BenFx · XAUUSD / GOLD",
+      "view": "Bullish recovery idea after rebound; target resistance $3,695–$3,719. Individual chart page blocked; snippet only.",
+      "label": "Community · conditional bullish",
+      "url": "https://www.tradingview.com/chart/XAUUSD/mXCIjytg-XAUUSD-GOLD/",
+      "published": "Listing checked Nov 30; publication time not exposed",
+      "visible_engagement": "Raw listing counters 9 / 3 / 3; labels not exposed"
+    },
+    {
+      "source": "TradingView · TGSignals · XAUUSD 4H: Gold Stays Bearish – 2 Sell Zones",
+      "view": "Bearish continuation; sell zones $3,592–$3,607 and $3,628–$3,643; target $3,400. Snippet only.",
+      "label": "Community · bearish",
+      "url": "https://www.tradingview.com/chart/XAUUSD/OWntDvLL-XAUUSD-4H-Gold-Stays-Bearish-2-Sell-Zones-2-000-Pips/",
+      "published": "Listing checked Nov 30; date not exposed",
+      "visible_engagement": "Raw counters 4 / 1 / 0; labels not exposed"
+    },
+    {
+      "source": "TradingView · Artist_Official · Bullish continuation after support retest",
+      "view": "Conditional bullish: defend $3,620–$3,630, then retest $3,690–$3,700 supply. Snippet only.",
+      "label": "Community · conditional bullish",
+      "url": "https://www.tradingview.com/chart/XAUUSD/yr5hxLlA-XAUUSD-BULLISH-CONTINUATION-AFTER-SUPPORT-RETEST/",
+      "published": "Listing checked Nov 30; date not exposed",
+      "visible_engagement": "Raw counter 0; labels not exposed"
+    },
+    {
+      "source": "TradingView · TGSignals · Gold Weekly: NFP week sell zones",
+      "view": "Bearish weekly plan; sell zones $3,668–$3,684 and $3,712–$3,730, target $3,430. Community plan.",
+      "label": "Community · bearish",
+      "url": "https://www.tradingview.com/chart/XAUUSD/gNaiOYRx-Gold-Weekly-NFP-Week-2-Sell-Zones-2-460-Pips/",
+      "published": "Listing checked Nov 30; date not exposed",
+      "visible_engagement": "Raw counters 8 / 6; labels not exposed"
+    },
+    {
+      "source": "TradingView · Leo_WarRoom · Liquidity sweep at 3604 before 3744?",
+      "view": "Bullish conditional: expects sweep near $3,604 then possible move to $3,744 over 48h; author sees recovery structure.",
+      "label": "Community · bullish conditional",
+      "url": "https://www.tradingview.com/chart/XAUUSD/PBEwi8Xl-XAU-USD-Liquidity-Sweep-at-3604-Before-Breaking-Out-to-3744/",
+      "published": "Listing checked Nov 30; date not exposed",
+      "visible_engagement": "Raw counters 3 / 9; labels not exposed"
+    },
+    {
+      "source": "TradingView · Rohan_analyst · rejection near 3682–3692",
+      "view": "Bearish short-term structure; rejection at $3,682–$3,692 supply; price around $3,661 in listing.",
+      "label": "Community · bearish near supply",
+      "url": "https://www.tradingview.com/chart/XAUUSD/XIXES5Zh-XAUUSD-GOLD/",
+      "published": "Listing checked Nov 30; date not exposed",
+      "visible_engagement": "Raw counter 1; labels not exposed"
+    },
+    {
+      "source": "TradingView · Alissa_Janine · Retest demand before breakout",
+      "view": "Bullish recovery after $3,440; price struggles near $3,662 and resistance $3,670–$3,690. Conditional on demand retest.",
+      "label": "Community · conditional bullish",
+      "url": "https://www.tradingview.com/chart/XAUUSD/Ly5gzW8Z-Will-Gold-Retest-Demand-Before-Its-Next-Bullish-Breakout/",
+      "published": "Listing checked Nov 30; date not exposed",
+      "visible_engagement": "Raw counters 1 / 2; labels not exposed"
+    }
+  ],
+  "positioning": "CFTC futures-only positions as of 17 Nov, released 20 Nov: Managed Money net long 102,942 (121,994 long / 19,052 short), down 9,399 w/w; legacy non-commercial net long 166,132, down 23,975; commercial net short 193,750; open interest 407,834. Nov 24 report scheduled later today at 20:30 UTC / 21:30 Algeria, not yet published. WGC weekly ETF data through 20 Nov: -$2.15bn and holdings -20.4t to 4,247.7t; October monthly flows +$2.7bn, holdings 4,275t. Q3 CB purchases 321t (+42% y/y), 675t YTD; China +~26t Oct. Delayed data only; no live whale/order-flow claims.",
+  "sources": [
+    {
+      "name": "Kitco · live spot gold quote",
+      "url": "https://www.kitco.com/charts/gold",
+      "published": "Nov 30 · page updated 04:02 ET / 09:02 UTC",
+      "attribution": "Kitco",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Fresh · timestamped spot bid $3,654; indicative"
+    },
+    {
+      "name": "XAU Meter · broker quote",
+      "url": "https://xaumeter.com/xauusd",
+      "published": "Nov 30 · 08:30 UTC",
+      "attribution": "XAU Meter · 1 broker-feed median",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Fresh at capture · $3,651.89; session window differs"
+    },
+    {
+      "name": "Reuters · Monday gold and futures quote",
+      "url": "https://www.reuters.com/world/india/gold-poised-third-monthly-decline-focus-shifts-us-jobs-data-2026-11-30/",
+      "published": "Nov 30 · quote 07:28 GMT",
+      "attribution": "Sukanya Mitra / Reuters",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Earlier quote · spot $3,661.37, Dec futures $3,660.10"
+    },
+    {
+      "name": "Reuters · Dollar near 20-month high",
+      "url": "https://www.reuters.com/world/africa/dollar-hovers-near-20-month-high-ai-rally-hawkish-fed-bets-2026-11-30/",
+      "published": "Nov 30 · 01:44 UTC",
+      "attribution": "Kevin Buckland and Stefano Rebaudo / Reuters",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "DXY 104.19, +0.14%; hike near certainty"
+    },
+    {
+      "name": "Reuters · Oil and Middle East exports",
+      "url": "https://www.reuters.com/business/energy/oil-heads-first-monthly-loss-five-middle-east-exports-2026-11-30/",
+      "published": "Nov 30 · quote 07:27 GMT",
+      "attribution": "Mohi Narayan and Florence Tan / Reuters",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Brent $96.37, WTI $83.90; monthly decline ~19%"
+    },
+    {
+      "name": "Reuters · long-term gold outlook",
+      "url": "https://www.reuters.com/world/india/golds-bullish-outlook-remains-bright-rebound-likely-be-slow-2026-11-30/",
+      "published": "Nov 30 · 03:39 UTC",
+      "attribution": "Ashitha Shivaprasad / Reuters",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Fresh · long-term constructive but rebound slow/uneven"
+    },
+    {
+      "name": "FXEmpire · Gold rebound faces $3,689.87",
+      "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-price-forecast-rebound-faces-3689-87-test-as-dollar-holds-firm-1648310",
+      "published": "Nov 30 · updated 00:40 UTC; quote 06:50 UTC",
+      "attribution": "James Hyerczyk / FXEmpire",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Pivot 3631.80, S1 3578.21, R1 3705.91"
+    },
+    {
+      "name": "FXEmpire · DXY near 104.40",
+      "url": "https://www.fxempire.com/forecasts/article/us-dollar-price-forecast-dxy-eyes-104-40-near-20-month-high-as-eur-usd-gbp-usd-slip-1648394",
+      "published": "Nov 30 · updated 07:03 UTC",
+      "attribution": "Arslan Ali / FXEmpire",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "DXY ~104.20; Dec hike near certainty"
+    },
+    {
+      "name": "FXEmpire · China buying and $3,697 test",
+      "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-china-keeps-buying-can-gold-clear-3697-1648389",
+      "published": "Nov 30 · today",
+      "attribution": "FXEmpire",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Technical threshold $3,697"
+    },
+    {
+      "name": "Vexoda · daily XAUUSD levels",
+      "url": "https://vexoda.com/en/analysis/xauusd",
+      "published": "Nov 30 · based on Nov 27",
+      "attribution": "Vexoda automated analysis",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Pivot 3632.31, R1 3706.98, S1 3579.21, RSI 38"
+    },
+    {
+      "name": "XAUUSD Global · Monday pivots and ADR",
+      "url": "https://www.xauusdglobal.com/xauusd-analysis/2026-11-30/",
+      "published": "Nov 30 · 00:48 UTC",
+      "attribution": "XAUUSD Global · COMEX-derived",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Pivot 3653.2; range window differs from other feeds"
+    },
+    {
+      "name": "GoldSignals · RSI and technical levels",
+      "url": "https://www.goldsignals.co/gold-technical-analysis-30-november-2026/",
+      "published": "Nov 30 · time not exposed",
+      "attribution": "GoldSignals.co analysis team",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "RSI 35.6; pivot 3668; SMA20 3704.41"
+    },
+    {
+      "name": "StoneX · weekly outlook",
+      "url": "https://www.stonex.com/en-gb/news-and-analysis/gold-weekly-outlook-xau-usd-finally-finds-support-but-overhead-resistance-looms/",
+      "published": "Nov 28 · 17:00, timezone not exposed",
+      "attribution": "Fawad Razaqzada / StoneX",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Tentative upside while 3590 holds; recovery not confirmed"
+    },
+    {
+      "name": "WSJ · OCBC view",
+      "url": "https://www.wsj.com/finance/commodities-futures/golds-rebound-likely-to-remain-uneven-7e11b5f6",
+      "published": "Nov 30 · time not exposed",
+      "attribution": "WSJ reporting OCBC strategist",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Medium-term positive; near-term yield/USD headwind; dated targets"
+    },
+    {
+      "name": "Reuters · Friday rebound and short covering",
+      "url": "https://www.reuters.com/world/india/gold-rebounds-one-year-low-ai-jitters-ease-2026-11-27/",
+      "published": "Nov 27 · updated later",
+      "attribution": "Reuters",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Context · short covering, not trend confirmation"
+    },
+    {
+      "name": "Reuters · inflation/Fed catalyst",
+      "url": "https://www.reuters.com/world/india/gold-ticks-lower-ahead-us-inflation-data-2026-11-25/",
+      "published": "Nov 25",
+      "attribution": "Pablo Sinha / Reuters",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Hawkish Fed/inflation context"
+    },
+    {
+      "name": "US Treasury · nominal yield curve",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve",
+      "published": "Nov 27 observation",
+      "attribution": "US Treasury",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Stale · 10Y 4.936%"
+    },
+    {
+      "name": "FRED · 10-year TIPS real yield",
+      "url": "https://fred.stlouisfed.org/series/DFII10",
+      "published": "Nov 24 observation · 2.79%",
+      "attribution": "Federal Reserve Board via FRED",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Stale · no newer verified observation"
+    },
+    {
+      "name": "CFTC · futures-only COT",
+      "url": "https://www.cftc.gov/dea/futures/deacmxlf.htm",
+      "published": "Positions Nov 17; released Nov 20",
+      "attribution": "US CFTC",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Latest official report visible; weekly lag"
+    },
+    {
+      "name": "CFTC · disaggregated COT",
+      "url": "https://www.cftc.gov/dea/futures/other_lf.htm",
+      "published": "Positions Nov 17; released Nov 20",
+      "attribution": "US CFTC",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Managed Money net long 102,942; next report later today"
+    },
+    {
+      "name": "Meaterm · CFTC Managed Money cross-check",
+      "url": "https://meaterm.com/cot/gold",
+      "published": "Nov 17 positions; release schedule Nov 20",
+      "attribution": "Meaterm based on CFTC public data",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Secondary arithmetic cross-check"
+    },
+    {
+      "name": "TraderInput · holiday COT calendar",
+      "url": "https://traderinput.com/terminal/cot/?m=088691",
+      "published": "Schedule checked Nov 30",
+      "attribution": "TraderInput",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Secondary schedule · Nov 24 report expected 20:30 UTC"
+    },
+    {
+      "name": "WGC weekly ETF flows · secondary report",
+      "url": "https://www.informistmedia.com/CommodityWire/65381/Global-gold-ETFs-see-net-outflows-of-2-15-billion-in-week-to-Friday-says-WGC",
+      "published": "Nov 25 · week ending Nov 20",
+      "attribution": "Informist citing WGC",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Latest weekly · -$2.15bn, holdings -20.4t"
+    },
+    {
+      "name": "World Gold Council · October ETF flows",
+      "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11",
+      "published": "Nov 5 · October",
+      "attribution": "World Gold Council",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Official monthly · +$2.7bn; holdings +19t to 4275t"
+    },
+    {
+      "name": "World Gold Council · Q3 central-bank demand",
+      "url": "https://www.gold.org/news-and-events/press-releases/central-bank-buying-and-etf-inflows-support-gold-demand-q3",
+      "published": "Nov 3",
+      "attribution": "World Gold Council",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "321t Q3 (+42% y/y); 675t YTD"
+    },
+    {
+      "name": "World Gold Council · China October buying",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/11/china-gold-market-update-robust-demand-october",
+      "published": "Nov 17",
+      "attribution": "Ray Jia / WGC",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "China +~26t Oct; monthly buying streak"
+    },
+    {
+      "name": "Reuters · WGC investment-demand outlook",
+      "url": "https://www.reuters.com/world/china/wgc-lowers-outlook-gold-investment-demand-growth-bar-buying-slows-2026-11-03/",
+      "published": "Nov 3",
+      "attribution": "Reuters",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "WGC reduced investment-demand growth outlook"
+    },
+    {
+      "name": "TradingView · recent XAUUSD ideas listing",
+      "url": "https://www.tradingview.com/symbols/XAUUSD/ideas/?sort=recent&video=yes",
+      "published": "Listing checked Nov 30",
+      "attribution": "TradingView community",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Individual pages blocked; exact links and raw counters retained in community cards"
+    },
+    {
+      "name": "BLS · JOLTS release schedule",
+      "url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "published": "Checked Nov 30; due Dec 1 10:00 ET",
+      "attribution": "US BLS",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Official upcoming release"
+    },
+    {
+      "name": "BLS · November Employment Situation",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "published": "Checked Nov 30; due Dec 4 08:30 ET",
+      "attribution": "US BLS",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Official upcoming release"
+    },
+    {
+      "name": "ADP · monthly NER calendar",
+      "url": "https://adpemploymentreport.com/",
+      "published": "Checked Nov 30; November report due Dec 2",
+      "attribution": "ADP Research / Stanford Digital Economy Lab",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Official calendar · 08:15 ET / 13:15 UTC"
+    },
+    {
+      "name": "ISM · PMI release dates",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar",
+      "published": "Checked Nov 30",
+      "attribution": "Institute for Supply Management",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Official · Manufacturing Dec 1, Services Dec 3 10:00 ET"
+    },
+    {
+      "name": "Federal Reserve · FOMC calendar",
+      "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+      "published": "Checked Nov 30; meeting Dec 8–9",
+      "attribution": "Federal Reserve Board",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Official upcoming meeting"
+    },
+    {
+      "name": "BLS · November CPI schedule",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "published": "Checked Nov 30; due Dec 10 08:30 ET",
+      "attribution": "US BLS",
+      "retrieved_at": "2026-11-30T09:08:40Z",
+      "status": "Official upcoming release"
+    }
+  ],
+  "limitations": "Review 30 Nov 2026 09:08 UTC / 10:08 Algeria. Kitco spot $3,654 at 09:02 UTC is fresh (~6 minutes) but indicative, not OANDA executable; Reuters/XAU Meter/FXEmpire earlier quotes differ several dollars. Session ranges conflict between Kitco and XAU Meter because of feed/session windows; pivots differ ($3,653.2 vs $3,632.31) and are shown separately, not averaged. DXY last reported 104.19 at 01:44 UTC; nominal 10Y 4.936% from Nov 27 and real 2.79% from Nov 24 are stale. CFTC positions Nov17; Nov24 report expected later today 20:30 UTC. WGC weekly ETF data through Nov20; October monthly and Q3 CB data older. TradingView listing snippets accessible but individual pages blocked; dates and raw counter labels not consistently exposed, so no popularity/independence claim. No authenticated original X posts. No live DOM/heatmap/whale flow or 5m broker feed. No probabilities. Mechanical snapshot last updated 03:44:01 UTC (~324.6min old), price $3,689.90 and stale cross-market inputs; left untouched. Browser audit at 08:21 UTC failed because zero timestamped live-news cards rendered; empty feed state was disclosed, but live-news data gap remains.",
+  "horizon_outlook": [
+    {
+      "horizon": "Intraday · Monday session",
+      "bias": "Neutral-to-cautious bearish below $3,690–$3,706; price near pivot",
+      "view": "Spot $3,654 at 09:02 UTC after rejection from early $3,700 area. London is underway. No verified OANDA 5m execution/volume/orderflow. Daily pivots disagree by feed/session.",
+      "trigger": "Hold $3,632–$3,650 and reclaim $3,683–$3,692; acceptance above $3,705 strengthens recovery. Break below $3,632 then fail to reclaim $3,610–$3,625 strengthens downside.",
+      "target": "Downside $3,610–$3,625 then $3,594/$3,590; upside $3,705 then $3,728/$3,760.",
+      "invalidation": "Bearish lean invalidated by sustained acceptance above $3,705–$3,728; bullish recovery invalidated by loss of $3,632 then $3,590."
+    },
+    {
+      "horizon": "Swing · 1–5 sessions",
+      "bias": "Neutral-to-cautious; slight downside while below $3,705",
+      "view": "Friday's bounce and Monday recovery are tactical; DXY near 20-month high, Dec 9 hike expected and data-heavy week keep rallies vulnerable. $3,590–$3,632 is main support shelf.",
+      "trigger": "Reclaim $3,705/$3,728 to extend; break/accept below $3,590 to resume downside.",
+      "target": "Range $3,590–$3,705; bull $3,760 then $3,835–$3,852; bear $3,550–$3,500 then $3,426.35.",
+      "invalidation": "Acceptance above $3,835–$3,852 challenges cautious view; break below $3,426.35 invalidates current rebound."
+    },
+    {
+      "horizon": "Medium · several weeks",
+      "bias": "Cautious bearish correction until higher-high structure returns",
+      "view": "Gold remains below 20/50/200-day averages; weak RSI and lower highs conflict with central-bank demand. December jobs, CPI and Fed decision can reset USD/real yields.",
+      "trigger": "Sustained close above $3,835–$3,852 then $4,148 with lower USD/real yields improves recovery; hawkish repricing and loss of $3,426.35 reinforces downside.",
+      "target": "No calibrated medium-term target. $3,500/$3,426 downside; $3,942/$4,000 then $4,148 resistance references only.",
+      "invalidation": "Confirmed higher-high structure plus lower real yields and DXY weakness challenges cautious view."
+    },
+    {
+      "horizon": "Long term · months",
+      "bias": "Constructive but conditional; recovery likely uneven",
+      "view": "Official-sector demand, geopolitical/fiscal/currency concerns support structural thesis, but higher real yields, ETF outflows and lower-high structure delay recovery. Bank targets are dated and dispersed.",
+      "trigger": "Persistent central-bank buying, ETF inflows, real yields/DXY easing and technical trend confirmation.",
+      "target": "Dated forecasts: Goldman $4,150 end-2026/$4,800 end-2027 (Nov6); OCBC $4,500 end-2027 (WSJ Nov30); Reuters discussion of $5,000 return as conditional. Not consensus/model output.",
+      "invalidation": "Persistently higher real yields/dollar, sustained ETF outflows and break of $3,426 challenge structural support."
+    }
+  ],
+  "positioning_data": {
+    "report_date": "CFTC futures-only positions as of Nov 17, 2026",
+    "release_date": "Nov 20, 2026",
+    "source": "CFTC COMEX Gold futures-only legacy and disaggregated COT",
+    "noncommercial_long": 210051,
+    "noncommercial_short": 43919,
+    "noncommercial_net": 166132,
+    "noncommercial_change": -23975,
+    "commercial_long": 77005,
+    "commercial_short": 270755,
+    "commercial_net": -193750,
+    "managed_money_long": 121994,
+    "managed_money_short": 19052,
+    "managed_money_net": 102942,
+    "managed_money_change": -9399,
+    "open_interest": 407834,
+    "next_report_status": "Nov 24 positions report scheduled Mon Nov 30, 15:30 ET / 20:30 UTC / 21:30 Algeria; not yet published at review.",
+    "next_report_due_at": "2026-11-30T20:30:00Z",
+    "note": "Speculators remain net long but have reduced exposure; delayed weekly positioning, not live order flow.",
+    "wgc_weekly": {
+      "week_ending": "2026-11-20",
+      "net_flows_usd": -2150000000,
+      "holdings_change_tonnes": -20.4,
+      "holdings_tonnes": 4247.7,
+      "source": "WGC weekly data reported by Informist/Reuters"
+    },
+    "wgc_monthly": {
+      "month": "2026-10",
+      "net_flows_usd": 2700000000,
+      "holdings_change_tonnes": 19,
+      "holdings_tonnes": 4275,
+      "source": "WGC October report published Nov 5"
+    },
+    "central_bank_q3": {
+      "tonnes": 321,
+      "year_over_year_change_pct": 42,
+      "ytd_tonnes": 675,
+      "source": "World Gold Council Q3 2026"
+    },
+    "china_october": {
+      "tonnes": 26,
+      "official_holdings_tonnes": 2435,
+      "consecutive_months_of_increases": 24,
+      "source": "World Gold Council November 17, 2026"
+    }
+  },
+  "x_social": {
+    "status": "No authenticated original posts included",
+    "checked_at": "2026-11-30T09:08:40Z",
+    "reason": "Search/access did not produce original accessible X posts with confirmed identity/affiliation, exact permalink and timestamp. No social sentiment inferred."
+  },
+  "social_posts": [],
+  "short_term_bias": "Neutral-to-cautious bearish below $3,690–$3,706; support $3,632–$3,650 then $3,610–$3,625/$3,590",
+  "short_term_summary": "Monday market open. Spot reference $3,654 at 09:02 UTC after an early push toward $3,700 and pullback. Dollar near 20-month high and Dec Fed hike expected; relief bounce is not a confirmed reversal. Pivot/support calculations disagree, so watch $3,632–$3,650 versus $3,683–$3,706.",
+  "short_term_target": "Downside $3,610–$3,625 then $3,594/$3,590; upside only after $3,683–$3,706 acceptance toward $3,728/$3,760.",
+  "short_term_confidence": "Qualitative low-to-moderate; no calibrated probability",
+  "long_term_bias": "Constructive but conditional; slow/uneven recovery",
+  "long_term_summary": "Central-bank demand and geopolitical/fiscal/currency concerns support months-long demand, but elevated real yields, strong dollar, weekly ETF outflows and lower-high structure constrain. Goldman, OCBC and Reuters targets are dated and dispersed; not consensus.",
+  "long_term_confidence": "Qualitative low; no calibrated model",
+  "live_snapshot_status": {
+    "updated_at": "2026-11-30T03:44:01.566Z",
+    "source_as_of": "2026-11-30T03:43:53.014Z",
+    "price_usd_oz": 3689.899902,
+    "source": "XAUS spot API",
+    "freshness_at_capture": "fresh · 9 seconds old at capture",
+    "age_at_deep_review_minutes": 324.6,
+    "status": "Stale for 15-minute cadence; latest successful refresh 03:44 UTC (~5h24 old). $3,689.90 snapshot is not current verified $3,654 spot; nominal 10Y input stale.",
+    "last_successful_workflow_run": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46348876607",
+    "latest_pages_build": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46348896716",
+    "latest_browser_audit": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46380981054",
+    "note": "Mechanical 15-minute snapshot remains separate and untouched. Schedule appears to have missed refreshes after 03:44 UTC. Latest audit failed only the timestamped live-news-card check; empty-feed state is disclosed, but news data gap remains."
+  },
+  "upcoming_catalysts": [
+    {
+      "event": "CFTC COT · positions as of Nov 24",
+      "date": "2026-11-30",
+      "time_utc": "20:30",
+      "time_algeria": "21:30",
+      "importance": "Medium",
+      "why": "Holiday-delayed weekly positioning; check whether Managed Money net long reduced further.",
+      "url": "https://www.cftc.gov/dea/futures/other_lf.htm"
+    },
+    {
+      "event": "ISM Manufacturing PMI (Nov) and JOLTS job openings (Oct)",
+      "date": "2026-12-01",
+      "time_utc": "15:00",
+      "time_algeria": "16:00",
+      "importance": "High",
+      "why": "Manufacturing and labor demand may shift USD/yields and December hike expectations.",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar"
+    },
+    {
+      "event": "ADP National Employment Report (Nov)",
+      "date": "2026-12-02",
+      "time_utc": "13:15",
+      "time_algeria": "14:15",
+      "importance": "High",
+      "why": "Private employment early read ahead of Friday payrolls; separate survey from BLS.",
+      "url": "https://adpemploymentreport.com/"
+    },
+    {
+      "event": "ISM Services PMI (Nov)",
+      "date": "2026-12-03",
+      "time_utc": "15:00",
+      "time_algeria": "16:00",
+      "importance": "High",
+      "why": "Services activity/prices may move USD and rate expectations.",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar"
+    },
+    {
+      "event": "US Employment Situation / November payrolls",
+      "date": "2026-12-04",
+      "time_utc": "13:30",
+      "time_algeria": "14:30",
+      "importance": "Very high",
+      "why": "Main labor catalyst before the Fed; softer data may ease hike expectations, strong data reinforce them.",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+    },
+    {
+      "event": "FOMC meeting and rate decision",
+      "date": "2026-12-08/09",
+      "time_utc": "19:00 decision (scheduled)",
+      "time_algeria": "20:00",
+      "importance": "Very high",
+      "why": "Rate decision and press conference; market expects 25bp hike, guidance matters.",
+      "url": "https://www.federalreserve.gov/monetarypolicy.htm"
+    },
+    {
+      "event": "US CPI (Nov)",
+      "date": "2026-12-10",
+      "time_utc": "13:30",
+      "time_algeria": "14:30",
+      "importance": "Very high",
+      "why": "Inflation confirmation after Fed; may reset real yields and USD.",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    }
+  ]
+}
