@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-11-30T09:10:00Z",
-  "review_timestamp": "2026-11-30T09:10:00Z",
-  "snapshot_label": "Source-checked research · Monday 30 Nov 2026 · market open · quote 09:10 UTC",
+  "updated_at": "2026-11-30T09:25:00Z",
+  "review_timestamp": "2026-11-30T09:25:00Z",
+  "snapshot_label": "Source-checked research · Monday 30 Nov 2026 · open · Kitco quote 09:15 UTC",
   "price_reference": {
-    "low": 3654.77,
-    "high": 3654.77,
-    "spot": 3654.77,
+    "low": 3652.5,
+    "high": 3652.5,
+    "spot": 3652.5,
     "currency": "USD per troy ounce",
-    "quote_source": "XAU Meter · AMarkets ECN demo feed (one broker; indicative, not licensed benchmark)",
-    "quote_time_utc": "2026-11-30T09:10:00Z",
-    "quote_time_algeria": "2026-11-30T10:10:00+01:00",
-    "retrieved_at_utc": "2026-11-30T09:10:00Z",
+    "quote_source": "Kitco live spot bid",
+    "quote_time_utc": "2026-11-30T09:15:00Z",
+    "quote_time_algeria": "2026-11-30T10:15:00+01:00",
+    "retrieved_at_utc": "2026-11-30T09:25:00Z",
     "market_status": "Open · Monday 30 Nov; London session underway, New York not yet open at review time. Indicative spot, not the user's broker executable price.",
     "futures": {
       "contract": "COMEX December 2026 gold futures",
@@ -21,10 +21,16 @@
     },
     "secondary_quotes": [
       {
-        "source": "Kitco live spot bid",
-        "price": 3654,
-        "quote_time_utc": "2026-11-30T09:02:00Z",
-        "status": "Earlier same-session quote; cross-check"
+        "source": "Kitco live spot ask",
+        "price": 3654.5,
+        "quote_time_utc": "2026-11-30T09:15:00Z",
+        "status": "Same-page bid/ask cross-check"
+      },
+      {
+        "source": "XAU Meter · AMarkets ECN demo mid",
+        "price": 3654.77,
+        "quote_time_utc": "2026-11-30T09:10:00Z",
+        "status": "Close cross-check; one demo broker feed"
       },
       {
         "source": "Reuters spot report",
@@ -39,36 +45,50 @@
         "status": "Earlier Monday reference"
       },
       {
-        "source": "TradingView XAUUSD symbol page",
-        "price": 3667.031,
-        "quote_time_utc": null,
-        "status": "Timestamp not exposed; excluded"
+        "source": "XAUS spot API (mechanical snapshot)",
+        "price": 3684.4,
+        "quote_time_utc": "2026-11-30T09:23:25Z",
+        "status": "Fresh timestamp but anomalous +$31.90 vs Kitco bid; excluded as outlier pending source reconciliation"
+      },
+      {
+        "source": "COMEX December 2026 futures",
+        "price": 3660.1,
+        "quote_time_utc": "2026-11-30T07:28:00Z",
+        "status": "Earlier futures quote; not spot"
       }
     ],
     "cross_feed_range": {
-      "low": 3654,
+      "low": 3652.5,
       "high": 3661.37,
-      "note": "Timestamped Monday references from XAU Meter, Kitco and Reuters; not a same-time consolidated quote. Latest XAU Meter $3,654.77 at 09:10 UTC."
+      "note": "Comparable timestamped spot references: Kitco bid $3,652.50 at 09:15 UTC, XAU Meter mid $3,654.77 at 09:10, Reuters $3,661.37 at 07:28. Excludes XAUS API $3,684.40 as a fresh-timestamp outlier; not a consolidated quote."
     },
     "session_range": {
-      "source": "XAU Meter · 1 broker-feed median",
+      "source": "XAU Meter · 1 AMarkets ECN demo feed",
       "low": 3610.86,
       "high": 3666.71,
       "open": 3612.76,
       "typical_day_range": 110.77,
       "updated_at": "2026-11-30T09:10:00Z",
-      "note": "Session from 18:00 New York. Kitco showed a different range ($3,645.70–$3,703.70); likely differing window/provider, not combined."
+      "note": "Trading day from 18:00 New York. Kitco reports $3,645.70–$3,703.70 for a different range window; do not combine."
     },
-    "note": "Latest timestamped quote XAU Meter $3,654.77 at 09:10 UTC / 10:10 Algeria, from one AMarkets ECN demo feed. Kitco $3,654.00 at 09:02 UTC is a close cross-check. Reuters $3,661.37 at 07:28 UTC and FXEmpire $3,659.36 at 06:50 UTC are earlier. December futures $3,660.10 at 07:28 UTC. XAU Meter session range $3,610.86–$3,666.71 from 18:00 NY; Kitco reports $3,645.70–$3,703.70 for a different window, so ranges are not combined. No OANDA executable quote or order flow verified."
+    "note": "Latest timestamped Kitco spot bid $3,652.50 at 09:15 UTC / 10:15 Algeria, ask $3,654.50. XAU Meter one-demo-feed mid $3,654.77 at 09:10 UTC agrees closely. Reuters $3,661.37 at 07:28 and FXEmpire $3,659.36 at 06:50 are earlier. XAUS mechanical API $3,684.40 at 09:23 is fresh by timestamp but ~$31.90 above Kitco; excluded as an outlier. December futures $3,660.10 at 07:28. Session ranges differ. No OANDA executable quote or orderflow verified.",
+    "feed_discrepancy": {
+      "source": "XAUS mechanical snapshot",
+      "price": 3684.4,
+      "quote_time_utc": "2026-11-30T09:23:25Z",
+      "difference_vs_kitco_bid": 31.9,
+      "difference_vs_xaumeter": 29.63,
+      "status": "Outlier. Snapshot timestamp is fresh, but price disagrees by about 0.85% with Kitco/XAU Meter; not used for the desk forecast until reconciled."
+    }
   },
   "bias": "Intraday and 1–5 sessions: neutral-to-cautious bearish below $3,690–$3,706 supply; relief bounce remains intact above $3,590–$3,632. Medium-term downtrend; structural long-term case constructive but conditional.",
   "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Intraday uses indicative spot and cross-feed levels, not OANDA execution or order-flow.",
-  "bottom_line": "Monday gold is open at $3,654.77 at 09:10 UTC. XAU Meter's 18:00 New York session range is $3,610.86–$3,666.71; Kitco reports a different range window, so no $3,700 intraday test is assumed from the conflicting high. Price is near $3,632–$3,650 support and below $3,683–$3,706 supply. DXY near a 20-month high and a Dec 9 Fed 25bp hike expected keep rallies vulnerable. A loss of $3,632 opens $3,610–$3,625 then $3,594/$3,590. Reclaim $3,683–$3,692 and accept above $3,705 opens $3,728/$3,760.",
+  "bottom_line": "Monday gold is open. Latest Kitco bid $3,652.50 (09:15 UTC), ask $3,654.50; XAU Meter $3,654.77 at 09:10 agrees. The mechanical XAUS API refreshed at 09:23 but quoted $3,684.40—about $32 higher—and is excluded as an outlier. XAU Meter session range $3,610.86–$3,666.71; Kitco range is a different window. Price is near $3,632–$3,650 support and below $3,683–$3,706 supply. DXY near 104.14 and December Fed hike expectations keep rallies vulnerable. Loss of $3,632 opens $3,610–$3,625 then $3,594/$3,590; reclaim $3,683–$3,692 and accept above $3,705 opens $3,728/$3,760.",
   "drivers": [
     {
       "name": "Dollar and Fed repricing",
       "bias": "negative",
-      "detail": "Reuters DXY 104.19 (+0.14%) near a 20-month high; quarter-point Dec 9 Fed hike described as near certainty. FXEmpire later placed DXY near 104.20. Strong USD/rate expectations increase gold's opportunity cost.",
+      "detail": "Fresh Yahoo DXY reference 104.138 at 09:14 UTC (~10 min old), FXEmpire 104.20 at 07:03 and Reuters 104.19 earlier; still near a 20-month high. FXEmpire/CME report a Dec 9 quarter-point hike as near certainty. Strong USD/rate expectations weigh on gold.",
       "source_url": "https://www.reuters.com/world/africa/dollar-hovers-near-20-month-high-ai-rally-hawkish-fed-bets-2026-11-30/",
       "published": "2026-11-30"
     },
@@ -96,14 +116,14 @@
     {
       "name": "Silver and precious metals",
       "bias": "mixed",
-      "detail": "Silver reported near $44.36 Monday, but quote timestamp not exposed; not used as synchronous confirmation. Reuters says silver and platinum are also on track for a third monthly decline.",
+      "detail": "Fresh Yahoo silver reference $44.27 at 09:14 UTC (~10 min old); earlier report $44.36 had no timestamp. Silver is a cross-check, not a synchronous broker feed.",
       "source_url": "https://www.reuters.com/world/india/gold-poised-third-monthly-decline-focus-shifts-us-jobs-data-2026-11-30/",
       "published": "2026-11-30"
     },
     {
       "name": "Oil and Middle East risk",
       "bias": "mixed",
-      "detail": "Reuters 07:27 UTC: Brent Jan $96.37, WTI $83.90; both headed for about -19% in November despite Monday rebound. Strait incidents and attacks add risk premium, but exports/supply concerns limit rally. Oil can support safe-haven gold while raising inflation/rate risk.",
+      "detail": "Fresh Yahoo WTI reference $83.75 at 09:14 UTC; Reuters 07:27 reference $83.90. Brent Jan $96.37 at 07:27. Both were headed for about -19% in November despite Monday rebound. Strait incidents/attacks add risk premium, but exports/supply concerns limit rally. Oil can support safe-haven gold while raising inflation/rate risk.",
       "source_url": "https://www.reuters.com/business/energy/oil-heads-first-monthly-loss-five-middle-east-exports-2026-11-30/",
       "published": "2026-11-30"
     },
@@ -131,7 +151,7 @@
     {
       "name": "Fresh source review",
       "bias": "neutral",
-      "detail": "No authenticated original X posts or reliable live order-flow data found. TradingView ideas disagree around $3,650–$3,700; individual pages blocked, so summaries are listing snippets.",
+      "detail": "The separate mechanical snapshot updated at 09:24 UTC and supplied 20 RSS headlines with 3 positive/3 negative keyword hits, but its XAUS gold price $3,684.40 conflicts with Kitco/XAU Meter by ~$30. The live-news cards still have no timestamped items. No authenticated original X posts or live order-flow data found.",
       "source_url": "https://www.tradingview.com/symbols/XAUUSD/ideas/?sort=recent&video=yes",
       "published": "2026-11-30"
     }
@@ -139,13 +159,13 @@
   "levels": [
     {
       "label": "Current spot reference",
-      "price": 3654.77,
-      "note": "XAU Meter $3,654.77 at 09:10 UTC from one AMarkets ECN demo feed; Kitco $3,654 at 09:02 UTC cross-check. Indicative, not executable OANDA price."
+      "price": 3652.5,
+      "note": "Kitco bid $3,652.50 at 09:15 UTC; ask $3,654.50. XAU Meter $3,654.77 at 09:10 agrees. XAUS snapshot $3,684.40 is an outlier."
     },
     {
       "label": "Intraday decision area",
-      "price": 3654.77,
-      "note": "Current indicative price $3,654.77; Kitco cross-check $3,654.00. XAU Meter session high $3,666.71, low $3,610.86."
+      "price": 3652.5,
+      "note": "Latest Kitco bid $3,652.50; XAU Meter $3,654.77 cross-check. XAU Meter session high $3,666.71 and low $3,610.86."
     },
     {
       "label": "Daily pivot · source A",
@@ -402,10 +422,10 @@
     {
       "name": "Kitco · live spot gold quote",
       "url": "https://www.kitco.com/charts/gold",
-      "published": "Nov 30 · page updated 04:02 ET / 09:02 UTC",
+      "published": "Nov 30 · page updated 04:15 ET / 09:15 UTC",
       "attribution": "Kitco",
       "retrieved_at": "2026-11-30T09:08:40Z",
-      "status": "Earlier cross-check · Kitco bid $3,654 at 09:02 UTC"
+      "status": "Fresh · bid $3,652.50 / ask $3,654.50 at 09:15 UTC"
     },
     {
       "name": "XAU Meter · broker quote",
@@ -413,7 +433,7 @@
       "published": "Nov 30 · 09:10 UTC",
       "attribution": "XAU Meter · 1 broker-feed median",
       "retrieved_at": "2026-11-30T09:10:00Z",
-      "status": "Latest timestamped quote · $3,654.77, median of 1 broker feed; not benchmark"
+      "status": "Fresh cross-check · $3,654.77 from one AMarkets ECN demo feed; not benchmark"
     },
     {
       "name": "Reuters · Monday gold and futures quote",
@@ -678,15 +698,23 @@
       "attribution": "US Commodity Futures Trading Commission",
       "retrieved_at": "2026-11-30T09:10:00Z",
       "status": "Official schedule · Nov 30 delayed release after Thanksgiving, 3:30 p.m. ET"
+    },
+    {
+      "name": "XAUS · mechanical spot API snapshot",
+      "url": "https://xaus.com/api/v1/spot?compact=1",
+      "published": "Nov 30 · 09:23:25 UTC",
+      "attribution": "XAUS public spot API",
+      "retrieved_at": "2026-11-30T09:25:00Z",
+      "status": "Timestamp fresh, price $3,684.40 is ~$32 above Kitco/XAU Meter; flagged outlier, excluded"
     }
   ],
-  "limitations": "Review 30 Nov 2026 09:08 UTC / 10:08 Algeria. XAU Meter $3,654.77 at 09:10 UTC is fresh and comes from one AMarkets ECN demo feed; Kitco $3,654 at 09:02 is a close cross-check but indicative, not OANDA executable; Reuters/XAU Meter/FXEmpire earlier quotes differ several dollars. Session ranges conflict between Kitco and XAU Meter because of feed/session windows; pivots differ ($3,653.2 vs $3,632.31) and are shown separately, not averaged. DXY last reported 104.19 at 01:44 UTC; nominal 10Y 4.936% from Nov 27 and real 2.79% from Nov 24 are stale. CFTC positions Nov17; Nov24 report expected later today 20:30 UTC. WGC weekly ETF data through Nov20: official WGC monitor -20.7t to 4,247.3t, secondary Informist -20.4t to 4,247.7t; October monthly and Q3 CB data older. TradingView listing snippets accessible but individual pages blocked; dates and raw counter labels not consistently exposed, so no popularity/independence claim. No authenticated original X posts. No live DOM/heatmap/whale flow or 5m broker feed. No probabilities. Mechanical snapshot last updated 03:44:01 UTC (~324.6min old), price $3,689.90 and stale cross-market inputs; left untouched. Browser audit at 08:21 UTC failed because zero timestamped live-news cards rendered; empty feed state was disclosed, but live-news data gap remains.",
+  "limitations": "Review 30 Nov 2026 ~09:25 UTC / 10:25 Algeria. Kitco $3,652.50 bid / $3,654.50 ask at 09:15 UTC and XAU Meter $3,654.77 at 09:10 agree within $2.27; XAU Meter is one AMarkets ECN demo feed, not a benchmark. Reuters/FXEmpire earlier quotes are delayed. XAUS API refreshed 09:23 but $3,684.40 is ~$32 above the other feeds; excluded pending reconciliation. Session ranges conflict across providers and pivots ($3,653.2 vs $3,632.31) are shown separately. DXY 104.138, silver $44.27 and WTI $83.75 from Yahoo at 09:14 are ~10min old; nominal 10Y 4.936% Nov27 stale and real yield unavailable. CFTC positions Nov17; Nov24 report scheduled 20:30 UTC. WGC weekly flow to Nov20 official -20.7t to 4247.3t; secondary -20.4t to 4247.7t. October monthly and Q3 CB data older. TradingView listing snippets accessible, individual pages blocked; dates/raw counter labels unavailable, so no popularity/independence claim. No authenticated X posts or live DOM/heatmap/orderflow. No probabilities. Mechanical snapshot refreshed at 09:24 UTC but price source discrepancy flagged; not used in forecast. Live-news panel still has no timestamped items; its explicit empty state is disclosed.",
   "horizon_outlook": [
     {
       "horizon": "Intraday · Monday session",
       "bias": "Neutral-to-cautious bearish below $3,690–$3,706; price near pivot",
-      "view": "Spot $3,654.77 at 09:10 UTC from one demo broker feed, after trading within the XAU Meter session range $3,610.86–$3,666.71. London is underway. Kitco shows a different range window; no OANDA 5m execution/volume/orderflow verified.",
-      "trigger": "Hold $3,632–$3,650 and reclaim $3,666.71 session high, then $3,683–$3,692; acceptance above $3,705 strengthens recovery. Break below $3,632 then fail to reclaim $3,610–$3,625 strengthens downside.",
+      "view": "Kitco bid $3,652.50 at 09:15 UTC (ask $3,654.50), with XAU Meter $3,654.77 at 09:10. London is underway. XAUS API snapshot $3,684.40 at 09:23 is an outlier. XAU Meter range $3,610.86–$3,666.71; Kitco reports a different range window. No OANDA 5m orderflow verified.",
+      "trigger": "Hold $3,632–$3,650 and reclaim XAU Meter session high $3,666.71, then $3,683–$3,692; acceptance above $3,705 strengthens recovery. Break below $3,632 then fail to reclaim $3,610–$3,625 strengthens downside.",
       "target": "Downside $3,610–$3,625 then $3,594/$3,590; upside $3,666.71 session high, then $3,705 and $3,728/$3,760.",
       "invalidation": "Bearish lean invalidated by sustained acceptance above $3,705–$3,728; bullish recovery invalidated by loss of $3,632 then $3,590."
     },
@@ -776,24 +804,24 @@
   },
   "social_posts": [],
   "short_term_bias": "Neutral-to-cautious bearish below $3,690–$3,706; support $3,632–$3,650 then $3,610–$3,625/$3,590",
-  "short_term_summary": "Monday market open. XAU Meter $3,654.77 at 09:10 UTC from one demo feed; session range $3,610.86–$3,666.71. Kitco cross-check $3,654 at 09:02, but its reported range differs. Price is near support after rebound, below $3,683–$3,706 resistance. Strong USD and expected Fed hike keep recovery unconfirmed.",
+  "short_term_summary": "Monday market open. Kitco bid $3,652.50 at 09:15 UTC (ask $3,654.50), XAU Meter mid $3,654.77 at 09:10. XAUS API $3,684.40 at 09:23 is an outlier and excluded. Price near support after rebound, below $3,683–$3,706 resistance. Strong USD and expected Fed hike keep recovery unconfirmed.",
   "short_term_target": "Downside $3,610–$3,625 then $3,594/$3,590; upside only after $3,683–$3,706 acceptance toward $3,728/$3,760.",
   "short_term_confidence": "Qualitative low-to-moderate; no calibrated probability",
   "long_term_bias": "Constructive but conditional; slow/uneven recovery",
   "long_term_summary": "Central-bank demand and geopolitical/fiscal/currency concerns support months-long demand, but elevated real yields, strong dollar, weekly ETF outflows and lower-high structure constrain. Goldman, OCBC and Reuters targets are dated and dispersed; not consensus.",
   "long_term_confidence": "Qualitative low; no calibrated model",
   "live_snapshot_status": {
-    "updated_at": "2026-11-30T03:44:01.566Z",
-    "source_as_of": "2026-11-30T03:43:53.014Z",
-    "price_usd_oz": 3689.899902,
+    "updated_at": "2026-11-30T09:24:10.721Z",
+    "source_as_of": "2026-11-30T09:23:25.704Z",
+    "price_usd_oz": 3684.399902,
     "source": "XAUS spot API",
-    "freshness_at_capture": "fresh · 9 seconds old at capture",
-    "age_at_deep_review_minutes": 326,
-    "status": "Stale for 15-minute cadence; latest successful refresh 03:44 UTC (~5h24 old). $3,689.90 snapshot is not current verified $3,654 spot; nominal 10Y input stale.",
-    "last_successful_workflow_run": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46348876607",
-    "latest_pages_build": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46348896716",
-    "latest_browser_audit": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46380981054",
-    "note": "Mechanical 15-minute snapshot remains separate and untouched. Schedule appears to have missed refreshes after 03:44 UTC. Latest audit failed only the timestamped live-news-card check; empty-feed state is disclosed, but news data gap remains."
+    "freshness_at_capture": "fresh · 45 seconds old at capture",
+    "age_at_deep_review_minutes": 1,
+    "status": "Snapshot refreshed successfully at 09:24 UTC, but its $3,684.40 gold quote is ~$31.90 above Kitco bid and ~$29.63 above XAU Meter. Timestamp is fresh; price is a cross-feed outlier and excluded. DXY 104.138, silver $44.27 and WTI $83.75 at ~09:14 UTC are fresh; 10Y stale and real yield unavailable.",
+    "last_successful_workflow_run": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46390140516",
+    "latest_pages_build": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46390466929",
+    "latest_browser_audit": "https://github.com/appsfor319-lang/why-is-gold-moving/actions/runs/46390467135",
+    "note": "Mechanical snapshot remains separate. Scheduled cadence had missed from 03:44 to 09:24 UTC; manual recovery push successfully triggered refresh. Snapshot has 20 RSS headlines and keyword counts 3 positive/3 negative, but the site's live-news-card panel still has no timestamped items. No mechanical quote used to overwrite the deep forecast."
   },
   "upcoming_catalysts": [
     {
