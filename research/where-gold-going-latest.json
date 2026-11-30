@@ -7,7 +7,7 @@
     "high": 3654.77,
     "spot": 3654.77,
     "currency": "USD per troy ounce",
-    "quote_source": "XAU Meter · median of 1 broker feed (indicative)",
+    "quote_source": "XAU Meter · AMarkets ECN demo feed (one broker; indicative, not licensed benchmark)",
     "quote_time_utc": "2026-11-30T09:10:00Z",
     "quote_time_algeria": "2026-11-30T10:10:00+01:00",
     "retrieved_at_utc": "2026-11-30T09:10:00Z",
@@ -59,11 +59,11 @@
       "updated_at": "2026-11-30T09:10:00Z",
       "note": "Session from 18:00 New York. Kitco showed a different range ($3,645.70–$3,703.70); likely differing window/provider, not combined."
     },
-    "note": "Latest timestamped quote XAU Meter $3,654.77 at 09:10 UTC / 10:10 Algeria, median of 1 broker feed (not a licensed benchmark). Kitco $3,654.00 at 09:02 UTC is a close cross-check. Reuters $3,661.37 at 07:28 UTC and FXEmpire $3,659.36 at 06:50 UTC are earlier. December futures $3,660.10 at 07:28 UTC. Session ranges disagree across providers. No OANDA executable quote or order flow verified."
+    "note": "Latest timestamped quote XAU Meter $3,654.77 at 09:10 UTC / 10:10 Algeria, from one AMarkets ECN demo feed. Kitco $3,654.00 at 09:02 UTC is a close cross-check. Reuters $3,661.37 at 07:28 UTC and FXEmpire $3,659.36 at 06:50 UTC are earlier. December futures $3,660.10 at 07:28 UTC. XAU Meter session range $3,610.86–$3,666.71 from 18:00 NY; Kitco reports $3,645.70–$3,703.70 for a different window, so ranges are not combined. No OANDA executable quote or order flow verified."
   },
   "bias": "Intraday and 1–5 sessions: neutral-to-cautious bearish below $3,690–$3,706 supply; relief bounce remains intact above $3,590–$3,632. Medium-term downtrend; structural long-term case constructive but conditional.",
   "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Intraday uses indicative spot and cross-feed levels, not OANDA execution or order-flow.",
-  "bottom_line": "Monday gold is open at $3,654.77 at 09:10 UTC. XAU Meter's 18:00 NY session range is $3,610.86–$3,666.71; Kitco shows a different range window, so avoid mixing them. Price rebounded from $3,426.35 but remains below $3,690–$3,706 supply. DXY near a 20-month high and a Dec 9 Fed 25bp hike expected keep rallies vulnerable. Watch $3,632–$3,650 support; loss opens $3,610–$3,625 then $3,594/$3,590. Reclaim $3,683–$3,692 and accept above $3,705 opens $3,728/$3,760. No probabilities or live order-flow claims.",
+  "bottom_line": "Monday gold is open at $3,654.77 at 09:10 UTC. XAU Meter's 18:00 New York session range is $3,610.86–$3,666.71; Kitco reports a different range window, so no $3,700 intraday test is assumed from the conflicting high. Price is near $3,632–$3,650 support and below $3,683–$3,706 supply. DXY near a 20-month high and a Dec 9 Fed 25bp hike expected keep rallies vulnerable. A loss of $3,632 opens $3,610–$3,625 then $3,594/$3,590. Reclaim $3,683–$3,692 and accept above $3,705 opens $3,728/$3,760.",
   "drivers": [
     {
       "name": "Dollar and Fed repricing",
@@ -124,7 +124,7 @@
     {
       "name": "Technical structure",
       "bias": "negative higher-timeframe / mixed short-term",
-      "detail": "Daily and 4H structure remains down; price below 20D/50D/200D averages, RSI reported near 36–38. Rebound has lifted price above some short averages, but not reclaimed 20D near $3,704 or major lower-high structure.",
+      "detail": "Daily and 4H structure remains down. Vexoda reports RSI 38, EMA20 3,787, EMA50 3,980, EMA200 4,209 and 4H down; GoldSignals reports RSI 35.6 and SMA20 near 3,704.41, a calculation/timeframe difference. Both keep price below higher-timeframe averages; no broker-specific order-flow confirmation.",
       "source_url": "https://vexoda.com/en/analysis/xauusd",
       "published": "2026-11-30"
     },
@@ -140,12 +140,12 @@
     {
       "label": "Current spot reference",
       "price": 3654.77,
-      "note": "XAU Meter one-feed median at 09:10 UTC; Kitco cross-check $3,654.00 at 09:02; indicative."
+      "note": "XAU Meter $3,654.77 at 09:10 UTC from one AMarkets ECN demo feed; Kitco $3,654 at 09:02 UTC cross-check. Indicative, not executable OANDA price."
     },
     {
       "label": "Intraday decision area",
       "price": 3654.77,
-      "note": "Current indicative XAU Meter quote; Kitco at 09:02 was $3,654.00."
+      "note": "Current indicative price $3,654.77; Kitco cross-check $3,654.00. XAU Meter session high $3,666.71, low $3,610.86."
     },
     {
       "label": "Daily pivot · source A",
@@ -231,7 +231,7 @@
   "paths": [
     {
       "name": "Base · pivot/range retest",
-      "trigger": "Fails to sustain $3,683–$3,692 and remains below $3,705; tests $3,632–$3,650 support.",
+      "trigger": "Price remains below $3,683–$3,692 supply and tests $3,632–$3,650 support.",
       "target": "$3,632–$3,650 first; if lost $3,610–$3,625 then $3,594/$3,590.",
       "invalidation": "Acceptance above $3,705 and follow-through through $3,728 weakens stall/retest."
     },
@@ -389,8 +389,16 @@
       "visible_engagement": "Raw counters 1 / 2; labels not exposed"
     }
   ],
-  "positioning": "CFTC futures-only positions as of 17 Nov, released 20 Nov: Managed Money net long 102,942 (121,994 long / 19,052 short), down 9,399 w/w; legacy non-commercial net long 166,132, down 23,975; commercial net short 193,750; open interest 407,834. Nov 24 report scheduled later today at 20:30 UTC / 21:30 Algeria, not yet published. WGC weekly ETF data through 20 Nov: -$2.15bn and holdings -20.4t to 4,247.7t; October monthly flows +$2.7bn, holdings 4,275t. Q3 CB purchases 321t (+42% y/y), 675t YTD; China +~26t Oct. Delayed data only; no live whale/order-flow claims.",
+  "positioning": "CFTC futures-only positions as of 17 Nov, released 20 Nov: Managed Money net long 102,942 (121,994 long / 19,052 short), down 9,399 w/w; legacy non-commercial net long 166,132, down 23,975; commercial net short 193,750; open interest 407,834. Nov 24 report scheduled later today at 20:30 UTC / 21:30 Algeria, not yet published. WGC weekly monitor through 20 Nov reports about -$2.149bn and -20.7t to 4,247.3t; Informist's Nov25 update differs slightly (-20.4t to 4,247.7t), likely coverage/completion; label both. October monthly flows +$2.7bn, holdings 4,275t. Q3 CB purchases 321t (+42% y/y), 675t YTD; China +~26t Oct. Delayed data only; no live whale/order-flow claims.",
   "sources": [
+    {
+      "name": "World Gold Council · weekly ETF flows, week ending Nov 20",
+      "url": "https://www.gold.org/download/file/21413/WMM-23-Nov-2026-AI-reckoning.pdf",
+      "published": "Nov 23, 2026 · week ending Nov 20",
+      "attribution": "World Gold Council weekly market monitor",
+      "retrieved_at": "2026-11-30T09:10:00Z",
+      "status": "Official weekly monitor · net -$2.149bn; holdings -20.7t to 4,247.3t; incomplete data coverage"
+    },
     {
       "name": "Kitco · live spot gold quote",
       "url": "https://www.kitco.com/charts/gold",
@@ -573,7 +581,7 @@
       "published": "Nov 25 · week ending Nov 20",
       "attribution": "Informist citing WGC",
       "retrieved_at": "2026-11-30T09:08:40Z",
-      "status": "Latest weekly · -$2.15bn, holdings -20.4t"
+      "status": "Secondary cross-check · Informist reports -$2.15bn; holdings -20.4t to 4,247.7t, slight difference vs WGC PDF"
     },
     {
       "name": "World Gold Council · October ETF flows",
@@ -664,14 +672,14 @@
       "status": "Official upcoming release"
     }
   ],
-  "limitations": "Review 30 Nov 2026 09:08 UTC / 10:08 Algeria. XAU Meter $3,654.77 at 09:10 UTC is fresh (~1 minute) and Kitco $3,654 at 09:02 is a close cross-check but indicative, not OANDA executable; Reuters/XAU Meter/FXEmpire earlier quotes differ several dollars. Session ranges conflict between Kitco and XAU Meter because of feed/session windows; pivots differ ($3,653.2 vs $3,632.31) and are shown separately, not averaged. DXY last reported 104.19 at 01:44 UTC; nominal 10Y 4.936% from Nov 27 and real 2.79% from Nov 24 are stale. CFTC positions Nov17; Nov24 report expected later today 20:30 UTC. WGC weekly ETF data through Nov20; October monthly and Q3 CB data older. TradingView listing snippets accessible but individual pages blocked; dates and raw counter labels not consistently exposed, so no popularity/independence claim. No authenticated original X posts. No live DOM/heatmap/whale flow or 5m broker feed. No probabilities. Mechanical snapshot last updated 03:44:01 UTC (~324.6min old), price $3,689.90 and stale cross-market inputs; left untouched. Browser audit at 08:21 UTC failed because zero timestamped live-news cards rendered; empty feed state was disclosed, but live-news data gap remains.",
+  "limitations": "Review 30 Nov 2026 09:08 UTC / 10:08 Algeria. XAU Meter $3,654.77 at 09:10 UTC is fresh and comes from one AMarkets ECN demo feed; Kitco $3,654 at 09:02 is a close cross-check but indicative, not OANDA executable; Reuters/XAU Meter/FXEmpire earlier quotes differ several dollars. Session ranges conflict between Kitco and XAU Meter because of feed/session windows; pivots differ ($3,653.2 vs $3,632.31) and are shown separately, not averaged. DXY last reported 104.19 at 01:44 UTC; nominal 10Y 4.936% from Nov 27 and real 2.79% from Nov 24 are stale. CFTC positions Nov17; Nov24 report expected later today 20:30 UTC. WGC weekly ETF data through Nov20: official WGC monitor -20.7t to 4,247.3t, secondary Informist -20.4t to 4,247.7t; October monthly and Q3 CB data older. TradingView listing snippets accessible but individual pages blocked; dates and raw counter labels not consistently exposed, so no popularity/independence claim. No authenticated original X posts. No live DOM/heatmap/whale flow or 5m broker feed. No probabilities. Mechanical snapshot last updated 03:44:01 UTC (~324.6min old), price $3,689.90 and stale cross-market inputs; left untouched. Browser audit at 08:21 UTC failed because zero timestamped live-news cards rendered; empty feed state was disclosed, but live-news data gap remains.",
   "horizon_outlook": [
     {
       "horizon": "Intraday · Monday session",
       "bias": "Neutral-to-cautious bearish below $3,690–$3,706; price near pivot",
-      "view": "Spot $3,654 at 09:02 UTC after rejection from early $3,700 area. London is underway. No verified OANDA 5m execution/volume/orderflow. Daily pivots disagree by feed/session.",
-      "trigger": "Hold $3,632–$3,650 and reclaim $3,683–$3,692; acceptance above $3,705 strengthens recovery. Break below $3,632 then fail to reclaim $3,610–$3,625 strengthens downside.",
-      "target": "Downside $3,610–$3,625 then $3,594/$3,590; upside $3,705 then $3,728/$3,760.",
+      "view": "Spot $3,654.77 at 09:10 UTC from one demo broker feed, after trading within the XAU Meter session range $3,610.86–$3,666.71. London is underway. Kitco shows a different range window; no OANDA 5m execution/volume/orderflow verified.",
+      "trigger": "Hold $3,632–$3,650 and reclaim $3,666.71 session high, then $3,683–$3,692; acceptance above $3,705 strengthens recovery. Break below $3,632 then fail to reclaim $3,610–$3,625 strengthens downside.",
+      "target": "Downside $3,610–$3,625 then $3,594/$3,590; upside $3,666.71 session high, then $3,705 and $3,728/$3,760.",
       "invalidation": "Bearish lean invalidated by sustained acceptance above $3,705–$3,728; bullish recovery invalidated by loss of $3,632 then $3,590."
     },
     {
@@ -720,10 +728,10 @@
     "note": "Speculators remain net long but have reduced exposure; delayed weekly positioning, not live order flow.",
     "wgc_weekly": {
       "week_ending": "2026-11-20",
-      "net_flows_usd": -2150000000,
-      "holdings_change_tonnes": -20.4,
-      "holdings_tonnes": 4247.7,
-      "source": "WGC weekly data reported by Informist/Reuters"
+      "net_flows_usd": -2149000000,
+      "holdings_change_tonnes": -20.7,
+      "holdings_tonnes": 4247.3,
+      "source": "World Gold Council weekly monitor (published Nov 23); preliminary/incomplete coverage"
     },
     "wgc_monthly": {
       "month": "2026-10",
@@ -743,6 +751,13 @@
       "official_holdings_tonnes": 2435,
       "consecutive_months_of_increases": 24,
       "source": "World Gold Council November 17, 2026"
+    },
+    "wgc_weekly_secondary": {
+      "week_ending": "2026-11-20",
+      "net_flows_usd": -2150000000,
+      "holdings_change_tonnes": -20.4,
+      "holdings_tonnes": 4247.7,
+      "source": "Informist, Nov 25 citing WGC data; slight difference vs WGC monitor"
     }
   },
   "x_social": {
@@ -752,7 +767,7 @@
   },
   "social_posts": [],
   "short_term_bias": "Neutral-to-cautious bearish below $3,690–$3,706; support $3,632–$3,650 then $3,610–$3,625/$3,590",
-  "short_term_summary": "Monday open. XAU Meter $3,654.77 at 09:10 UTC, with session range $3,610.86–$3,666.71; Kitco cross-check $3,654.00 at 09:02. Price is near pivot/support after a rebound but below $3,683–$3,706 resistance. Strong USD and expected Fed hike keep recovery unconfirmed.",
+  "short_term_summary": "Monday market open. XAU Meter $3,654.77 at 09:10 UTC from one demo feed; session range $3,610.86–$3,666.71. Kitco cross-check $3,654 at 09:02, but its reported range differs. Price is near support after rebound, below $3,683–$3,706 resistance. Strong USD and expected Fed hike keep recovery unconfirmed.",
   "short_term_target": "Downside $3,610–$3,625 then $3,594/$3,590; upside only after $3,683–$3,706 acceptance toward $3,728/$3,760.",
   "short_term_confidence": "Qualitative low-to-moderate; no calibrated probability",
   "long_term_bias": "Constructive but conditional; slow/uneven recovery",
