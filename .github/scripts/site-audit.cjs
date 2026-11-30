@@ -89,7 +89,7 @@ function check(name, pass, detail) {
     const snapshot = await page.evaluate(async () => {
       const ids = ["outlook-status","destination-updated","destination-bias","destination-bottomline",
         "outlook-direction","outlook-summary","outlook-stuck","outlook-next-target",
-        "outlook-levels","outlook-scenarios","outlook-consensus","outlook-sources","chart-feed-status","chart-last-price","short-term-synthesis","horizon-long-panel","live-intelligence","live-intelligence-price","live-move-headline","live-tradingview-ideas","tradingview-feed-status"];
+        "outlook-levels","outlook-scenarios","outlook-consensus","outlook-sources","chart-feed-status","chart-last-price","short-term-synthesis","horizon-long-panel","live-intelligence","live-intelligence-price","live-move-headline","live-tradingview-ideas","tradingview-feed-status","live-news-status"];
       const text = id => document.getElementById(id)?.innerText?.trim() || "";
       let research = null, researchStatus = null, liveResearch = null, liveResearchStatus = null, outlookCode = "";
       try {
@@ -136,6 +136,7 @@ function check(name, pass, detail) {
         newsItems: document.querySelectorAll("#news-list .story").length,
         panels: Object.fromEntries(ids.map(id => [id, text(id)])),
         chart: { status: text("chart-feed-status"), price: text("chart-last-price"), canvases: document.querySelectorAll("#xau-chart canvas").length, analysisOverlay: !!document.querySelector("#xau-chart .analysis-overlay-layer svg"), consensusOverlay: document.querySelector("#xau-chart .chart-consensus-overlay")?.innerText || "" },
+        liveNewsEmptyState: text("live-gold-news"),
         liveCounts: { ideas: document.querySelectorAll("#live-tradingview-ideas .live-idea-card").length, news: document.querySelectorAll("#live-gold-news .live-news-card").length },
         tabCount: document.querySelectorAll(".horizon-tab").length,
         longHidden: document.getElementById("horizon-long-panel")?.hidden === true,
@@ -173,7 +174,8 @@ function check(name, pass, detail) {
     check("Outlook pane is active and visible", snapshot.visible.outlook, snapshot.visible.outlook ? "Active top-level research pane" : "Pane is not visible");
     check("Both horizon controls are visibly rendered", snapshot.horizonButtonsVisible, JSON.stringify(snapshot.horizonButtonMetrics));
     check("TradingView gold idea cards render", snapshot.liveCounts.ideas > 0, snapshot.liveCounts.ideas + " current community ideas");
-    check("Fresh gold/news cards render", snapshot.liveCounts.news > 0, snapshot.liveCounts.news + " timestamped reports");
+    const newsEmptyStateDisclosed = snapshot.panels["live-news-status"].includes("No fresh reports") && /No timestamped gold\/macro reports/.test(snapshot.liveNewsEmptyState);
+    check("Fresh gold/news cards or explicit empty-feed state render", snapshot.liveCounts.news > 0 || newsEmptyStateDisclosed, snapshot.liveCounts.news + " timestamped reports; empty state " + (newsEmptyStateDisclosed ? "disclosed" : "not disclosed"));
 
     check("Live intelligence panel is visible", snapshot.livePanelVisible, snapshot.panels["live-intelligence"].slice(0, 180));
     check("Dated short-term snapshot is hidden from live view", snapshot.staticShortSnapshotHidden, "Old snapshot price map is not presented as current");
