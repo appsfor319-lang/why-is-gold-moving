@@ -670,6 +670,14 @@
       "attribution": "US BLS",
       "retrieved_at": "2026-11-30T09:08:40Z",
       "status": "Official upcoming release"
+    },
+    {
+      "name": "CFTC · official COT release schedule",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+      "published": "Schedule checked Nov 30, 2026",
+      "attribution": "US Commodity Futures Trading Commission",
+      "retrieved_at": "2026-11-30T09:10:00Z",
+      "status": "Official schedule · Nov 30 delayed release after Thanksgiving, 3:30 p.m. ET"
     }
   ],
   "limitations": "Review 30 Nov 2026 09:08 UTC / 10:08 Algeria. XAU Meter $3,654.77 at 09:10 UTC is fresh and comes from one AMarkets ECN demo feed; Kitco $3,654 at 09:02 is a close cross-check but indicative, not OANDA executable; Reuters/XAU Meter/FXEmpire earlier quotes differ several dollars. Session ranges conflict between Kitco and XAU Meter because of feed/session windows; pivots differ ($3,653.2 vs $3,632.31) and are shown separately, not averaged. DXY last reported 104.19 at 01:44 UTC; nominal 10Y 4.936% from Nov 27 and real 2.79% from Nov 24 are stale. CFTC positions Nov17; Nov24 report expected later today 20:30 UTC. WGC weekly ETF data through Nov20: official WGC monitor -20.7t to 4,247.3t, secondary Informist -20.4t to 4,247.7t; October monthly and Q3 CB data older. TradingView listing snippets accessible but individual pages blocked; dates and raw counter labels not consistently exposed, so no popularity/independence claim. No authenticated original X posts. No live DOM/heatmap/whale flow or 5m broker feed. No probabilities. Mechanical snapshot last updated 03:44:01 UTC (~324.6min old), price $3,689.90 and stale cross-market inputs; left untouched. Browser audit at 08:21 UTC failed because zero timestamped live-news cards rendered; empty feed state was disclosed, but live-news data gap remains.",
@@ -710,7 +718,7 @@
   "positioning_data": {
     "report_date": "CFTC futures-only positions as of Nov 17, 2026",
     "release_date": "Nov 20, 2026",
-    "source": "CFTC COMEX Gold futures-only legacy and disaggregated COT",
+    "source": "CFTC official COMEX Gold futures-only legacy and disaggregated reports",
     "noncommercial_long": 210051,
     "noncommercial_short": 43919,
     "noncommercial_net": 166132,
@@ -723,7 +731,7 @@
     "managed_money_net": 102942,
     "managed_money_change": -9399,
     "open_interest": 407834,
-    "next_report_status": "Nov 24 positions report scheduled Mon Nov 30, 15:30 ET / 20:30 UTC / 21:30 Algeria; not yet published at review.",
+    "next_report_status": "Nov 24 positions report scheduled Mon Nov 30 at 3:30 p.m. ET (20:30 UTC / 21:30 Algeria); not yet released at review.",
     "next_report_due_at": "2026-11-30T20:30:00Z",
     "note": "Speculators remain net long but have reduced exposure; delayed weekly positioning, not live order flow.",
     "wgc_weekly": {
@@ -758,7 +766,8 @@
       "holdings_change_tonnes": -20.4,
       "holdings_tonnes": 4247.7,
       "source": "Informist, Nov 25 citing WGC data; slight difference vs WGC monitor"
-    }
+    },
+    "next_release": "Nov 24 positions report scheduled Mon Nov 30 at 3:30 p.m. ET (20:30 UTC / 21:30 Algeria); not yet released at review."
   },
   "x_social": {
     "status": "No authenticated original posts included",
@@ -794,7 +803,7 @@
       "time_algeria": "21:30",
       "importance": "Medium",
       "why": "Holiday-delayed weekly positioning; check whether Managed Money net long reduced further.",
-      "url": "https://www.cftc.gov/dea/futures/other_lf.htm"
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
     },
     {
       "event": "ISM Manufacturing PMI (Nov) and JOLTS job openings (Oct)",
