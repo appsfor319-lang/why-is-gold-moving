@@ -6,7 +6,7 @@ on:
       - scripts/refresh-live-research.js
       - .github/workflows/refresh-live-research.yml
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   # Manual recovery trigger on 2026-11-30 after the scheduled refreshes stopped at 03:44 UTC.
 permissions:
