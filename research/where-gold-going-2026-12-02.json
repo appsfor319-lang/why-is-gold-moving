@@ -69,7 +69,10 @@
       "high": 3677.41,
       "source": "FXNX 08:06 GMT+3 briefing; third-party MT5 CFD feed"
     },
-    "note": "Reuters spot quote $3,605.40 at 06:28 UTC was 79 minutes old at review and Reuters states quotes are delayed at least 15 minutes. FXNX's latest hourly close $3,608.57 at 07:00 UTC was 47 minutes old. The two feeds are close but not simultaneous. No verified live OANDA tick."
+    "note": "Reuters spot quote $3,605.40 at 06:28 UTC was 79 minutes old at review and Reuters states quotes are delayed at least 15 minutes. FXNX's latest hourly close $3,608.57 at 07:00 UTC was 47 minutes old. The two feeds are close but not simultaneous. No verified live OANDA tick.",
+    "low": 3605.4,
+    "high": 3608.57,
+    "reference_range_note": "Cross-provider timestamped references: Reuters $3,605.40 at 06:28 UTC and FXNX last hourly CFD close $3,608.57 at 07:00 UTC; not a simultaneous spread."
   },
   "bias": "Near-term cautious bearish below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance; 4H/daily correction remains down. Long-term structural case constructive but conditional.",
   "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Latest FXNX hourly close was 47 minutes old and Reuters quote 79 minutes old plus minimum 15-minute delay; neither is a live OANDA executable tick.",
@@ -80,56 +83,64 @@
       "bias": "negative near term",
       "detail": "Reuters reported DXY 104.7 after a 104.78 high, strongest since March 2025. Reuters' gold report showed an 89% chance of a 25bp hike and 11% of a 50bp hike next week; its earlier currency report put 50bp odds at 11.6% versus 4.7% the prior day. Higher expected rates support USD and gold's opportunity cost.",
       "source_url": "https://www.reuters.com/business/dollar-holds-near-21-month-high-yen-faces-rising-intervention-risk-2026-12-02/",
-      "published": "2026-12-02"
+      "published": "2026-12-02",
+      "title": "Dollar and Fed repricing"
     },
     {
       "name": "Treasury yields",
       "bias": "negative near term",
       "detail": "The 10-year nominal Treasury yield was reported at 5.069%, after reaching 5.076% in Asian trade. Latest official 10-year real-yield observation was 2.78% for 30 Nov, updated 1 Dec; it is a daily lagged observation, not a live yield.",
       "source_url": "https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-amid-equity-optimism-fed-rate-hike-outlook-37c8f46b",
-      "published": "2026-12-02"
+      "published": "2026-12-02",
+      "title": "Treasury yields"
     },
     {
       "name": "JOLTS labour demand",
       "bias": "negative near term",
       "detail": "October job openings rose to 7.739m from revised 7.525m in September, supporting resilient labour demand. Hires were 5.365m versus 5.469m, so hiring flow was softer even as vacancies rose.",
       "source_url": "https://www.bls.gov/news.release/jolts.htm",
-      "published": "2026-12-01"
+      "published": "2026-12-01",
+      "title": "JOLTS labour demand"
     },
     {
       "name": "ISM manufacturing",
       "bias": "negative near term; prices sub-index eased",
       "detail": "November PMI 55.4 versus 55.0 consensus; employment 54.2 and new orders 56.9. Prices paid eased to 70.2 from 75.2 but remains elevated. Activity resilience supported the dollar/Fed repricing; easing prices are a partial counter-signal.",
       "source_url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf",
-      "published": "2026-12-01"
+      "published": "2026-12-01",
+      "title": "ISM manufacturing"
     },
     {
       "name": "Oil and Strait of Hormuz risk",
       "bias": "mixed",
       "detail": "Brent $95.08 and WTI $86.74 at 04:14 UTC after tanker attacks in the Strait of Hormuz. Geopolitical risk can support safe-haven demand, but the immediate oil/inflation/yield channel is currently supporting USD and weighing on gold.",
       "source_url": "https://www.reuters.com/business/energy/oil-prices-extend-gains-shipping-attacks-strait-hormuz-2026-12-02/",
-      "published": "2026-12-02"
+      "published": "2026-12-02",
+      "title": "Oil and Strait of Hormuz risk"
     },
     {
       "name": "Silver and precious-metals breadth",
       "bias": "slightly supportive",
       "detail": "Spot silver rose 0.6% to $43.35 in the Reuters 06:28 UTC report while gold was little changed after an earlier decline. Relative resilience, not confirmation of a gold reversal.",
       "source_url": "https://www.reuters.com/world/india/gold-drops-dollar-firms-us-jobs-data-focus-2026-12-02/",
-      "published": "2026-12-02"
+      "published": "2026-12-02",
+      "title": "Silver and precious-metals breadth"
     },
     {
       "name": "Gold ETF flows",
       "bias": "weekly headwind; YTD support",
       "detail": "WGC data for week ending 27 Nov show net ETF outflows $1,084.6m and holdings down 8.3t to 4,240.3t. Europe added 5.3t while North America lost 10.9t. YTD flows remained +$37.64bn and holdings +210.9t. Reporting incomplete: 40% of funds and 74.4% of AUM.",
       "source_url": "https://www.gold.org/download/file/21448/WMM_30_Nov_2026_Dollar%20done...for_now.pdf",
-      "published": "2026-11-30"
+      "published": "2026-11-30",
+      "title": "Gold ETF flows"
     },
     {
       "name": "Central-bank demand",
       "bias": "structural support",
       "detail": "WGC estimates Q3 official-sector demand at 321.2t, +42% y/y, and YTD at 675t, +6%. Estimate includes unreported buying; disclosed country-level purchases are only a partial picture.",
       "source_url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks",
-      "published": "2026-11-03"
+      "published": "2026-11-03",
+      "title": "Central-bank demand"
     }
   ],
   "levels": [
