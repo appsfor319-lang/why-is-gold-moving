@@ -1,0 +1,783 @@
+{
+  "updated_at": "2026-12-02T07:47:18Z",
+  "review_timestamp": "2026-12-02T07:47:18Z",
+  "snapshot_label": "Source-checked research · Wednesday 2 Dec 2026 · market open · Reuters spot $3,605.40 at 06:28 UTC / 07:28 Algeria; FXNX last hourly CFD close $3,608.57 at 07:00 UTC / 08:00 Algeria · review 07:47 UTC / 08:47 Algeria",
+  "price_reference": {
+    "instrument": "XAUUSD spot reference (not an OANDA executable quote)",
+    "spot": 3605.4,
+    "currency": "USD/oz",
+    "quote_source": "Reuters",
+    "quote_time_utc": "2026-12-02T06:28:00Z",
+    "quote_time_algeria": "2026-12-02T07:28:00+01:00",
+    "retrieved_at_utc": "2026-12-02T07:47:18Z",
+    "age_minutes_at_review": 79,
+    "source_minimum_delay_minutes": 15,
+    "effective_minimum_age_minutes": 94,
+    "market_status": "Open · Wednesday 2 Dec 2026 · Europe session",
+    "futures": {
+      "contract": "US gold futures for December delivery (exchange not specified in Reuters article)",
+      "price": 3602.7,
+      "quote_time_utc": "2026-12-02T06:28:00Z",
+      "source": "Reuters · same market report",
+      "spot_minus_futures_usd": 2.7,
+      "note": "Futures quote is reported in the same article; a separate exact tick timestamp is not specified."
+    },
+    "secondary_quotes": [
+      {
+        "source": "FXNX MT5 CFD feed",
+        "price": 3608.57,
+        "quote_time_utc": "2026-12-02T07:00:00Z",
+        "quote_time_algeria": "2026-12-02T08:00:00+01:00",
+        "note": "Latest hourly close, 47 minutes before review; third-party CFD, not OANDA."
+      },
+      {
+        "source": "FXNX Research Desk MT5 CFD feed",
+        "price": 3602.84,
+        "quote_time_utc": "2026-12-02T05:06:00Z",
+        "note": "08:06 GMT+3 briefing; earlier cross-check."
+      },
+      {
+        "source": "LSEG via WSJ",
+        "price": 3584,
+        "quote_time_utc": "2026-12-02T04:06:00Z",
+        "note": "Earlier Asian-trade quote; not simultaneous with Reuters."
+      },
+      {
+        "source": "LSEG via WSJ",
+        "price": 3589.6,
+        "quote_time_utc": "2026-12-02T02:09:00Z",
+        "note": "Earlier Asian-trade quote; not simultaneous with Reuters."
+      }
+    ],
+    "cross_feed_range": {
+      "low": 3584,
+      "high": 3608.57,
+      "note": "Different providers and timestamps over 2h54m; not a simultaneous spread."
+    },
+    "session_range": {
+      "low": 3570.35,
+      "low_time_utc": "2026-12-02T03:00:00Z",
+      "high": 3619.65,
+      "high_time_utc": "2026-12-02T05:00:00Z",
+      "last_hourly_close": 3608.57,
+      "last_hourly_close_utc": "2026-12-02T07:00:00Z",
+      "source": "FXNX MT5 1h candles",
+      "session_definition": "Day in progress from 00:00 GMT+3; third-party CFD feed, not OANDA."
+    },
+    "range_24h": {
+      "low": 3570.35,
+      "high": 3677.41,
+      "source": "FXNX 08:06 GMT+3 briefing; third-party MT5 CFD feed"
+    },
+    "note": "Reuters spot quote $3,605.40 at 06:28 UTC was 79 minutes old at review and Reuters states quotes are delayed at least 15 minutes. FXNX's latest hourly close $3,608.57 at 07:00 UTC was 47 minutes old. The two feeds are close but not simultaneous. No verified live OANDA tick."
+  },
+  "bias": "Near-term cautious bearish below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance; 4H/daily correction remains down. Long-term structural case constructive but conditional.",
+  "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Latest FXNX hourly close was 47 minutes old and Reuters quote 79 minutes old plus minimum 15-minute delay; neither is a live OANDA executable tick.",
+  "bottom_line": "The rebound has not repaired the trend. Latest timestamped references cluster at $3,605–$3,609: Reuters spot $3,605.40 at 06:28 UTC and FXNX last hourly CFD close $3,608.57 at 07:00 UTC. Price is below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance, but above the $3,587.45 prior low and $3,570.35 session low. Strong USD, 5%+ nominal yields, resilient JOLTS/ISM and Fed repricing keep near-term pressure; oil risk and structural central-bank demand are counterweights. ADP at 13:15 UTC is next. Reclaim $3,625 then $3,652–$3,662/$3,690–$3,710 to improve; lose $3,587/$3,572–$3,562 and then $3,535–$3,530 to expose $3,500/$3,426.67.",
+  "drivers": [
+    {
+      "name": "Dollar and Fed repricing",
+      "bias": "negative near term",
+      "detail": "Reuters reported DXY 104.7 after a 104.78 high, strongest since March 2025. Reuters' gold report showed an 89% chance of a 25bp hike and 11% of a 50bp hike next week; its earlier currency report put 50bp odds at 11.6% versus 4.7% the prior day. Higher expected rates support USD and gold's opportunity cost.",
+      "source_url": "https://www.reuters.com/business/dollar-holds-near-21-month-high-yen-faces-rising-intervention-risk-2026-12-02/",
+      "published": "2026-12-02"
+    },
+    {
+      "name": "Treasury yields",
+      "bias": "negative near term",
+      "detail": "The 10-year nominal Treasury yield was reported at 5.069%, after reaching 5.076% in Asian trade. Latest official 10-year real-yield observation was 2.78% for 30 Nov, updated 1 Dec; it is a daily lagged observation, not a live yield.",
+      "source_url": "https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-amid-equity-optimism-fed-rate-hike-outlook-37c8f46b",
+      "published": "2026-12-02"
+    },
+    {
+      "name": "JOLTS labour demand",
+      "bias": "negative near term",
+      "detail": "October job openings rose to 7.739m from revised 7.525m in September, supporting resilient labour demand. Hires were 5.365m versus 5.469m, so hiring flow was softer even as vacancies rose.",
+      "source_url": "https://www.bls.gov/news.release/jolts.htm",
+      "published": "2026-12-01"
+    },
+    {
+      "name": "ISM manufacturing",
+      "bias": "negative near term; prices sub-index eased",
+      "detail": "November PMI 55.4 versus 55.0 consensus; employment 54.2 and new orders 56.9. Prices paid eased to 70.2 from 75.2 but remains elevated. Activity resilience supported the dollar/Fed repricing; easing prices are a partial counter-signal.",
+      "source_url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf",
+      "published": "2026-12-01"
+    },
+    {
+      "name": "Oil and Strait of Hormuz risk",
+      "bias": "mixed",
+      "detail": "Brent $95.08 and WTI $86.74 at 04:14 UTC after tanker attacks in the Strait of Hormuz. Geopolitical risk can support safe-haven demand, but the immediate oil/inflation/yield channel is currently supporting USD and weighing on gold.",
+      "source_url": "https://www.reuters.com/business/energy/oil-prices-extend-gains-shipping-attacks-strait-hormuz-2026-12-02/",
+      "published": "2026-12-02"
+    },
+    {
+      "name": "Silver and precious-metals breadth",
+      "bias": "slightly supportive",
+      "detail": "Spot silver rose 0.6% to $43.35 in the Reuters 06:28 UTC report while gold was little changed after an earlier decline. Relative resilience, not confirmation of a gold reversal.",
+      "source_url": "https://www.reuters.com/world/india/gold-drops-dollar-firms-us-jobs-data-focus-2026-12-02/",
+      "published": "2026-12-02"
+    },
+    {
+      "name": "Gold ETF flows",
+      "bias": "weekly headwind; YTD support",
+      "detail": "WGC data for week ending 27 Nov show net ETF outflows $1,084.6m and holdings down 8.3t to 4,240.3t. Europe added 5.3t while North America lost 10.9t. YTD flows remained +$37.64bn and holdings +210.9t. Reporting incomplete: 40% of funds and 74.4% of AUM.",
+      "source_url": "https://www.gold.org/download/file/21448/WMM_30_Nov_2026_Dollar%20done...for_now.pdf",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "Central-bank demand",
+      "bias": "structural support",
+      "detail": "WGC estimates Q3 official-sector demand at 321.2t, +42% y/y, and YTD at 675t, +6%. Estimate includes unreported buying; disclosed country-level purchases are only a partial picture.",
+      "source_url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks",
+      "published": "2026-11-03"
+    }
+  ],
+  "levels": [
+    {
+      "label": "Latest timestamped spot",
+      "price": 3605.4,
+      "note": "Reuters, 06:28 UTC / 07:28 Algeria; quotes delayed at least 15m."
+    },
+    {
+      "label": "Latest FXNX hourly close",
+      "price": 3608.57,
+      "note": "07:00 UTC / 08:00 Algeria; third-party MT5 CFD, not OANDA."
+    },
+    {
+      "label": "H1 SMA20",
+      "price": 3617.63,
+      "note": "FXNX 08:06 GMT+3 briefing; earlier indicator reading."
+    },
+    {
+      "label": "Daily pivot band",
+      "price": 3622.45,
+      "note": "Vexoda pivot 3,619.90 and FXNX pivot 3,624.99; different feeds/calculation inputs."
+    },
+    {
+      "label": "Prior-day low",
+      "price": 3587.45,
+      "note": "FXNX MT5 feed, 1 Dec completed session; touched during current day."
+    },
+    {
+      "label": "Session low",
+      "price": 3570.35,
+      "note": "FXNX MT5 day-in-progress range; 03:00 UTC."
+    },
+    {
+      "label": "FXNX S1",
+      "price": 3572.57,
+      "note": "FXNX classic pivot, set from previous day."
+    },
+    {
+      "label": "Vexoda support zone",
+      "price": 3572.46,
+      "note": "Zone 3,557.64–3,587.27; midpoint shown; two 4H reactions."
+    },
+    {
+      "label": "Vexoda S1",
+      "price": 3562.42,
+      "note": "Vexoda 2 Dec classic pivot."
+    },
+    {
+      "label": "FXNX S2",
+      "price": 3535.03,
+      "note": "FXNX classic pivot, set from previous day."
+    },
+    {
+      "label": "Vexoda S2",
+      "price": 3529.79,
+      "note": "Vexoda 2 Dec classic pivot."
+    },
+    {
+      "label": "WGC major support",
+      "price": 3500,
+      "note": "WGC weekly technical support; sustained break exposes $3,320 then $3,136."
+    },
+    {
+      "label": "20-day / major swing low",
+      "price": 3426.67,
+      "note": "FXNX daily history; aligns with StoneX/FXEmpire recent swing-low reference."
+    },
+    {
+      "label": "Vexoda R1",
+      "price": 3652.53,
+      "note": "Vexoda 2 Dec classic pivot."
+    },
+    {
+      "label": "FXNX R1",
+      "price": 3662.53,
+      "note": "FXNX classic pivot, set from previous day."
+    },
+    {
+      "label": "Prior-day high",
+      "price": 3677.41,
+      "note": "FXNX MT5 feed, 1 Dec completed session."
+    },
+    {
+      "label": "4H supply zone midpoint",
+      "price": 3695.14,
+      "note": "Zone 3,685.41–3,704.87; Vexoda 2 Dec analysis, three reactions."
+    },
+    {
+      "label": "R2 / WGC resistance band",
+      "price": 3710.01,
+      "note": "Vexoda R2; WGC weekly resistance 3,690–3,710."
+    },
+    {
+      "label": "Vexoda R3",
+      "price": 3742.64,
+      "note": "Vexoda 2 Dec classic pivot."
+    },
+    {
+      "label": "WGC next resistance",
+      "price": 3787,
+      "note": "WGC weekly monitor; relevant only after sustained break above 3,690–3,710."
+    }
+  ],
+  "paths": [
+    {
+      "name": "Base · retest then range",
+      "trigger": "Price remains below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance; $3,587.45 prior low and $3,570.35 session low are tested and hold.",
+      "target": "First $3,587.45–$3,572.57/$3,562.42; if buyers defend and reclaim the pivot band, revisit $3,652.53 then $3,677.41.",
+      "invalidation": "Sustained acceptance above $3,710 shifts the balance toward recovery; confirmed break below $3,529.79 invalidates the base-range view."
+    },
+    {
+      "name": "Bear continuation",
+      "trigger": "Failure at $3,619.90–$3,624.99 / $3,652.53–$3,662.53, then break and failed reclaim of $3,587.45; stronger confirmation below $3,557.64–$3,529.79.",
+      "target": "$3,500 first, then recent low $3,426.67; if that fails, WGC structural references are $3,320 and $3,136.",
+      "invalidation": "Sustained acceptance above $3,710 weakens the near-term bearish case; reclaiming $3,870 materially challenges the correction structure."
+    },
+    {
+      "name": "Bull recovery",
+      "trigger": "Defend $3,557.64–$3,587.27, reclaim $3,619.90–$3,624.99 and $3,652.53–$3,662.53, then accept above $3,677.41 and $3,710.",
+      "target": "$3,742.64 first; then $3,787–$3,870 if breakout holds and USD/yields ease.",
+      "invalidation": "Sustained loss of $3,529.79 invalidates the recovery setup; a fresh low below $3,426.67 breaks the current rebound structure."
+    }
+  ],
+  "professional_views": [
+    {
+      "source": "Reuters · Dec 2 market report",
+      "view": "Spot $3,605.40 at 06:28 UTC after an earlier near-1% fall; US December-delivery futures $3,602.70. Strong dollar and next-week Fed hike pricing are immediate pressure; jobs data are next.",
+      "horizon": "Intraday / 1–5 sessions",
+      "url": "https://www.reuters.com/world/india/gold-drops-dollar-firms-us-jobs-data-focus-2026-12-02/",
+      "published": "Dec 2 · article 03:14 UTC; quote 06:28 UTC",
+      "short_term_bias": "Cautious bearish while USD and rate repricing persist",
+      "long_term_bias": "Not the focus",
+      "source_type": "Reuters market reporting"
+    },
+    {
+      "source": "StoneX · Fawad Razaqzada",
+      "view": "Near-term downside unless Friday payrolls materially weaken. Lower highs/lows remain; support $3,590, $3,500 and $3,426; resistance $3,690–$3,720 then $3,837–$3,870. A break below $3,500 could expose the low-$3,000s.",
+      "horizon": "Short term · days",
+      "url": "https://www.stonex.com/en-gb/news-and-analysis/gold-outlook-resilient-dollar-caps-xau-usd-upside-as-fed-hikes-loom/",
+      "published": "Dec 1 · 17:40 UTC",
+      "short_term_bias": "Bearish unless payrolls materially disappoint",
+      "long_term_bias": "Not the focus",
+      "source_type": "Original StoneX analyst article"
+    },
+    {
+      "source": "FXEmpire · James Hyerczyk",
+      "view": "Daily main trend still down, but the author keeps a counter-trend bullish bias while $3,565.64–$3,526.83 support holds. Reclaim $3,704.49 could open $3,787.76–$3,872.94; failure of $3,526.83 exposes $3,426.80.",
+      "horizon": "Swing · conditional counter-trend",
+      "url": "https://www.fxempire.com/forecasts/article/gold-price-forecast-dollar-breakout-tests-recovery-as-yields-climb-1648978",
+      "published": "Dec 1 · updated 20:20 UTC; quote 20:30 UTC",
+      "short_term_bias": "Counter-trend bullish only if support holds",
+      "long_term_bias": "Main daily trend down",
+      "source_type": "FXEmpire analyst forecast"
+    },
+    {
+      "source": "UBS · Joni Teves (reported by WSJ)",
+      "view": "UBS cut end-2026 target to $4,250 from $4,500; 2027 average to $4,600 from $4,800; end-2027 target remains $5,000. WSJ cites higher real rates, hawkish Fed repricing, dollar strength and liquidity selling as near-term pressure; physical investment and official-sector demand support the longer horizon. Original UBS note was not linked.",
+      "horizon": "Medium / long term",
+      "url": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-market-conditions-challenge-its-recovery-b335ccf1",
+      "published": "Dec 2 · 04:06 GMT",
+      "short_term_bias": "Measured near-term outlook",
+      "long_term_bias": "Constructive structural demand",
+      "source_type": "Secondary summary of UBS research note"
+    },
+    {
+      "source": "Standard Chartered · Fook Hien Yap and Vincent Tan (reported by Kitco)",
+      "view": "Strategists cut gold to Neutral allocation near term due resilient USD, hawkish Fed expectations and margin/liquidity selling, but retain the long-term case on fiscal concerns and EM central-bank demand. They identify $3,300 support and say a sustained break above $3,650 strengthens a recovery case toward $4,000.",
+      "horizon": "Near term and long term",
+      "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal",
+      "published": "Nov 30 · 18:59 UTC",
+      "short_term_bias": "Neutral / cautious near term",
+      "long_term_bias": "Constructive but conditional",
+      "source_type": "Kitco report quoting bank strategists"
+    },
+    {
+      "source": "WisdomTree · Nitesh Shah (Kitco interview)",
+      "view": "Shah's preliminary valuation model puts fair value just above $4,000 and he sees risks skewed to the upside, while acknowledging gold could fall another couple hundred dollars near term. This is an interview opinion, not an official WisdomTree target.",
+      "horizon": "Long term with near-term risk",
+      "url": "https://www.kitco.com/news/article/2026-11-30/golds-fair-value-remains-above-4000-risks-skewed-upside-wisdomtrees-nitesh",
+      "published": "Nov 30 · 19:55 UTC; updated 20:04 UTC",
+      "short_term_bias": "Near-term volatility possible",
+      "long_term_bias": "Bullish valuation view",
+      "source_type": "Kitco interview with WisdomTree research head"
+    },
+    {
+      "source": "World Gold Council · Weekly Markets Monitor",
+      "view": "WGC's Nov 30 monitor (data through Nov 27) said oversold-bounce signals were building, DXY looked stretched and $3,500 support had held; resistance $3,690–$3,710. This prior-week counterpoint is now challenged by the Dec 2 USD/yield breakout.",
+      "horizon": "Weekly / medium term",
+      "url": "https://www.gold.org/download/file/21448/WMM_30_Nov_2026_Dollar%20done...for_now.pdf",
+      "published": "Nov 30 · data through Nov 27",
+      "short_term_bias": "Bounce possible if USD rally stalls",
+      "long_term_bias": "Constructive on support and positioning",
+      "source_type": "Original WGC market monitor"
+    }
+  ],
+  "community_views": [
+    {
+      "source": "TradingView · HUB_RO · Testing Key 3595–3615 Sell Zone After Sharp Rebound",
+      "view": "Short idea: treats $3,595–$3,615 as a sell zone after a sharp rebound, with an upper wick around $3,607. It overlaps the latest price area, but publication time is not exposed.",
+      "label": "Community · short / rejection zone",
+      "url": "https://www.tradingview.com/chart/XAUUSD/FrBAiLoV-Testing-Key-3595-3615-Sell-Zone-After-Sharp-Rebound/",
+      "published": "Listing captured 2026-12-02; publication date not exposed; Updated badge shown",
+      "visible_engagement": "Raw visible counters 53 / 1 / 0 / 8; labels unavailable"
+    },
+    {
+      "source": "TradingView · Rohan_analyst · XAUUSD / GOLD",
+      "view": "Short idea: identifies $3,618–$3,655 as resistance. Near current pivot/R1 area; idea date is not exposed.",
+      "label": "Community · short / resistance",
+      "url": "https://www.tradingview.com/chart/XAUUSD/a6vR3PVX-XAUUSD-GOLD/",
+      "published": "Listing captured 2026-12-02; publication date not exposed; Updated badge shown",
+      "visible_engagement": "Raw visible counters 44 / 2 / 0 / 6; labels unavailable"
+    },
+    {
+      "source": "TradingView · SHAY_ANALYTICS · XAUUSD Selling Rejection",
+      "view": "Short idea based on a 4-hour selling rejection and bearish continuation; no independently verifiable current level or publication timestamp exposed.",
+      "label": "Community · bearish structure",
+      "url": "https://www.tradingview.com/chart/GOLD/ZRt67XJs-XAUUSD-Selling-Rejection/",
+      "published": "Listing captured 2026-12-02; publication date not exposed; Updated badge shown",
+      "visible_engagement": "Raw visible counters 62 / 1 / 8 / 4; labels unavailable"
+    },
+    {
+      "source": "TradingView · LegionQ8 · Gold's Technical Structure Points to Further Weakness To 3,430",
+      "view": "Short idea: treats below $3,600 as seller territory and around $3,430 as buyer territory. Latest timestamped quotes are just above $3,600; publication date not exposed.",
+      "label": "Community · short / downside target",
+      "url": "https://www.tradingview.com/chart/XAUUSD/tsa31pCj-Gold-s-Technical-Structure-Points-to-Further-Weakness-To-3-430/",
+      "published": "Listing captured 2026-12-02; publication date not exposed; Updated badge shown",
+      "visible_engagement": "Raw visible counters 50 / 6 / 2; labels unavailable"
+    },
+    {
+      "source": "TradingView · HAMED_AZ · XAUUSD",
+      "view": "Long/recovery idea: cites demand around $3,470–$3,550 and $3,700 resistance. Its text references a price near $3,654, so levels are stale versus today's $3,605–$3,609 references.",
+      "label": "Community · long / recovery",
+      "url": "https://www.tradingview.com/chart/XAUUSD/qpUdpvKW-XAUUSD/",
+      "published": "Listing captured 2026-12-02; publication date not exposed; Updated badge shown",
+      "visible_engagement": "Raw visible counters 65 / 6 / 3 / 3; labels unavailable"
+    },
+    {
+      "source": "TradingView · RLinda · GOLD Retest 3500 — News ahead, What's next?",
+      "view": "Bearish idea around $3,500–$3,575; text references earlier PCE/GDP catalysts, so catalyst context is stale and not treated as a fresh signal.",
+      "label": "Community · bearish / stale catalyst text",
+      "url": "https://www.tradingview.com/chart/XAUUSD/bg4izLeO-GOLD-Retest-3500-News-ahead-What-s-next/",
+      "published": "Listing captured 2026-12-02; publication date not exposed; Updated badge shown",
+      "visible_engagement": "Raw visible counters 70 / 1 / 8 / 0; labels unavailable"
+    }
+  ],
+  "positioning": "Latest official CFTC futures-only report: positions as of 24 Nov, released 30 Nov because Thanksgiving delayed the normal Friday publication. Managed Money held 122,882 long and 21,471 short COMEX gold futures (net +101,411), down 1,531 net contracts w/w; legacy non-commercial net long 157,349 (down 8,783), commercial net short 180,800, open interest 373,563 (down 34,271). WGC ETF data through 27 Nov show -$1.0846bn and -8.3t to 4,240.3t, although YTD flows remain +$37.64bn/+210.9t. WGC Q3 central-bank demand estimate 321.2t, +42% y/y, 675t YTD, +6%. WGC's 30 Nov COT chart itself still uses 17 Nov data; the later official CFTC 24 Nov report supersedes it. No live whale/order-book positioning is available.",
+  "sources": [
+    {
+      "name": "Reuters · Gold subdued as investors await US jobs data",
+      "url": "https://www.reuters.com/world/india/gold-drops-dollar-firms-us-jobs-data-focus-2026-12-02/",
+      "published": "2026-12-02 03:14 UTC; quote 06:28 UTC",
+      "attribution": "Sukanya Mitra / Reuters",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Primary market report; spot $3,605.40 and US December-delivery futures $3,602.70; Reuters quotes delayed at least 15 minutes."
+    },
+    {
+      "name": "Reuters · Dollar holds near 21-month high",
+      "url": "https://www.reuters.com/business/dollar-holds-near-21-month-high-yen-faces-rising-intervention-risk-2026-12-02/",
+      "published": "2026-12-02 02:34 UTC",
+      "attribution": "Jiaxing Li / Reuters",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "DXY 104.7 after 104.78 high; 50bp Fed hike odds 11.6% in this earlier report."
+    },
+    {
+      "name": "Reuters · Oil gains on Strait of Hormuz shipping attacks",
+      "url": "https://www.reuters.com/business/energy/oil-prices-extend-gains-shipping-attacks-strait-hormuz-2026-12-02/",
+      "published": "2026-12-02 02:21 UTC; quotes 04:14 UTC",
+      "attribution": "Mohi Narayan and Helen Clark / Reuters",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Brent $95.08 and WTI $86.74 at 04:14 UTC; tanker attacks raised supply-risk premium."
+    },
+    {
+      "name": "WSJ · US 10-year Treasury yield",
+      "url": "https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-amid-equity-optimism-fed-rate-hike-outlook-37c8f46b",
+      "published": "2026-12-02 · Asian trade; exact quote time not specified",
+      "attribution": "Emese Bartha / The Wall Street Journal",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Nominal 10-year yield reported at 5.069%, session high 5.076%."
+    },
+    {
+      "name": "WSJ · UBS gold price targets",
+      "url": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-market-conditions-challenge-its-recovery-b335ccf1",
+      "published": "2026-12-02 04:06 GMT",
+      "attribution": "Monica Gupta / WSJ; summarises UBS strategist Joni Teves",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Secondary summary of UBS note: end-2026 $4,250, 2027 average $4,600, end-2027 $5,000; original note not linked."
+    },
+    {
+      "name": "StoneX · Gold outlook: resilient dollar caps XAU/USD upside as Fed hikes loom",
+      "url": "https://www.stonex.com/en-gb/news-and-analysis/gold-outlook-resilient-dollar-caps-xau-usd-upside-as-fed-hikes-loom/",
+      "published": "2026-12-01 17:40 UTC",
+      "attribution": "Fawad Razaqzada, Market Analyst / StoneX",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Original StoneX analyst article; near-term downside unless payrolls materially weaken; supports $3,590/$3,500/$3,426."
+    },
+    {
+      "name": "FXEmpire · Gold Price Forecast: Dollar Breakout Tests Recovery as Yields Climb",
+      "url": "https://www.fxempire.com/forecasts/article/gold-price-forecast-dollar-breakout-tests-recovery-as-yields-climb-1648978",
+      "published": "2026-12-01 20:20 UTC; quote 20:30 UTC",
+      "attribution": "James Hyerczyk / FXEmpire",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Counter-trend bullish only if $3,565.64–$3,526.83 holds; breakout $3,704.49 targets $3,787.76–$3,872.94."
+    },
+    {
+      "name": "Kitco · WisdomTree fair-value interview",
+      "url": "https://www.kitco.com/news/article/2026-11-30/golds-fair-value-remains-above-4000-risks-skewed-upside-wisdomtrees-nitesh",
+      "published": "2026-11-30 19:55 UTC; updated 20:04 UTC",
+      "attribution": "Neils Christensen / Kitco; interview with Nitesh Shah, WisdomTree Head of Commodities and Macroeconomic Research",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Interview opinion, not a published WisdomTree target: preliminary fair value just above $4,000; near-term downside still possible."
+    },
+    {
+      "name": "Kitco · Standard Chartered near- and long-term gold view",
+      "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal",
+      "published": "2026-11-30 18:59 UTC; updated 19:01 UTC",
+      "attribution": "Ernest Hoffman / Kitco; quotes Standard Chartered strategists Fook Hien Yap and Vincent Tan",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Secondary bank-strategy report: Neutral allocation near term; $3,300 support; sustained break above $3,650 strengthens recovery case toward $4,000."
+    },
+    {
+      "name": "BLS · October 2026 JOLTS",
+      "url": "https://www.bls.gov/news.release/jolts.htm",
+      "published": "2026-12-01 10:00 ET",
+      "attribution": "U.S. Bureau of Labor Statistics",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Official: openings 7.739m vs revised 7.525m in September; hires 5.365m vs 5.469m."
+    },
+    {
+      "name": "ISM · November 2026 Manufacturing PMI",
+      "url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf",
+      "published": "2026-12-01 10:00 ET",
+      "attribution": "Institute for Supply Management; Susan Spence, CPSM, C.P.M.",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Official report: PMI 55.4 vs 55.0 consensus; employment 54.2; new orders 56.9; prices paid 70.2, down from 75.2."
+    },
+    {
+      "name": "World Gold Council · Weekly Markets Monitor",
+      "url": "https://www.gold.org/download/file/21448/WMM_30_Nov_2026_Dollar%20done...for_now.pdf",
+      "published": "2026-11-30; market data through 2026-11-27",
+      "attribution": "World Gold Council",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "WGC said oversold bounce signals were building and DXY looked stretched; weekly ETF flows -$1,084.6m, holdings 4,240.3t, demand -8.3t; reporting 40% of funds/74.4% of AUM complete. Its COT panel still uses 17 Nov due Thanksgiving."
+    },
+    {
+      "name": "World Gold Council · Q3 2026 central-bank demand",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks",
+      "published": "2026-11-03",
+      "attribution": "World Gold Council; Metals Focus and Refinitiv GFMS inputs",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Q3 official-sector demand estimate 321.2t, +42% y/y; YTD 675t, +6%; includes estimated unreported activity."
+    },
+    {
+      "name": "CFTC · COMEX gold legacy futures-only COT",
+      "url": "https://www.cftc.gov/dea/futures/deacmxsf.htm",
+      "published": "Positions 2026-11-24; page updated 2026-11-30",
+      "attribution": "U.S. Commodity Futures Trading Commission",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Official gold futures-only legacy report; non-commercial 202,707 long/45,358 short; commercial 64,935 long/245,735 short; open interest 373,563."
+    },
+    {
+      "name": "CFTC · COMEX gold disaggregated futures-only COT",
+      "url": "https://www.cftc.gov/dea/futures/other_lf.htm",
+      "published": "Positions 2026-11-24; page updated 2026-11-30",
+      "attribution": "U.S. Commodity Futures Trading Commission",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Official Managed Money positions: 122,882 long, 21,471 short, 34,555 spreading; directional net long 101,411 contracts."
+    },
+    {
+      "name": "CFTC · Commitments of Traders release schedule",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+      "published": "2026 schedule; accessed 2026-12-02",
+      "attribution": "U.S. Commodity Futures Trading Commission",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Official schedule: normally Friday 3:30 p.m. ET; 30 Nov was delayed for federal holiday; next scheduled release 4 Dec."
+    },
+    {
+      "name": "FRED · 10-year inflation-indexed Treasury yield (DFII10)",
+      "url": "https://fred.stlouisfed.org/series/DFII10",
+      "published": "Observation 2026-11-30: 2.78%; updated 2026-12-01 21:16 UTC",
+      "attribution": "Board of Governors of the Federal Reserve System via Federal Reserve Bank of St. Louis FRED",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Latest daily real-yield observation at review; one-day lag, not a live intraday yield."
+    },
+    {
+      "name": "Vexoda · XAU/USD technical analysis for 2 December",
+      "url": "https://vexoda.com/en/analysis/xauusd",
+      "published": "2026-12-02 session analysis, based on 2026-12-01 session",
+      "attribution": "Vexoda automated technical analysis",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Daily pivot 3,619.90; R1 3,652.53; R2 3,710.01; S1 3,562.42; S2 3,529.79; 4H trend down, RSI 35."
+    },
+    {
+      "name": "FXNX · XAUUSD Asia/Europe session data",
+      "url": "https://fxnx.com/en/analysis/xauusd-2026-12-02",
+      "published": "2026-12-02; latest hourly close 10:00 GMT+3 / 07:00 UTC",
+      "attribution": "FXNX Research Desk; MT5 CFD feed",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Last hourly close $3,608.57; day range $3,570.35–$3,619.65; previous-day low $3,587.45 and high $3,677.41. H1 SMA20 $3,617.63, H1 RSI 45, MACD histogram -2.45 from 08:06 GMT+3 briefing; not OANDA. Page metadata and dynamic day-summary timestamps differ, so exact candle timestamps are retained."
+    },
+    {
+      "name": "TradingView · XAUUSD public idea listing",
+      "url": "https://www.tradingview.com/symbols/XAUUSD/ideas/",
+      "published": "Listing captured 2026-12-02; individual idea dates not exposed",
+      "attribution": "TradingView community authors listed in community_views",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Exact idea links preserved; Updated badges visible but publication timestamps and counter labels not exposed; no consensus inferred."
+    },
+    {
+      "name": "BLS · November 2026 Employment Situation schedule",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "published": "Schedule accessed 2026-12-02",
+      "attribution": "U.S. Bureau of Labor Statistics",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "November payroll report scheduled 2026-12-04 at 08:30 ET / 13:30 UTC."
+    },
+    {
+      "name": "ISM · 2026 PMI report release calendar",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+      "published": "Calendar accessed 2026-12-02",
+      "attribution": "Institute for Supply Management",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "November Services PMI scheduled 2026-12-03 at 10:00 ET / 15:00 UTC."
+    },
+    {
+      "name": "Federal Reserve · FOMC meeting calendar",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "published": "2026 calendar; accessed 2026-12-02",
+      "attribution": "Board of Governors of the Federal Reserve System",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "Next FOMC meeting Dec 8-9; statement scheduled Dec 9 at 2:00 p.m. ET / 19:00 UTC."
+    },
+    {
+      "name": "BLS · November 2026 CPI release schedule",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "published": "Schedule accessed 2026-12-02",
+      "attribution": "U.S. Bureau of Labor Statistics",
+      "retrieved_at": "2026-12-02T07:47:18Z",
+      "status": "November CPI scheduled 2026-12-10 at 08:30 ET / 13:30 UTC."
+    }
+  ],
+  "limitations": [
+    "Latest Reuters spot quote is 79 minutes old at review and Reuters says quotes are delayed at least 15 minutes; FXNX last hourly close is 47 minutes old. Neither is a live executable OANDA tick.",
+    "No direct OANDA XAUUSD quote was verified. Current session range is from FXNX MT5 CFD candles; technical levels also use Vexoda and other secondary sources.",
+    "FXNX page metadata says its latest briefing was updated at 08:06 GMT+3 while its dynamic day-summary shows hourly data through 10:00 GMT+3. The hourly candle timestamp and range are used explicitly; the page's generic update label is not treated as the candle timestamp.",
+    "The separate mechanical snapshot is stale and its 15-minute refresh workflow has no newer successful run recorded since 1 Dec 11:47 UTC. It was not used to set or overwrite this deep forecast.",
+    "TradingView listing shows Updated badges but not individual publication timestamps; visible counter tuples have no labels and are not treated as engagement metrics or consensus.",
+    "No original X post passed direct-access/authentication checks. Three X links embedded in the official ISM article were inaccessible directly and excluded; social_posts remains empty.",
+    "No verified COMEX DOM, heatmap, footprint or resting-liquidity data were available; no institutional order-flow claims are made.",
+    "Latest official 10-year real-yield observation is daily and dated 30 Nov (2.78%), not an intraday quote. Nominal and real yield timestamps are not matched, so no breakeven calculation is inferred.",
+    "No calibrated forecasting model supports probabilities; all scenario confidence is qualitative."
+  ],
+  "horizon_outlook": [
+    {
+      "horizon": "Intraday · Wednesday 2 Dec",
+      "bias": "Cautious bearish below $3,619.90–$3,624.99",
+      "view": "Latest timestamped Reuters spot $3,605.40 at 06:28 UTC; FXNX last hourly CFD close $3,608.57 at 07:00 UTC. Price is below the pivot band and H1 SMA20 $3,617.63. ADP due 13:15 UTC / 14:15 Algeria; no result at review.",
+      "trigger": "Reclaim $3,619.90–$3,624.99 then $3,652.53–$3,662.53 for recovery; reject there and lose $3,587.45/$3,572.57 for downside continuation.",
+      "target": "Downside $3,587.45 → $3,572.57/$3,562.42 → $3,535.03/$3,529.79. Upside $3,652.53–$3,662.53 → $3,677.41 → $3,690–$3,710.",
+      "invalidation": "Bearish lean weakens on sustained acceptance above $3,710; downside acceleration is not confirmed until $3,557–$3,530 fails."
+    },
+    {
+      "horizon": "Short swing · 1–5 sessions",
+      "bias": "Cautious bearish while below $3,710; neutral if $3,500–$3,587 support holds",
+      "view": "Strong dollar, 5%+ nominal yields and resilient JOLTS/ISM weigh on gold; WGC's prior-week oversold-bounce thesis and central-bank demand are counter-signals. Payrolls and Fed guidance matter more than a single ADP print.",
+      "trigger": "A close below $3,529.79 reinforces continuation; acceptance above $3,710/$3,870 signals recovery and trend repair.",
+      "target": "Bear $3,500/$3,426.67; base retest $3,587–$3,562; bull $3,742.64 then $3,787–$3,870.",
+      "invalidation": "Sustained reclaim above $3,870 challenges the short-swing bearish case; a fresh low below $3,426.67 breaks the current rebound."
+    },
+    {
+      "horizon": "Medium term · weeks",
+      "bias": "Cautious bearish correction until trend repair",
+      "view": "Spot remains 9.6% below its 50-day and 17.2% below its 200-day averages in the FXNX daily feed; Vexoda's 4H trend is down and RSI 35. ETF weekly outflows and firm USD/yields remain headwinds. WGC sees $3,500 as major support and $3,690–$3,710 as first recovery confirmation.",
+      "trigger": "Sustained recovery above $3,870 and then $3,943–$4,045 with easing USD/real yields improves structure; sustained loss of $3,500 confirms deeper correction.",
+      "target": "No calibrated medium-term target. Downside references $3,426.67, then WGC $3,320/$3,136 if $3,500 fails; upside references $3,870/$3,943–$4,045 only after trend repair.",
+      "invalidation": "A durable higher-high structure above $4,045 with softer USD/real yields invalidates the cautious correction view."
+    },
+    {
+      "horizon": "Longer term · months",
+      "bias": "Constructive but conditional; high uncertainty",
+      "view": "WGC Q3 estimates 321.2t central-bank demand (+42% y/y) and 675t YTD; YTD ETF flows remain positive despite latest weekly outflow. UBS revised 2026/2027 targets and WisdomTree's fair-value view remain bullish long term, while Standard Chartered is Neutral near term and sees $3,300 support.",
+      "trigger": "Sustained official-sector demand, renewed ETF inflows, lower real yields/USD and a repaired price structure support the bullish thesis.",
+      "target": "Dated analyst references, not this engine's calibrated targets: UBS $4,250 end-2026, $4,600 average 2027 and $5,000 end-2027; WisdomTree interview model fair value just above $4,000.",
+      "invalidation": "Persistent real-yield/USD strength, continued ETF outflows and a structural loss of WGC $3,320/$3,136 support materially weaken the long-term constructive case."
+    }
+  ],
+  "positioning_data": {
+    "cftc": {
+      "report_date": "2026-11-24",
+      "release_date": "2026-11-30",
+      "delay_days": 6,
+      "release_note": "Thanksgiving holiday delayed the normal Friday 3:30 p.m. ET publication to Monday 30 Nov.",
+      "contract": "COMEX Gold futures, 100 troy ounces",
+      "open_interest": 373563,
+      "open_interest_change": -34271,
+      "legacy_noncommercial_long": 202707,
+      "legacy_noncommercial_short": 45358,
+      "legacy_noncommercial_net": 157349,
+      "legacy_noncommercial_net_change": -8783,
+      "commercial_long": 64935,
+      "commercial_short": 245735,
+      "commercial_net": -180800,
+      "commercial_net_change": 12950,
+      "managed_money_long": 122882,
+      "managed_money_short": 21471,
+      "managed_money_spreading": 34555,
+      "managed_money_net": 101411,
+      "managed_money_net_change": -1531,
+      "source_url": "https://www.cftc.gov/dea/futures/other_lf.htm",
+      "legacy_source_url": "https://www.cftc.gov/dea/futures/deacmxsf.htm"
+    },
+    "wgc_weekly": {
+      "week_ending": "2026-11-27",
+      "report_date": "2026-11-30",
+      "global_flows_usd_millions": -1084.6,
+      "global_demand_tonnes": -8.3,
+      "global_holdings_tonnes": 4240.3,
+      "north_america_tonnes": -10.9,
+      "europe_tonnes": 5.3,
+      "asia_tonnes": -3.2,
+      "other_tonnes": 0.5,
+      "ytd_flows_usd_millions": 37643.7,
+      "ytd_demand_tonnes": 210.9,
+      "reporting_completeness_funds_percent": 40,
+      "reporting_completeness_aum_percent": 74.4,
+      "source_url": "https://www.gold.org/download/file/21448/WMM_30_Nov_2026_Dollar%20done...for_now.pdf"
+    },
+    "central_bank_q3": {
+      "q3_2026_tonnes": 321.2,
+      "q3_yoy_change_percent": 42,
+      "ytd_2026_tonnes": 675,
+      "ytd_yoy_change_percent": 6,
+      "data_through": "2026-09-30",
+      "source_url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks",
+      "note": "WGC estimate includes unreported activity; reported country-level purchases are partial."
+    }
+  },
+  "x_social": {
+    "status": "No qualifying authenticated original X posts available; no X sentiment included.",
+    "checked_at": "2026-12-02T07:47:18Z",
+    "reason": "Three posts embedded by the official ISM website had exact X permalinks, but the direct X pages were inaccessible during this review; excluded rather than treated as authenticated.",
+    "unavailable_candidates": [
+      {
+        "account": "@ism",
+        "permalink": "https://x.com/ism/status/2127789166830428662",
+        "affiliation": "Embedded on official ISM report page",
+        "status": "Direct X post inaccessible; excluded."
+      },
+      {
+        "account": "@GregDaco",
+        "permalink": "https://x.com/GregDaco/status/2127811030156038300",
+        "affiliation": "Embedded on official ISM report page; affiliation not independently confirmed in this run",
+        "status": "Direct X post inaccessible; excluded."
+      },
+      {
+        "account": "@MrMBrown",
+        "permalink": "https://x.com/MrMBrown/status/2127782106721853563",
+        "affiliation": "Embedded on official ISM report page; affiliation not independently confirmed in this run",
+        "status": "Direct X post inaccessible; excluded."
+      }
+    ]
+  },
+  "social_posts": [],
+  "short_term_bias": "Cautious bearish below $3,619.90–$3,624.99; major resistance $3,690–$3,710.",
+  "short_term_summary": "Wednesday 2 Dec: Reuters spot $3,605.40 at 06:28 UTC / 07:28 Algeria, US December-delivery futures $3,602.70; Reuters quotes delayed at least 15m. FXNX last hourly CFD close $3,608.57 at 07:00 UTC / 08:00 Algeria. Session range $3,570.35–$3,619.65, last hourly close near $3,609. Price remains below the $3,619.90–$3,624.99 pivot band and H1 SMA20 $3,617.63; Vexoda 4H trend down, RSI35. USD near 21-month high, 10-year nominal yield 5.069%, Fed hike odds 89% for 25bp / 11% for 50bp. JOLTS openings 7.739m and ISM PMI55.4 were resilient; ADP due13:15 UTC, payrolls Friday. WGC's prior-week oversold-bounce view is a counter-signal, but dollar/yields have since strengthened.",
+  "short_term_target": "First support $3,587.45, then FXNX S1 $3,572.57 / Vexoda support $3,557.64–$3,587.27 and S1 $3,562.42; then $3,535.03/$3,529.79, $3,500 and $3,426.67. Recovery only after reclaim $3,619.90–$3,624.99 and $3,652.53–$3,662.53; then $3,677.41 and $3,690–$3,710.",
+  "short_term_confidence": "Qualitative low-to-moderate; no calibrated probabilities. Latest FXNX hourly close is 47m old; Reuters quote 79m old plus minimum 15m delay; no OANDA tick.",
+  "long_term_bias": "Constructive but conditional; near- and medium-term trend remains corrective.",
+  "long_term_summary": "UBS revised its end-2026 target to $4,250, 2027 average to $4,600 and end-2027 to $5,000 (WSJ summary of UBS note, Dec2). WisdomTree's Nitesh Shah said a preliminary model fair value is just above $4,000 but near-term downside remains possible. Standard Chartered cut its allocation to Neutral near term, sees $3,300 support and recovery toward $4,000 only after a sustained break above $3,650. WGC Q3 central-bank demand 321.2t (+42% y/y) and 675t YTD is structural support; weekly ETF outflows and high USD/yields are near-term headwinds. These views are dated and dispersed, not consensus.",
+  "long_term_confidence": "Qualitative low-to-moderate; structural demand supports the case, but rate path, USD, liquidity and analyst-target dispersion leave high uncertainty.",
+  "live_snapshot_status": "STALE — separate mechanical snapshot last updated 2026-12-01T11:47:30Z (about 20 hours before this review), showing XAUS gold $3,695.60 at capture. No later successful 15-minute refresh workflow run appears in the latest GitHub Actions history. Retained separately and not used to set or overwrite this deeper forecast.",
+  "upcoming_catalysts": [
+    {
+      "event": "ADP National Employment Report · November",
+      "date": "2026-12-02",
+      "time_utc": "13:15",
+      "time_algeria": "14:15",
+      "importance": "High",
+      "why": "Private payrolls ahead of Friday BLS report; Bloomberg consensus in WGC calendar 80k vs 86k prior. No result at review.",
+      "url": "https://adpemploymentreport.com/"
+    },
+    {
+      "event": "ISM Services PMI · November",
+      "date": "2026-12-03",
+      "time_utc": "15:00",
+      "time_algeria": "16:00",
+      "importance": "High",
+      "why": "Activity and prices sub-index can change USD/yield expectations.",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
+    },
+    {
+      "event": "US Employment Situation / November payrolls",
+      "date": "2026-12-04",
+      "time_utc": "13:30",
+      "time_algeria": "14:30",
+      "importance": "Very high",
+      "why": "Main labour-market catalyst ahead of Fed; WGC/Bloomberg consensus 90k, prior 165k.",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+    },
+    {
+      "event": "CFTC COT · next scheduled report",
+      "date": "2026-12-04",
+      "time_utc": "20:30",
+      "time_algeria": "21:30",
+      "importance": "Medium",
+      "why": "Expected report for positions as of 1 Dec; CFTC normally publishes 3:30 p.m. ET, subject to holiday changes.",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
+    },
+    {
+      "event": "FOMC meeting / decision",
+      "date": "2026-12-08/09",
+      "time_utc": "2026-12-09 19:00",
+      "time_algeria": "2026-12-09 20:00",
+      "importance": "Very high",
+      "why": "Policy decision and projections; markets price a 25bp hike with a meaningful 50bp tail.",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+      "event": "US CPI · November",
+      "date": "2026-12-10",
+      "time_utc": "13:30",
+      "time_algeria": "14:30",
+      "importance": "Very high",
+      "why": "Inflation test after the Fed decision; can reset real yields and USD.",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+    }
+  ],
+  "technical_structure": {
+    "trend": "Daily and 4H trend down; lower-high/lower-low structure remains intact after rebound from $3,426.67.",
+    "momentum": "FXNX 08:06 GMT+3 briefing: H1 RSI45, MACD histogram -2.45, price below H1 SMA20 $3,617.63; daily RSI36.1. Vexoda daily RSI35 and 4H trend down.",
+    "volatility": "FXNX last completed day ATR(14) 103.1 points (2.86%) for 1 Dec; historical volatility gauge, not a forecast.",
+    "session_range": "FXNX MT5 1h day-in-progress range $3,570.35–$3,619.65; low 03:00 UTC, high 05:00 UTC, last hourly close $3,608.57 at 07:00 UTC.",
+    "key_structure": "Price references $3,605.40 Reuters / $3,608.57 FXNX are below the $3,619.90–$3,624.99 pivot band and H1 SMA20 $3,617.63, above prior-day low $3,587.45. First resistance $3,652.53–$3,662.53, prior high $3,677.41, then supply $3,685.41–$3,704.87/$3,710.01.",
+    "intraday_session_levels": "Session high/low from FXNX third-party MT5 feed only; not OANDA. No verified OANDA 5-minute session map.",
+    "liquidity": "No verified DOM, heatmap, footprint or resting-liquidity data; no institutional liquidity or whale-order-flow inference."
+  },
+  "source_freshness": {
+    "reviewed_at_utc": "2026-12-02T07:47:18Z",
+    "reviewed_at_algeria": "2026-12-02T08:47:18+01:00",
+    "spot_quote": "Reuters timestamp 06:28 UTC, 79m old at review plus minimum 15m delay; FXNX last hourly close 07:00 UTC, 47m old.",
+    "dxy": "Reuters 02:34 UTC report; macro reference, not a live tick.",
+    "nominal_yield": "WSJ Asian-session report; exact tick time not specified.",
+    "real_yield": "FRED daily observation 30 Nov at 2.78%, updated 1 Dec.",
+    "cot": "Positions 24 Nov, report 30 Nov; six calendar days old at review.",
+    "etf": "WGC flows week ending 27 Nov, report 30 Nov.",
+    "tradingview": "Listing accessed 2 Dec; individual dates and counter labels unavailable.",
+    "x_social": "No qualifying direct X posts; three embedded candidate permalinks inaccessible.",
+    "mechanical_snapshot": "Stale; last update 1 Dec 11:47:30 UTC."
+  },
+  "review_status": "Daily source review completed; market open; quote timestamps and delays disclosed; no probabilities assigned; deep research kept separate from stale mechanical snapshot."
+}
