@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-02T07:47:18Z",
-  "review_timestamp": "2026-12-02T07:47:18Z",
-  "snapshot_label": "Source-checked research · Wednesday 2 Dec 2026 · market open · Reuters spot $3,605.40 at 06:28 UTC / 07:28 Algeria; FXNX last hourly CFD close $3,608.57 at 07:00 UTC / 08:00 Algeria · review 07:47 UTC / 08:47 Algeria",
+  "updated_at": "2026-12-02T08:15:17Z",
+  "review_timestamp": "2026-12-02T08:15:17Z",
+  "snapshot_label": "Source-checked research · Wednesday 2 Dec 2026 · market open · last primary Reuters spot $3,605.40 at 06:28 UTC / 07:28 Algeria; FXNX last hourly CFD close $3,608.57 at 07:00 UTC / 08:00 Algeria; conflicting later secondary quote checks not trusted · review 08:15 UTC / 09:15 Algeria",
   "price_reference": {
     "instrument": "XAUUSD spot reference (not an OANDA executable quote)",
     "spot": 3605.4,
@@ -9,10 +9,10 @@
     "quote_source": "Reuters",
     "quote_time_utc": "2026-12-02T06:28:00Z",
     "quote_time_algeria": "2026-12-02T07:28:00+01:00",
-    "retrieved_at_utc": "2026-12-02T07:47:18Z",
-    "age_minutes_at_review": 79,
+    "retrieved_at_utc": "2026-12-02T08:15:17Z",
+    "age_minutes_at_review": 107,
     "source_minimum_delay_minutes": 15,
-    "effective_minimum_age_minutes": 94,
+    "effective_minimum_age_minutes": 122,
     "market_status": "Open · Wednesday 2 Dec 2026 · Europe session",
     "futures": {
       "contract": "US gold futures for December delivery (exchange not specified in Reuters article)",
@@ -47,6 +47,18 @@
         "price": 3589.6,
         "quote_time_utc": "2026-12-02T02:09:00Z",
         "note": "Earlier Asian-trade quote; not simultaneous with Reuters."
+      },
+      {
+        "source": "GoldSpotPrice.org",
+        "price": 3585.6,
+        "quote_time_utc": "2026-12-02T06:41:00Z",
+        "note": "Displayed quote at 06:41 UTC; its page also contains internally inconsistent historical/performance fields, so this value is treated as an unverified conflict, not a trusted current quote."
+      },
+      {
+        "source": "Mitrade",
+        "price": 3596.72,
+        "quote_time_utc": null,
+        "note": "2 Dec technical article's chart reference; exact quote timestamp is not disclosed, so not used as a live price."
       }
     ],
     "cross_feed_range": {
@@ -69,14 +81,31 @@
       "high": 3677.41,
       "source": "FXNX 08:06 GMT+3 briefing; third-party MT5 CFD feed"
     },
-    "note": "Reuters spot quote $3,605.40 at 06:28 UTC was 79 minutes old at review and Reuters states quotes are delayed at least 15 minutes. FXNX's latest hourly close $3,608.57 at 07:00 UTC was 47 minutes old. The two feeds are close but not simultaneous. No verified live OANDA tick.",
+    "note": "At 08:15 UTC review, Reuters' primary spot reference $3,605.40 at 06:28 UTC is 107 minutes old; Reuters quotes carry a minimum 15-minute delay, so effective minimum age is at least 122 minutes. FXNX's last hourly CFD close $3,608.57 at 07:00 UTC is 75 minutes old and is not OANDA. GoldSpotPrice.org displayed $3,585.60 at 06:41 UTC but its page has internally inconsistent historical/performance fields; Mitrade displayed $3,596.72 without a quote timestamp. These are not simultaneous reliable ticks. Market is open, but no dependable current spot or OANDA executable quote was verified.",
     "low": 3605.4,
     "high": 3608.57,
-    "reference_range_note": "Cross-provider timestamped references: Reuters $3,605.40 at 06:28 UTC and FXNX last hourly CFD close $3,608.57 at 07:00 UTC; not a simultaneous spread."
+    "reference_range_note": "Primary Reuters reference $3,605.40 at 06:28 UTC and FXNX last hourly CFD close $3,608.57 at 07:00 UTC; different sources/times, not a simultaneous spread. Additional secondary display checks conflict and are not trusted.",
+    "current_quote_status": "Stale / conflicting secondary checks · no reliable live tick or verified OANDA quote",
+    "unverified_quote_checks": [
+      {
+        "source": "GoldSpotPrice.org",
+        "price": 3585.6,
+        "quote_time_utc": "2026-12-02T06:41:00Z",
+        "url": "https://www.goldspotprice.org/gold-price-today/",
+        "status": "Unverified: page's own historical/performance fields contain malformed/inconsistent values; excluded from primary price selection."
+      },
+      {
+        "source": "Mitrade",
+        "price": 3596.72,
+        "quote_time_utc": null,
+        "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-3600-ism-yields-ubs-cut",
+        "status": "Secondary technical article; quote timestamp not exposed."
+      }
+    ]
   },
-  "bias": "Near-term cautious bearish below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance; 4H/daily correction remains down. Long-term structural case constructive but conditional.",
-  "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Latest FXNX hourly close was 47 minutes old and Reuters quote 79 minutes old plus minimum 15-minute delay; neither is a live OANDA executable tick.",
-  "bottom_line": "The rebound has not repaired the trend. Latest timestamped references cluster at $3,605–$3,609: Reuters spot $3,605.40 at 06:28 UTC and FXNX last hourly CFD close $3,608.57 at 07:00 UTC. Price is below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance, but above the $3,587.45 prior low and $3,570.35 session low. Strong USD, 5%+ nominal yields, resilient JOLTS/ISM and Fed repricing keep near-term pressure; oil risk and structural central-bank demand are counterweights. ADP at 13:15 UTC is next. Reclaim $3,625 then $3,652–$3,662/$3,690–$3,710 to improve; lose $3,587/$3,572–$3,562 and then $3,535–$3,530 to expose $3,500/$3,426.67.",
+  "bias": "Near-term cautious bearish below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance; 4H/daily correction remains down. Long-term structural case constructive but conditional. No fresh intraday execution call until a reliable live quote is available.",
+  "confidence": "Qualitative low; near-term cautious bearish structure remains, but quote freshness and cross-provider disagreement prevent a reliable live entry assessment. No calibrated probabilities.",
+  "bottom_line": "The directional read is unchanged, but quote quality has deteriorated: Reuters' latest primary spot reference is $3,605.40 at 06:28 UTC (107 minutes old at review, plus at least 15 minutes Reuters delay); FXNX's last hourly CFD close is $3,608.57 at 07:00 UTC (75 minutes old). Later secondary checks displayed $3,585.60 and $3,596.72 but are either internally inconsistent or untimestamped, so there is no dependable current tick and no verified OANDA quote. The market is open. Price references remain below the $3,619.90–$3,624.99 pivot band and $3,652.53–$3,662.53 first resistance. Strong USD, 5%+ nominal yields, resilient JOLTS/ISM and Fed repricing keep near-term pressure; oil/geopolitical risk, oversold conditions and structural central-bank demand are counterweights. ADP is due at 13:15 UTC / 14:15 Algeria. A reclaim of $3,625 then $3,652–$3,662/$3,690–$3,710 improves the recovery case; a confirmed loss of $3,587/$3,572–$3,562 and then $3,535–$3,530 exposes $3,500/$3,426.67.",
   "drivers": [
     {
       "name": "Dollar and Fed repricing",
@@ -243,6 +272,11 @@
       "label": "WGC next resistance",
       "price": 3787,
       "note": "WGC weekly monitor; relevant only after sustained break above 3,690–3,710."
+    },
+    {
+      "label": "Mitrade H1 support zone lower edge",
+      "price": 3583,
+      "note": "Mitrade 2 Dec analysis gives a $3,583–$3,600 support band; its chart quote timestamp is not disclosed."
     }
   ],
   "paths": [
@@ -335,6 +369,16 @@
       "short_term_bias": "Bounce possible if USD rally stalls",
       "long_term_bias": "Constructive on support and positioning",
       "source_type": "Original WGC market monitor"
+    },
+    {
+      "source": "Mitrade · 2 Dec XAU/USD analysis",
+      "view": "Broker-published technical commentary (no individual analyst named): H1 reference around $3,596.72, support $3,583–$3,600, resistance $3,679–$3,694; H1 RSI around 39–40 and below its moving average. A 1H close below $3,583 risks $3,500–$3,520; reclaiming $3,679–$3,694 opens recovery. The displayed chart quote has no precise timestamp, so this is a secondary technical view, not a live quote.",
+      "horizon": "Intraday / short swing",
+      "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-3600-ism-yields-ubs-cut",
+      "published": "2026-12-02 · exact publication time not exposed",
+      "short_term_bias": "Bearish while below $3,679–$3,694; support test at $3,583–$3,600",
+      "long_term_bias": "Not stated",
+      "source_type": "Broker-published technical analysis; individual author not identified"
     }
   ],
   "community_views": [
@@ -580,6 +624,30 @@
       "attribution": "U.S. Bureau of Labor Statistics",
       "retrieved_at": "2026-12-02T07:47:18Z",
       "status": "November CPI scheduled 2026-12-10 at 08:30 ET / 13:30 UTC."
+    },
+    {
+      "name": "Mitrade · Gold price analysis for 2 December",
+      "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-3600-ism-yields-ubs-cut",
+      "published": "2026-12-02; exact publication time not exposed",
+      "attribution": "Mitrade analysis desk; no individual author named",
+      "retrieved_at": "2026-12-02T08:15:17Z",
+      "status": "Secondary broker-published technical analysis: H1 support $3,583–$3,600, resistance $3,679–$3,694, RSI around 39–40; displayed chart quote $3,596.72 has no exact timestamp."
+    },
+    {
+      "name": "GoldSpotPrice.org · 2 December spot quote display",
+      "url": "https://www.goldspotprice.org/gold-price-today/",
+      "published": "Displayed quote timestamp 2026-12-02 06:41 UTC",
+      "attribution": "GoldSpotPrice.org; underlying quote feed not disclosed",
+      "retrieved_at": "2026-12-02T08:15:17Z",
+      "status": "Displayed $3,585.60; page also contained internally inconsistent/malformed historical and performance fields, so this was excluded as a trusted live quote."
+    },
+    {
+      "name": "FXEmpire · COMEX gold futures contracts",
+      "url": "https://www.fxempire.com/commodities/gc/contracts",
+      "published": "2026-12-02 02:30 UTC quote snapshot",
+      "attribution": "FXEmpire market data · COMEX contracts table",
+      "retrieved_at": "2026-12-02T08:15:17Z",
+      "status": "Delayed contract table showed GCZ26 December 2026 at $3,600.40; Reuters later reported December-delivery futures $3,602.70 at 06:28 UTC. Different quote times; not a simultaneous comparison."
     }
   ],
   "limitations": [
@@ -591,13 +659,16 @@
     "No original X post passed direct-access/authentication checks. Three X links embedded in the official ISM article were inaccessible directly and excluded; social_posts remains empty.",
     "No verified COMEX DOM, heatmap, footprint or resting-liquidity data were available; no institutional order-flow claims are made.",
     "Latest official 10-year real-yield observation is daily and dated 30 Nov (2.78%), not an intraday quote. Nominal and real yield timestamps are not matched, so no breakeven calculation is inferred.",
-    "No calibrated forecasting model supports probabilities; all scenario confidence is qualitative."
+    "No calibrated forecasting model supports probabilities; all scenario confidence is qualitative.",
+    "At 08:15 UTC, no dependable current tick was verified: Reuters spot $3,605.40 at 06:28 UTC is 107m old plus at least 15m minimum delay; FXNX $3,608.57 hourly close at 07:00 UTC is 75m old and not OANDA.",
+    "GoldSpotPrice.org displayed $3,585.60 at 06:41 UTC, but its page contains malformed/inconsistent historical and performance fields; excluded as a trusted quote. Mitrade displayed $3,596.72 without an exact quote timestamp.",
+    "TradingView direct idea pages were blocked by robots on the 08:15 UTC recheck; prior exact idea links and unlabeled counter tuples remain, with no new ideas or engagement claims."
   ],
   "horizon_outlook": [
     {
       "horizon": "Intraday · Wednesday 2 Dec",
-      "bias": "Cautious bearish below $3,619.90–$3,624.99",
-      "view": "Latest timestamped Reuters spot $3,605.40 at 06:28 UTC; FXNX last hourly CFD close $3,608.57 at 07:00 UTC. Price is below the pivot band and H1 SMA20 $3,617.63. ADP due 13:15 UTC / 14:15 Algeria; no result at review.",
+      "bias": "Cautious bearish below $3,619.90–$3,624.99; no live execution call while quote feeds conflict",
+      "view": "Market open, but no dependable current tick: Reuters spot $3,605.40 at 06:28 UTC (107m old plus at least 15m Reuters delay); FXNX last hourly CFD close $3,608.57 at 07:00 UTC (75m old, not OANDA). Secondary quote checks conflict and are not trusted. Price structure remains below the $3,619.90–$3,624.99 pivot band and H1 SMA20 $3,617.63. ADP due 13:15 UTC / 14:15 Algeria; no result at review.",
       "trigger": "Reclaim $3,619.90–$3,624.99 then $3,652.53–$3,662.53 for recovery; reject there and lose $3,587.45/$3,572.57 for downside continuation.",
       "target": "Downside $3,587.45 → $3,572.57/$3,562.42 → $3,535.03/$3,529.79. Upside $3,652.53–$3,662.53 → $3,677.41 → $3,690–$3,710.",
       "invalidation": "Bearish lean weakens on sustained acceptance above $3,710; downside acceleration is not confirmed until $3,557–$3,530 fails."
@@ -680,8 +751,8 @@
   },
   "x_social": {
     "status": "No qualifying authenticated original X posts available; no X sentiment included.",
-    "checked_at": "2026-12-02T07:47:18Z",
-    "reason": "Three posts embedded by the official ISM website had exact X permalinks, but the direct X pages were inaccessible during this review; excluded rather than treated as authenticated.",
+    "checked_at": "2026-12-02T08:15:17Z",
+    "reason": "The three exact candidate permalinks embedded on the official ISM report were opened directly again during this review but remained inaccessible; account identity/claim could not be authenticated from the post itself, so they remain excluded.",
     "unavailable_candidates": [
       {
         "account": "@ism",
@@ -705,13 +776,13 @@
   },
   "social_posts": [],
   "short_term_bias": "Cautious bearish below $3,619.90–$3,624.99; major resistance $3,690–$3,710.",
-  "short_term_summary": "Wednesday 2 Dec: Reuters spot $3,605.40 at 06:28 UTC / 07:28 Algeria, US December-delivery futures $3,602.70; Reuters quotes delayed at least 15m. FXNX last hourly CFD close $3,608.57 at 07:00 UTC / 08:00 Algeria. Session range $3,570.35–$3,619.65, last hourly close near $3,609. Price remains below the $3,619.90–$3,624.99 pivot band and H1 SMA20 $3,617.63; Vexoda 4H trend down, RSI35. USD near 21-month high, 10-year nominal yield 5.069%, Fed hike odds 89% for 25bp / 11% for 50bp. JOLTS openings 7.739m and ISM PMI55.4 were resilient; ADP due13:15 UTC, payrolls Friday. WGC's prior-week oversold-bounce view is a counter-signal, but dollar/yields have since strengthened.",
-  "short_term_target": "First support $3,587.45, then FXNX S1 $3,572.57 / Vexoda support $3,557.64–$3,587.27 and S1 $3,562.42; then $3,535.03/$3,529.79, $3,500 and $3,426.67. Recovery only after reclaim $3,619.90–$3,624.99 and $3,652.53–$3,662.53; then $3,677.41 and $3,690–$3,710.",
-  "short_term_confidence": "Qualitative low-to-moderate; no calibrated probabilities. Latest FXNX hourly close is 47m old; Reuters quote 79m old plus minimum 15m delay; no OANDA tick.",
+  "short_term_summary": "Wednesday 2 Dec, review 08:15 UTC / 09:15 Algeria: Reuters primary spot $3,605.40 at 06:28 UTC (107m old plus at least 15m minimum delay); US December-delivery futures $3,602.70 in the same report. FXNX last hourly CFD close $3,608.57 at 07:00 UTC (75m old, not OANDA). GoldSpotPrice.org later displayed $3,585.60 at 06:41 UTC but its page contains malformed historical/performance fields; Mitrade displayed $3,596.72 without an exact quote timestamp. No dependable current tick verified. Market is open. Price references remain below the $3,619.90–$3,624.99 pivot band and H1 SMA20 $3,617.63; Vexoda 4H trend down, RSI35. USD near 21-month high, 10-year nominal yield reported above 5%, Fed hike odds 89% for 25bp / 11% for 50bp. JOLTS openings 7.739m and ISM PMI55.4 were resilient; ADP due13:15 UTC, payrolls Friday. WGC's prior-week oversold-bounce view is a counter-signal, but dollar/yields have since strengthened.",
+  "short_term_target": "Immediate support zone $3,600–$3,583 (Mitrade secondary chart reference, timestamp not disclosed) around prior-day low $3,587.45, then FXNX S1 $3,572.57 / Vexoda support $3,557.64–$3,587.27 and S1 $3,562.42; then $3,535.03/$3,529.79, $3,500 and $3,426.67. Recovery only after reclaim $3,619.90–$3,624.99 and $3,652.53–$3,662.53; then $3,677.41 and $3,690–$3,710.",
+  "short_term_confidence": "Qualitative low; no calibrated probabilities. Reuters quote 107m old plus at least 15m delay, FXNX hourly close 75m old, and later secondary quote checks conflict; no verified OANDA tick.",
   "long_term_bias": "Constructive but conditional; near- and medium-term trend remains corrective.",
   "long_term_summary": "UBS revised its end-2026 target to $4,250, 2027 average to $4,600 and end-2027 to $5,000 (WSJ summary of UBS note, Dec2). WisdomTree's Nitesh Shah said a preliminary model fair value is just above $4,000 but near-term downside remains possible. Standard Chartered cut its allocation to Neutral near term, sees $3,300 support and recovery toward $4,000 only after a sustained break above $3,650. WGC Q3 central-bank demand 321.2t (+42% y/y) and 675t YTD is structural support; weekly ETF outflows and high USD/yields are near-term headwinds. These views are dated and dispersed, not consensus.",
   "long_term_confidence": "Qualitative low-to-moderate; structural demand supports the case, but rate path, USD, liquidity and analyst-target dispersion leave high uncertainty.",
-  "live_snapshot_status": "STALE — separate mechanical snapshot last updated 2026-12-01T11:47:30Z (about 20 hours before this review), showing XAUS gold $3,695.60 at capture. No later successful 15-minute refresh workflow run appears in the latest GitHub Actions history. Retained separately and not used to set or overwrite this deeper forecast.",
+  "live_snapshot_status": "STALE — separate mechanical snapshot last updated 2026-12-01T11:47:30Z (about 20h28m before this review), showing XAUS gold $3,695.60 at capture. No later successful 15-minute refresh workflow run appears in recent GitHub Actions history. Retained separately and not used to set or overwrite this deeper forecast.",
   "upcoming_catalysts": [
     {
       "event": "ADP National Employment Report · November",
@@ -770,25 +841,26 @@
   ],
   "technical_structure": {
     "trend": "Daily and 4H trend down; lower-high/lower-low structure remains intact after rebound from $3,426.67.",
-    "momentum": "FXNX 08:06 GMT+3 briefing: H1 RSI45, MACD histogram -2.45, price below H1 SMA20 $3,617.63; daily RSI36.1. Vexoda daily RSI35 and 4H trend down.",
+    "momentum": "FXNX 08:06 GMT+3 briefing: H1 RSI45, MACD histogram -2.45, price below H1 SMA20 $3,617.63; daily RSI36.1. Vexoda daily RSI35 and 4H trend down. Mitrade's 2 Dec chart read separately showed H1 RSI around 39–40 below its moving average and the $3,583–$3,600 support test; quote timestamp not disclosed, so this is corroborative context only.",
     "volatility": "FXNX last completed day ATR(14) 103.1 points (2.86%) for 1 Dec; historical volatility gauge, not a forecast.",
     "session_range": "FXNX MT5 1h day-in-progress range $3,570.35–$3,619.65; low 03:00 UTC, high 05:00 UTC, last hourly close $3,608.57 at 07:00 UTC.",
     "key_structure": "Price references $3,605.40 Reuters / $3,608.57 FXNX are below the $3,619.90–$3,624.99 pivot band and H1 SMA20 $3,617.63, above prior-day low $3,587.45. First resistance $3,652.53–$3,662.53, prior high $3,677.41, then supply $3,685.41–$3,704.87/$3,710.01.",
     "intraday_session_levels": "Session high/low from FXNX third-party MT5 feed only; not OANDA. No verified OANDA 5-minute session map.",
-    "liquidity": "No verified DOM, heatmap, footprint or resting-liquidity data; no institutional liquidity or whale-order-flow inference."
+    "liquidity": "No verified DOM, heatmap, footprint or resting-liquidity data; no institutional liquidity or whale-order-flow inference.",
+    "price_feed_conflict": "No reliable live tick verified at 08:15 UTC. Reuters spot $3,605.40 at 06:28 UTC; FXNX hourly CFD close $3,608.57 at 07:00 UTC; GoldSpotPrice.org displayed $3,585.60 at 06:41 UTC but its page has malformed historical/performance values; Mitrade displayed $3,596.72 without a quote timestamp. Do not treat these as a simultaneous market spread."
   },
   "source_freshness": {
-    "reviewed_at_utc": "2026-12-02T07:47:18Z",
-    "reviewed_at_algeria": "2026-12-02T08:47:18+01:00",
-    "spot_quote": "Reuters timestamp 06:28 UTC, 79m old at review plus minimum 15m delay; FXNX last hourly close 07:00 UTC, 47m old.",
-    "dxy": "Reuters 02:34 UTC report; macro reference, not a live tick.",
-    "nominal_yield": "WSJ Asian-session report; exact tick time not specified.",
-    "real_yield": "FRED daily observation 30 Nov at 2.78%, updated 1 Dec.",
-    "cot": "Positions 24 Nov, report 30 Nov; six calendar days old at review.",
-    "etf": "WGC flows week ending 27 Nov, report 30 Nov.",
-    "tradingview": "Listing accessed 2 Dec; individual dates and counter labels unavailable.",
-    "x_social": "No qualifying direct X posts; three embedded candidate permalinks inaccessible.",
-    "mechanical_snapshot": "Stale; last update 1 Dec 11:47:30 UTC."
+    "reviewed_at_utc": "2026-12-02T08:15:17Z",
+    "reviewed_at_algeria": "2026-12-02T09:15:17+01:00",
+    "spot_quote": "Reuters $3,605.40 at 06:28 UTC, 107m old at review plus at least 15m minimum delay; FXNX $3,608.57 hourly CFD close at 07:00 UTC, 75m old; GoldSpotPrice.org displayed $3,585.60 at 06:41 but page integrity is questionable; Mitrade $3,596.72 has no quote timestamp. No reliable current tick.",
+    "dxy": "Reuters 02:34 UTC report, about 5h41 old at review; macro context only, not a live DXY tick.",
+    "nominal_yield": "WSJ Asian-session report around 5% / 5.0764% high; exact observation time not specified, so not a live yield.",
+    "real_yield": "FRED daily observation 30 Nov: 2.78%, updated 1 Dec; daily lag.",
+    "cot": "Official CFTC Disaggregated COT rechecked: positions 24 Nov, published 30 Nov; next scheduled release 4 Dec.",
+    "etf": "WGC Weekly Markets Monitor rechecked: data through 27 Nov, report dated 30 Nov; latest weekly flow data, not live.",
+    "tradingview": "Previous exact idea links/counters retained from 07:47 UTC capture; direct TradingView idea pages were blocked by robots on this recheck, so no new ideas or engagement metrics added.",
+    "x_social": "Three candidate X permalinks opened directly again and remained inaccessible; no authenticated original posts.",
+    "mechanical_snapshot": "Stale; last successful refresh 2026-12-01T11:47:30Z, about 20h28m before this review; no later successful refresh run appears in recent Actions history."
   },
-  "review_status": "Daily source review completed; market open; quote timestamps and delays disclosed; no probabilities assigned; deep research kept separate from stale mechanical snapshot."
+  "review_status": "Daily source review completed at 2026-12-02T08:15:17Z / 09:15:17 Algeria; market open. No material change to directional forecast. Reuters/FXNX references are stale and secondary quote checks conflict or lack timestamps; no dependable current tick or OANDA quote verified. No probabilities assigned. Official CFTC and WGC positioning sources rechecked; TradingView and X direct access limitations disclosed. Deep research kept separate from stale mechanical snapshot."
 }
