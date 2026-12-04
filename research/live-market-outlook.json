@@ -2,7 +2,7 @@
   "source": "Automated multi-source market snapshot",
   "snapshot_type": "live_heuristic",
   "snapshot_date": "2026-12-04",
-  "updated_at": "2026-12-04T07:50:10.691Z",
+  "updated_at": "2026-12-04T16:31:34.325Z",
   "live": true,
   "engine": "XAUS gold spot + cross-market Yahoo data + headline keyword heuristic",
   "caveat": "Automated quote snapshot, not calibrated prediction or verified analyst consensus. Each market input includes its own timestamp and freshness; stale or timestamp-unverified inputs are excluded from the heuristic. Headline links are Google News RSS redirects, not verified original article URLs; publisher labels are feed attribution. Check timestamps and broker price before decisions.",
@@ -12,21 +12,20 @@
       "Gold",
       "DXY",
       "Silver",
+      "US 10Y nominal yield",
       "WTI oil"
     ],
-    "stale_inputs": [
-      "US 10Y nominal yield (as of 2026-12-03T19:20:00.000Z)"
-    ],
+    "stale_inputs": [],
     "headline_window_hours": 48,
     "headline_link_limitation": "Google News RSS redirect links; original article URLs are not verified in this snapshot."
   },
-  "price": 3636.050049,
+  "price": 3754.439941,
   "price_range_usd": [
-    3636.050049,
-    3636.050049
+    3754.439941,
+    3754.439941
   ],
-  "short_term_direction": "Bearish lean",
-  "short_term_confidence": "58% heuristic score (not statistical confidence)",
+  "short_term_direction": "Bullish lean",
+  "short_term_confidence": "42% heuristic score (not statistical confidence)",
   "long_term_direction": "Not modeled",
   "summary": "Lean uses the latest verified gold quote, fresh cross-market inputs where available, and keyword counts from recent headlines. It is not an AI forecast or institutional consensus.",
   "range_usd": [
@@ -34,65 +33,65 @@
     3803.6
   ],
   "near_resistance": [
-    3688.25,
-    3803.6
+    3803.6,
+    3806.64
   ],
   "support": [
-    3594.8,
-    3583.85
+    3702.24,
+    3594.8
   ],
   "major_resistance": 3803.6,
   "upside_targets": [
-    3803.6,
+    3806.64,
     3834.92
   ],
   "downside_targets": [
-    3583.85,
+    3594.8,
     3563.48
   ],
   "scenarios": [
     {
       "name": "Range-high breakout",
       "trigger": "Hourly acceptance above $3,803.6",
-      "path": "Range extension $3,803.6",
+      "path": "Range extension $3,806.64",
       "reason": "Observed range projection",
       "invalidation": "Re-enters range"
     },
     {
       "name": "Range / rejection",
       "trigger": "Rejection near $3,803.6",
-      "path": "Range low $3,594.8 and $3,583.85",
+      "path": "Range low $3,594.8 and $3,594.8",
       "reason": "5-day range context",
       "invalidation": "Breaks range high"
     },
     {
       "name": "Range-low breakdown",
       "trigger": "Acceptance below $3,594.8",
-      "path": "Extension $3,583.85",
+      "path": "Extension $3,594.8",
       "reason": "Observed range projection",
       "invalidation": "Reclaims range low"
     }
   ],
   "drivers": [
     {
-      "bias": "negative",
+      "bias": "positive",
       "title": "Gold momentum",
-      "detail": "5-day change -1.46%; latest change -0.74%"
+      "detail": "5-day change 1.75%; latest change -0.78%"
     },
     {
       "bias": "negative",
       "title": "Dollar",
-      "detail": "5-day 0.97%"
+      "detail": "5-day 0.67%"
     },
     {
-      "bias": "unknown",
+      "bias": "negative",
       "title": "US 10Y nominal yield",
-      "detail": "Excluded: stale or timestamp-unverified nominal yield"
+      "detail": "5-day move 0.06 points"
     },
     {
-      "bias": "positive",
+      "bias": "negative",
       "title": "Headline tone",
-      "detail": "4 positive / 2 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
+      "detail": "3 positive / 7 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
     }
   ],
   "analyst_consensus": {
@@ -102,213 +101,213 @@
   },
   "market_inputs": {
     "gold": {
-      "price": 3636.050049,
-      "change_5d_pct": -1.456717193343815,
-      "latest_change_pct": -0.7357343980344044,
+      "price": 3754.439941,
+      "change_5d_pct": 1.7518548701826564,
+      "latest_change_pct": -0.7785633605539299,
       "high_5d": 3803.6,
       "low_5d": 3594.8,
       "source": "XAUS spot API",
-      "as_of": "2026-12-04T07:49:48.576Z",
-      "age_seconds": 22,
+      "as_of": "2026-12-04T16:30:59.127Z",
+      "age_seconds": 35,
       "freshness": "fresh"
     },
     "dxy": {
-      "price": 105.16200256347656,
-      "change_5d_pct": 0.9745833857113917,
+      "price": 104.84200286865234,
+      "change_5d_pct": 0.6673256777866454,
       "source": "Yahoo Finance",
-      "as_of": "2026-12-04T07:40:08.000Z",
-      "age_seconds": 603,
+      "as_of": "2026-12-04T16:21:30.000Z",
+      "age_seconds": 604,
       "freshness": "fresh"
     },
     "silver": {
-      "price": 43.3849983215332,
-      "change_5d_pct": -2.4617833452614146,
+      "price": 46.02000045776367,
+      "change_5d_pct": 3.462232309748625,
       "source": "Yahoo Finance",
-      "as_of": "2026-12-04T07:40:04.000Z",
-      "age_seconds": 607,
+      "as_of": "2026-12-04T16:21:31.000Z",
+      "age_seconds": 603,
       "freshness": "fresh"
     },
     "us10y": {
-      "value": 5.075999736785889,
-      "change_5d_points": null,
+      "value": 5,
+      "change_5d_points": 0.0560002326965332,
       "source": "Yahoo Finance",
-      "as_of": "2026-12-03T19:20:00.000Z",
-      "age_seconds": 45011,
-      "freshness": "stale"
+      "as_of": "2026-12-04T16:16:24.000Z",
+      "age_seconds": 910,
+      "freshness": "fresh"
     },
     "oil": {
-      "price": 83.68000030517578,
-      "change_5d_pct": -0.6293774908668781,
+      "price": 82.52999877929688,
+      "change_5d_pct": -1.9950128529161226,
       "source": "Yahoo Finance",
-      "as_of": "2026-12-04T07:40:07.000Z",
-      "age_seconds": 604,
+      "as_of": "2026-12-04T16:21:29.000Z",
+      "age_seconds": 605,
       "freshness": "fresh"
     },
     "real_yield_10y": null,
     "headline_sentiment": {
-      "positive": 4,
-      "negative": 2,
-      "net": 2
+      "positive": 3,
+      "negative": 7,
+      "net": -4
     },
     "headlines": [
       {
-        "title": "Canadian Dollar holds steady as traders brace for US, Canada jobs data - www.tmgm.com",
-        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNRk5KQTVfOG5nWHVFWXVPdk5WcW5YMUJpWEtCZm1VLUp4dk85eUpKUGZ4UW5iSjN1OUxZQ3VraHlaUnRqWm42R2x6WktqN3ZITGFoQUs2VWNtdVk2OEhuNFpTZXFHaEI2b3NsQjRjZjBFTlpiNWN0YnJqMjdBemsxdFlJa2REbjA1MldOa3QzSW56aG1Vb1R1LUhtV3lTTWtCWGplU3VtbnYtVHJyOW1KNFltQjhwLWtsZlJnZjVjbE5WYmJrSS1VOEY3RUhNLWthU1l4eA?oc=5",
-        "published_at": "Fri, 04 Dec 2026 07:17:43 GMT",
-        "source": "www.tmgm.com",
-        "publisher_home": "https://www.tmgm.com",
+        "title": "Fed December Rate Decision Preview: Nonfarm Payrolls Unexpectedly Drop by 6,000, but Rate Hike Still Certain; How Will Gold React? - TradingKey",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQeGJyQ3Naelc4M19TXzNZQkx5UEhRSE9XUTB2TGVoNUFjWTQzeWJFNGkyTzhvaXRGa2lyU1RFeW4wMmRnY01wUmkteFdzVnpWUGVDVS1sMEw0bDI0SzhVRTd0UkJ4bzhCOTdyTVdmLXg3ODBKVktld3psdDR0NlVfc01LYVhtdUMxZzZyWF9pRnQ0aHM1VFFFXzZnTTF5R0N6Wm9ubmFLb2xINXV1WTUyZ21mUWVXNE1na3Z6cHhhb3Jyek5FWXBZOFVsb2pvazQ4U2M5QWFWZw?oc=5",
+        "published_at": "Fri, 04 Dec 2026 16:23:09 GMT",
+        "source": "TradingKey",
+        "publisher_home": "https://www.tradingkey.com",
         "summary": ""
       },
       {
-        "title": "Gold’s Strange Inflation Problem: $100 Oil Can Pressure a Safe Haven - Investing.com",
-        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0VkdENOTkllM0stRDJGNU1Yd21jVE1yUXdUeGJrYmUyNjhfZHpLNWcxVllqZ0lLQzNwWS1tNWNBTDNvWGlfcHFkZjJCSlBwY1dETVV6NER4N0RFS2ZxM05xa1QyVFVwcy1qai0xUFdiZ0RvWXctUFZTb2IxUDlsbDN1dEJXUXo0U1BXN2VPN3ljYWNfMU00RW80M3N2am9Dc016UTlkUGlEY1ZhNHpv?oc=5",
-        "published_at": "Fri, 04 Dec 2026 07:14:48 GMT",
-        "source": "Investing.com",
-        "publisher_home": "https://www.investing.com",
+        "title": "Gold Falls as Strong Dollar and Weak Jobs Data Reshape Fed Outlook - SuaraGarut.ID",
+        "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9iQ3hVaHBFd1BjemVvd05fUEY3NGdiS2dDb3V2LWxsbU9DUlhJY3N0SGJ6S1pvWUIwUno5RUZJdkRneW9EN1JMc3RsR3AySVFZOXBTeWY3Z0RFWnZlN1ZaeURzZw?oc=5",
+        "published_at": "Fri, 04 Dec 2026 15:45:14 GMT",
+        "source": "SuaraGarut.ID",
+        "publisher_home": "https://suaragarut.id",
         "summary": ""
       },
       {
-        "title": "Gold price forecast: bearish flag forms ahead of US nonfarm payrolls data - Invezz",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOd2k1allUSWVHLVcxeGc3S05MYW8xeU9nd0V1Mmw0WVpXVWVTanhHSEY5NURzTnVDNlpmXzM1S1lmUTE2Y0dUWlYzUFZqeUp2UXlXQlk5QzIwY1MyWkQtYkFIQTVnV200VUZrWjNjcXNlV2xtM2RpVGhSWU9lYVBPdWNQNEVMMm55R3VpakRpVThQbVlDQzhPbjFmdEtHdGoxWlloUjl3eHNJanZjdFdMRA?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:52:09 GMT",
-        "source": "Invezz",
-        "publisher_home": "https://invezz.com",
+        "title": "Gold forecast: XAU/USD remains in bearish trend despite bounce - StoneX",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdGFKNVdadWdXQ1hNRGFpLXdxX19adG8xQXpFOTh3cHFueHc2eksyRTNPVmJob29FSG90Z090dzdNSzdtZks1RWszam01TF9NNVphZWt0elIzWHA4OTRhbE55VmFwckdoUmhrM0ZWdzRrRTlGbzdxaEtaTHphOVpqODRhTWZINmw1U1NZSG5zckZQNUtjRkVhRnVmLVlhcVBrbnlRNzBQamdubEpNX3c?oc=5",
+        "published_at": "Fri, 04 Dec 2026 15:09:31 GMT",
+        "source": "StoneX",
+        "publisher_home": "https://www.stonex.com",
         "summary": ""
       },
       {
-        "title": "XAU/USD - Holds at 0.786 resistance arc, awaiting directional confirmation - FXStreet",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeWo1Ymg0WHdfbnAwVmdSNTlMdU1aQXlLSDJmamFFMmJ3MVlxMy1NajNxcm9RMHpsZWdEMU1rNEdkWk9sUWJBWjg5QVVQbFhDNG5wekcxbGlsMXFGOS1BeVE5aEZUaTlqbGNUQk1SamM3MzktM1ZDcEtsSHFjZC05WlNGQjkzcmNTZ21UWDBSX294V0RiSHh2ZUM5NG4yR0k4MkZ0YnlqTU5QbWxIZDdVbEtGdEI1NWVv?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:35:42 GMT",
+        "title": "Gold and Silver Fall as Firm Dollar and Treasury Yields Offset Weak U.S. Jobs Report - SSBCrack",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRDBJajNXTVltT3IxUmtsQVdNcFdKRVZjdG02YXVZNlBxdUVjamxVV05GUE5vUHh6MDMzSFdja3Fqc2l1WTFDQVJDTTQ1WVBZeG1EZ282NGJWcm5RdUR0Sm9PWGpQUFh5dVhiTHY1N09zelVEcUN0bzhURGNzMGxWUFRnNEljNHA1cVFhR0dSSFoxUURWcG9YMmNhS2s0SmdyN004R1l4bXpMdWUyYjVV?oc=5",
+        "published_at": "Fri, 04 Dec 2026 15:06:19 GMT",
+        "source": "SSBCrack",
+        "publisher_home": "https://news.ssbcrack.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Rebounds as US Jobs Report Weakens Dollar Outlook - cwibc.co.id",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nZU9KMWdyWk1vTHdJZmw5SXkxN3oyU0pPUU0yYktJRFc0cU9BMmxBeUpFUlZON2VJYnlvUmcwRnlzWWF0RHFNVFFUOF82S1owbF9meTBVVEFwVllsdlRZNQ?oc=5",
+        "published_at": "Fri, 04 Dec 2026 14:58:06 GMT",
+        "source": "cwibc.co.id",
+        "publisher_home": "https://cwibc.co.id",
+        "summary": ""
+      },
+      {
+        "title": "Gold Weekly Forecast: Fed policy decision, US CPI to dictate direction into year-end - FXStreet",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOc2YwREs5RTljNTRRUWpWQWhPMzVBYlYtQVlKLVFFVEZpMXNmbVNxUkFkcXZtdGlxYUVRTzZIY1hsdXdqMGoycWxGZ1lDQ1BpTmNEMF9uakhOUnc4RmpOVUpfZWtnWW1UUmhQNlAyMTlZV09vZGl4Y182ZkJnZHo4Zml1RlBXcHM3RF9BeU9nWHdlazQ0aXI5azhxY3lEZW90cVlZR3JMQmMtZ1N0dlltS0NTN3lvaWJmY2Fla3ZYXzhLQUZRUmdUcQ?oc=5",
+        "published_at": "Fri, 04 Dec 2026 14:33:31 GMT",
         "source": "FXStreet",
         "publisher_home": "https://www.fxstreet.com",
         "summary": ""
       },
       {
-        "title": "Gold on MCX Rises to Rs. 1,24,685 as Investors Seek Safe-Haven Assets, Brent at USD 92.08 - Analytics Insight",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRjR2Q25MZEtVOVhwY0hIVXUzd19qMHp6TWJDVC1yRXBZT0VSYno3T1hxUjF6aEh6NWFwUHJFazlaYUpXdHZWWlpHbV9nd29MVFVoZk5JNElvekxSSURGbTFvdDlxVzR6NndRbFkzdTJ5WnZHR01ONmRublR5djk4NmF5WHhRYWMwbEZ4ZkVVX2pWdGtCY1pZRExQYTJFYVVHTS05ZDhsUnpHVU9kanI1T3dPMzdFUmJnNXJjWXBtbnBSZV9zOHJaUHRZc9IB2AFBVV95cUxOZEJQNmF2R0JIc2JrOHRzSFAzRlplYTdmWVVNbWhWMVhGaU1tdm81clRwQmdrMjJfRnI3VFhudmdPYVhvQVV6QUxxMFRNWGM0UHVLODFzSHdhV01zTS11SUQwYllLemNlejdyQVZkQ0FtbGc2QnJFRThVRXFaTlM2blh3eFZIQjVkUTZYaXFfVTFyMVNwQ0pBYmh4aXBZNGt2Xy0za1NUZFBwdjQyTDUyZnJncWJGaGZ3bUpFdmVQdE9NVGxvZnZRZktfc0otZk1YSmhiVWFMdUw?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:30:00 GMT",
-        "source": "Analytics Insight",
-        "publisher_home": "https://www.analyticsinsight.net",
+        "title": "Gold Futures Rebound as Nvidia News Lifts Markets - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ1lDUDJKYnppMTFtNDdCYUoyWkVjdTBJYWpOaWY3OHFRUTMxT0VSUTR0UWN4SEFQVVZJUlhqNjU4OFlDeXdHZkh4ZUFFSTNzWXhEcWpRQ0h0eVk3Q1ZmU2I5OURqdnhEc1hlQmRDcGVVLXZ5YW8yTWQ4dWYwRHE4V0dLTGZhd0p2S3A1V0l6MUs4M3RXaFh0TlJDZUdQYkdPRWNoclFEMl9sY2JTQzNZcDJn?oc=5",
+        "published_at": "Fri, 04 Dec 2026 14:14:49 GMT",
+        "source": "WSJ",
+        "publisher_home": "https://www.wsj.com",
         "summary": ""
       },
       {
-        "title": "【TMGM Financial Recap】Two-Week High: Gold Rises on Safe-Haven Demand Ahead of US Payrolls Report - www.tmgm.com",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMWV6ZExxSldnXzRweXZBbzhBc0VQRG5SSkxBdTBnQjd5MmxJSE13SG1zWUx2bTgtTDhuSWxtaE9NMThndkhybU02b0JoY0dDT2dyeTUwUnhaRTdrTW92VUwxRzZMODBWbFFuRENONUpiZmFZZmxRdnpLNDJVempVcTFn?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:24:27 GMT",
+        "title": "Gold Price Today on December 04, 2026 - USA Today",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPUzNNaERVMkdCX2F6bHp4UWpHZmNfOTdGX3hQZnJDR2c2d0hzNjl0RGhJSnpYZnpMdEgzbjNzREJRTFNjY3NsSWdOZ3lOaWF5dVo1eDN4WnhpX25aTl9mQzlDbl9oUU9JVFR3Um1wc0J6eWJiNkdGM0lPYUJWZzd1WGhBdWVoOTQtVnV4Z0xZRUtPQlpyUDdpeldyN1BvRW5FdzZZ?oc=5",
+        "published_at": "Fri, 04 Dec 2026 14:14:00 GMT",
+        "source": "USA Today",
+        "publisher_home": "https://www.usatoday.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold rebounds above $3,700 after disappointing US Nonfarm Payrolls data - FXStreet",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcWF6WlY3YWRTcjAzUFZyelRqWWhod2lDOVJFZ0V4M3VwLVc4S01pUTNzZ0l5VnlBOFM5azFteW96Ynp2dFhiam1VLXhBNkJHbWxlOWFOZG41Y2VDYW41eWMtY3dyU3hLZ3JRUXlhVU04MFEwYjAtRS1IM094NlVCQXFMa1phRFNwNkMyXy02WjJDdVdESkZwRGFRQzdnOEN5ekRWZTNuVERxd3lSa1pEbzJjTV9HTl9RVmww?oc=5",
+        "published_at": "Fri, 04 Dec 2026 14:11:29 GMT",
+        "source": "FXStreet",
+        "publisher_home": "https://www.fxstreet.com",
+        "summary": ""
+      },
+      {
+        "title": "US Nonfarm Payrolls ahead: Gold slumps as tech sells off and US Dollar surges - www.tmgm.com",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNU1gteVNTd21DMmNLejB2RkdTRlppRmFlX3FvOG9Gb1FQSUc4RlBWS1kzU0VWTk1XRWNxdXg4R1pLVjVkdlM5dW83ZVhNYmdJaHk2b0F2UDNrdGwwNVp4WlU2VzN3bV9lekZtZXMxcHF3T2VObHJRbHhqeDZkWXhwV2tLZS0xUFJHc1lLcTJabDJpTmtSWGZfSUwtN1g3LXRqN0JaRDVUUkpFejVEclZydVQwbnNhTnFUNGtoMUVhWHl4OEt4Q3FRaDV4SkZGanFRTzQwSWo1bFN4bzA?oc=5",
+        "published_at": "Fri, 04 Dec 2026 14:00:06 GMT",
         "source": "www.tmgm.com",
         "publisher_home": "https://www.tmgm.com",
         "summary": ""
       },
       {
-        "title": "Gold retreats nearly 2% but remains on track for second weekly gain - Investing.com",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRUJ3eHlEajJKV2pYQW1obHZaWmtTS05mRGVpSWNYQmhORDFiU19QVjFDY2lfOVZ4TlhsTmZYUXk3T1cyQi1JYXNjZUxUX3FQVEd1NlVteGFobGdTTEJqRU9qNjhZUFdIdk8yQXlPY2pOZmlWbkdKUkM4bC1WVS1ZOVlQcFVGeGJQRWctbEFHN25kWjZudXdPYVFfVHVqS3YzVXZqZDhIWTNmNGFGWFhVQjhzemNhRV9jMnNUa2VYR3l6Zw?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:22:30 GMT",
-        "source": "Investing.com",
-        "publisher_home": "https://www.investing.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold and Silver Price Forecast: Crypto Selloff Fuels Rally Before NFP - FXEmpire",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUHBPTVJPMEVNZmd1WHVxRVFlTU5ZdlgzbjdnQ3VhN0JMMUxhbGlnZmxIY0JTRGU3Rmh0dThZN0szWkFMY0ctcXNaTlEyUUJqSGItblBkTFJldVJYMENoWFVEUXBJa2dhZ1FNQTg4Mk44Q0FHVm9pdklkNmI0TDVJXzFJaVA1TVVxTWVFdlZNdzBHa256NU9yaXlfRUdsMDVSQmZFRl9jTFBJRGhNTDVGc21nMkpWTURQSjFr?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:13:32 GMT",
-        "source": "FXEmpire",
-        "publisher_home": "https://www.fxempire.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold (XAUUSD) & Silver Price Forecast: Dollar Firms Before US NFP, Can Gold Hold $3,653? - FXEmpire",
-        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVWtZM0JEMUNtdGVqTmJETkNkdGZBVm8yVG9oazZlYV9ockpKemx1QXYyNlloTm5zZmczd1IwTXpOVHJvaTV4Tm5pQlVzS0YzeGxKMDhCOWpNeEtGQVRYMDI0QjluS0FOSGRIcWtwVTRmTlRrZVdJVFE2Y3ducWVlMTNTbUcxbXNYQmpHWXR6V25LaWliRmJxcV9OU093RERDcTltYVdYRDdjYjhJNFhscjZqMGh1dzQzejc5OUVXa1pqUzk4ckFqaU93?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:04:02 GMT",
-        "source": "FXEmpire",
-        "publisher_home": "https://www.fxempire.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold & Silver Price Update for Today, 04-Dec-2026 - TechJuice",
-        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBMY0dOa09lbTdOUjJrcVpRZXJyUjlfR2hxelV5ay1oekNaWFFIazVWSlVCUXZ2d1IxTUMwYmlvbTNGVHNMUUZ5MWNCakMtSDBOd2d1VFpVbWJwZUN1eWhtMTlDdmNlZldCOXNVcG10TG5BLU1xc0hpUGUyd3U?oc=5",
-        "published_at": "Fri, 04 Dec 2026 06:00:04 GMT",
-        "source": "TechJuice",
-        "publisher_home": "https://www.techjuice.pk",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Forecast: XAU/USD Holds Above $3,638 as NFP Tests a No-Hire Jobs Market - FXLeaders",
-        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPamNZX0t5MU1FYXh2V25kZUh2bU5CcGhIVUNBOGV4NGREWVoyNFJ2VWVSeHBvcVliQmQydTMydDhpeWNkRUR3YmtidXZKa3d2cXZmZm9nU3FUZGxkdmdFclVvZ3RpWkJBckRmZV9yajRSYXBMaVBKV1AzLVhfZWtJaUt0UDJRUXVXbWR3aldLV3gxNlpZcTZmQm9NckFPN2Y4SlZQNFFKeDZpdkhlRDgyQ0FwZ0xvRk5Jd0oxTFo3dw?oc=5",
-        "published_at": "Fri, 04 Dec 2026 05:35:33 GMT",
-        "source": "FXLeaders",
-        "publisher_home": "https://www.fxleaders.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold weakens below $3,700 as Fed bets and Iran risks underpin USD ahead of US NFP - www.tmgm.com",
-        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdTVMUXRmN3h1b2tzSklfVzQ0aU1HVmRNM1dUNVZOZy1pT1lZdU1QOGkxY2I1al84UmpsbXF0akpNeXdCX1F2V2ZKQW9zUXlpUVZTVTZiWEtJUHlhNHIxREtzSWpwbk41NE1LY043WUhycXkzRU1uaXYwLWxSOEtwa2pLbDRtTEFmSUVwLVlMbWRqZGJ5Nmd4NDdoV3VaWXVfSVh3U1lXSDdGYTRNR1dGT09rMVhvcTNGUFRfRDJaODBSQUNya1N0eXRQSWRfZ2dqLWRpRFczZk9sVms2NmMxS0haQQ?oc=5",
-        "published_at": "Fri, 04 Dec 2026 05:12:59 GMT",
+        "title": "Gold tumbles ahead of US Nonfarm Payrolls amid tech rout and US Dollar rally - www.tmgm.com",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcU13MXhBYnFZM0FsT3cxaXR4eVczcmE2OXBCUW0tcldlMEs2aHRhQ2JaVW5YM2hWR2dRbjJaYUlEcThKcURSSlBweGNQQzNNQm1mV3c2d1dCMGJVLWlZR2NjeFp6UHYwT29aM0hmbnduaE00elpVd19leDE5alpQcF9QV25NMzhvZnlfRXZzY2lkYVpYdEJDN1U3MUZsbTVpN2pIMmFIaXhDMTRYVDFKeFdhTlJldHZHRktuVm1IbzFHa2VGeEptZHhTUjVqT3F0QnZlRjc5cFMyUQ?oc=5",
+        "published_at": "Fri, 04 Dec 2026 13:42:19 GMT",
         "source": "www.tmgm.com",
         "publisher_home": "https://www.tmgm.com",
         "summary": ""
       },
       {
-        "title": "United States Dollar Index strengthens above 105.00 ahead of US NFP data - www.tmgm.com",
-        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUUFqYkNGTUpfRElHLUJvVTUyZE9NTlRVQ085UE1TVlFLSzUtU3RLRUtsd0dGRy00UjRaZkVQckZkLUkxWm9XbnRyQmhiM0FUVjdkYzNxX0JLSm9HQzlGUWFIRXBnbjFScWdoeVdRajFFdjVsVUMxc3ppejZkUERzcEN6QjhKcHdxWkU5eEtKbEtaWUQ5QWYwVDBxQ01KQTFULXNjMlVObXJDYXpNaG5TX01MamRqMlFyQnpUaGlRbC1JeU5QZDRScGZDN0l4VHY4M2hEX0lZQQ?oc=5",
-        "published_at": "Fri, 04 Dec 2026 05:03:45 GMT",
-        "source": "www.tmgm.com",
-        "publisher_home": "https://www.tmgm.com",
-        "summary": ""
-      },
-      {
-        "title": "Cramer Picks Gold for Newborns and Leaves Bitcoin Out - BeInCrypto",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBUX1ZObnFmd2Y5S1dFTVU3N0h4REw5LVhYQ3U4dXphOU4tUTZlcjhaRFpoV1ZMVU13b3B0dGZnczJBYlFaSmJHdzlNVlkyTGxaN1N1WjdmTjFEaGFaNzVFQ3d6UzlOcVlwQk1ZU3lQS0c?oc=5",
-        "published_at": "Fri, 04 Dec 2026 05:02:00 GMT",
-        "source": "BeInCrypto",
-        "publisher_home": "https://beincrypto.com",
-        "summary": ""
-      },
-      {
-        "title": "【TMGM Financial Recap】US Payrolls Report in Focus as Safe-Haven Buying Sends Gold to Two-Week High - www.tmgm.com",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdlg1QkJRd1h4RUUzdVBWbGkwRkh4TzVWb3RhTGxGUVhnWHBfcG4zd2lmdk5LTjBXYl9SSzl2LURaVGQxVmVjQkFHeHJuaTFHeEU2Q1cwd05ieXBzczFPWFRYcmdsb3k1dEV6WFZvN19PTlFESEo0VkI1d0haOFZ4U0dPQVk?oc=5",
-        "published_at": "Fri, 04 Dec 2026 04:52:59 GMT",
-        "source": "www.tmgm.com",
-        "publisher_home": "https://www.tmgm.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Prices Edge Higher As Softer Than Expected US Jobs Data Support Sentiment By Kedia Advisory - Investing.com India",
-        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOM3QxU0ZROTZjeHFjZ3B3a2FPbEZQRVlSR3hLYTZUaEZYclpDV1FxM3dPcWpuSjhpVTd5dzV6dk5DZnBxNnpmRkZjQm5KUW1WcEcwS01qVVFlMmFuVTNKYm11VWM0WGx6SEdUWkhRcS1GTlBtQjMzRW56dGN6Rmc3MW1tU0JFaXBUOTZYSXZMNGx2bFd0QklvaWxyS3I2eWdoSXpnMk5Zd3VqT0I3UEpjS0ZGUkVGUHd6M3FWel9ybVNzYV94Y2ppcFpxOFZLUQ?oc=5",
-        "published_at": "Fri, 04 Dec 2026 04:47:06 GMT",
+        "title": "Gold retreats nearly 2%, tracking stock declines after crypto-driven haven flight - Investing.com India",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMUFNeml3MVFXWnpWWGxFZk9KR0RkT2JYVVctY19vdHRLekp5T05mSEhrbDJJdjAzYl9SRjB1NVJqbDAwNkRmRDdqdEVzejYxX0NsYUh6MHc2QkJFLU51NndUbVhsLUlqcW9URnYzN1llNzdqN1pPa1ZKcXZCVHE5VXczWjdjMTFnXzNjeWlZUV9sckRqd3ZQLTdGdVBVUWVlMndha3BFZEQ4VktaQ0R0WVNiRlZqNF9BMzJzendlekc?oc=5",
+        "published_at": "Fri, 04 Dec 2026 13:02:33 GMT",
         "source": "Investing.com India",
         "publisher_home": "https://in.investing.com",
         "summary": ""
       },
       {
-        "title": "【TMGM Financial Recap】Safe-Haven Demand Lifts Gold to a Two-Week High as Markets Await US Payrolls Report - www.tmgm.com",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQRXRWRk5UZm00ZG1ZQ2R4d3NwY0RaakJYNUpvSGZPdHJzVXF3ejJZUGJJU0ZKREFvZl9WdEZQUTNaS3hrcDJncDhpdzZEcDRvMmVYdEhwZVVzOTNsZ2ZONGdsMllkWVpxd3VyanlVdEdGSUZmRVZTUTc5T2tBQmJ2Zg?oc=5",
-        "published_at": "Fri, 04 Dec 2026 04:38:53 GMT",
-        "source": "www.tmgm.com",
-        "publisher_home": "https://www.tmgm.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold weakens below $3,700 as USD bulls retain control ahead of NFP - FXStreet",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmgxeXdzYVRKZ3RfVUhvR0N3V3NZdHVXZ2R4MFFiVE44WXlGSExRNGlQckJERmVxaTJNMWduejJzRnhmUV9ndmRHM0xUM1lhYUJpeV9LYkg5cm9UT2dkSW5SUFowOERwcmVpc3FEWDBEVFY0ZmFLZWljSERhVXB5NEtocWRCZHFYdnFmZUF0VWFObmRqQUNmRWRkVTdILWNJOTlWbm5FeWNsSmRMRnVQZk1aaGdBNGxYTnQxREtOSFg?oc=5",
-        "published_at": "Fri, 04 Dec 2026 04:37:24 GMT",
+        "title": "Why Gold and Silver rallied on AI encryption scare that sank Bitcoin - FXStreet",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQVMybDBPUmtwcF9NNExZZmRBTm52djNMa09GcmtUN0xObG1mMFhUb2g3UDZmSXlqWVloRlhTWUlWYVpHNDJVcXZ3dm1lS0J0MmhHbFJtQ2V1dXI3VlY4SE1lVnFTcklvZVdMTnRCbHFPSklDRERONFNoNHh5ZjRHY21BbTBFYnhqY19XYW5EV09yRmw0dVJOS0g1Qk1LaUxOUEk2eG4tUGYxMHVYaUZxQkdJRnFXZw?oc=5",
+        "published_at": "Fri, 04 Dec 2026 12:35:45 GMT",
         "source": "FXStreet",
         "publisher_home": "https://www.fxstreet.com",
         "summary": ""
       },
       {
-        "title": "Gold rises by 2 million VND/ounce, USD surges ahead of Fed meeting. - Vietnam.vn",
-        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPOGRRSnB1OVhha3J0TmtGc0hnOGdTYzY0ZnFSZ2dRLUcwWW9MX3FaOWp5SnltU244NjBBNmFzeWgtdEVXOHZFeFdnUlltcDItWTZneC1adWcwNXhNalV6MFJkQzhfRlQ0TmZHNHVBRTB4Ti1SbXZLSVVSVENrUEg0ckpscVludWlpR0phU0hWblVDQ0NTNWliOW9Fcw?oc=5",
-        "published_at": "Fri, 04 Dec 2026 04:15:44 GMT",
-        "source": "Vietnam.vn",
-        "publisher_home": "https://www.vietnam.vn",
+        "title": "What The Fed's December Interest Rate Decision Could Mean For Investors In 2027 - menafn",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbXM2RC0zbTY1WS1hdUNoTnpKZFdoS2RPSnRBNzBIeUlWdU9mTlJBY3l3VGZma2U1UzQ0Qm9nQnJRZjNMTUxjSmtWZ3lVZklHNFVPSk8zcE9HSkE1NUZWSzAydFhLd0YzOTJJVnBhN2JpdVVHQXQwRjlfelJCclByVlVGRWlPYUdZRDNqdHBYYjRVd0ZTRE9JanRRSEtQNllCbklhWUhEdFJwTklG?oc=5",
+        "published_at": "Fri, 04 Dec 2026 12:30:14 GMT",
+        "source": "menafn",
+        "publisher_home": "https://menafn.com",
         "summary": ""
       },
       {
-        "title": "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 4, 2026 - Mitrade",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbWZjMjY2Zk4xaTdhQzFkQUUxYVJ6bnplNG1qbENYRS1OMlVLamRnQzE0Mmp1S08wT2l3NFRSUWNSakIzdGdhcUZEYm1GYW52ZjVtNEstOEluZWk4Z04xaEhNRlpieGFzeUdJMTRFTDFfSWNRaW1xR1BJdW5laHhGM09vQUVvcG5Pc0NDcG80STFGd1ZzS1Rz?oc=5",
-        "published_at": "Fri, 04 Dec 2026 03:39:05 GMT",
-        "source": "Mitrade",
-        "publisher_home": "https://www.mitrade.com",
+        "title": "Gold Price Today (4 December 2026): XAU/USD Before NFP - Admirals",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbnQxZ1NLVjlvQm1XOXpoT2Q5bUpISlQ3RG44QWNyMHJYMnpHTHFxWkRySGV4V1B0RHA1eUhSNHR0VmRmXzJaS3p1allXejhqRlNUeXNFSUZXb0F5WEl4MDM4QmN2eFZaRkVXMFhZNXRzaDdKVGhWTmgzbHRWaTUzUUJpSjlNeDhhYlE?oc=5",
+        "published_at": "Fri, 04 Dec 2026 12:23:53 GMT",
+        "source": "Admirals",
+        "publisher_home": "https://admiralmarkets.com",
+        "summary": ""
+      },
+      {
+        "title": "Why is Gold price down 2.9% today? - Traders Union",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRFE1SU1mZWVZTzlaU1c4cXUxR2FjNnNlaVcyeTNZRVd2VkRpZkt2azBfMTV0UmVpb0JyM0ctM19JWmh6OVVVWW00T1BQcDdBU0tzR0hXWVlKTTM0dUk0SnhLMEFUX3N4a1h6enNJYVY5c2RzbDZibHdyWVR4NG16MFhaMFQzWHVxY2RiWkVoakNudw?oc=5",
+        "published_at": "Fri, 04 Dec 2026 12:19:35 GMT",
+        "source": "Traders Union",
+        "publisher_home": "https://tradersunion.com",
+        "summary": ""
+      },
+      {
+        "title": "India Gold price today: Gold falls, according to FXStreet data - www.tmgm.com",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRUdMQlUxLWxSc09fN3ZWZ2NxRmZoQ0g4cm04Y2t4SEhNZWMwdmloX0pyLTFUTUM3eWJJb0xYR3N2OEd4VFBYMDdpMllmMTQtY0ppaHltOTF6dXVsNG9BN2VNOVpVRWd0bkRuSFBUY1VNRm8zRTdUTjRaTXZfY2hLQjJKbFMya2NabnYteVlBd01hb1hSMkVKRF9JYnVycDRIajR2cG5BVG9rdnRtRjBIenloWnhFYWRldURBS21oeE5uay1wdzZlUg?oc=5",
+        "published_at": "Fri, 04 Dec 2026 12:01:06 GMT",
+        "source": "www.tmgm.com",
+        "publisher_home": "https://www.tmgm.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold plunges as tech sell-off and US Dollar rally weigh ahead of US Nonfarm Payrolls - www.tmgm.com",
+        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcWdVVEtnaDF6anlsYXFvN2FTWXFUMHFFUkItcGNtandnVVlYYkd6NHQwR042ckhyNlNOWWNyWlp3Tm5yaFRpMHZUcnRvdGl2ZHVUdmt4OE1CSE1RZXNVYkVNNFZMUVEzV0otN1V3WVRNX09yWVJ1WHQzZi1id1diTzdtem1WdFZGMHo3RHV0eUFkTlVHS3FxeFpmOV84RzczRDhsWmJIbV9RM1hJeXZ4RmlURl9ibk9SVlZyejdzajdJWGMyN1VMaDNBOGFlbjhOUVNzVGsyZ3J5YURQSVE?oc=5",
+        "published_at": "Fri, 04 Dec 2026 12:01:05 GMT",
+        "source": "www.tmgm.com",
+        "publisher_home": "https://www.tmgm.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold hits two-week high as risk aversion lifts bullion despite firm dollar and hawkish Fed bets - VT Markets",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPTm50UFlLamx6QXNqdGFYX1hFU3lua2R1a1ROVThnVXJZaEtUVTFRa1EwcHNHTkxiY3c0VUVJWk04anpGTUtMM1duSkpEeDRUTlJuQmV3NEEtdzRqSWpMMHRHMWZUS203Y1haNVY1LVVpNTdBZkJxSjhSQ3lpNWhKZkd1YkxGV0V5Z2F6WE9TOUN3MjAtN0FKcXBFQVZ0QjRiZlJiM2FoT2swbVA1cTFENWhKaWRBR25KRXpiMUd3bWhjSUlwbTVIVVMtdDVkbFN5ZWFZZzRqdHA?oc=5",
+        "published_at": "Fri, 04 Dec 2026 11:38:21 GMT",
+        "source": "VT Markets",
+        "publisher_home": "https://www.vtmarkets.com",
+        "summary": ""
+      },
+      {
+        "title": "XAUUSD Today, 4 December 2026: XAU/USD Levels Before NFP - Admirals",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdlhEdDlnVUhPZ3YzOUNlTGZQWGdnbFZnOFJWTUpjM0tuWmRxdk9MLVI1ejczM1RyUjJvNnlNc3pHQzFZb3RNUHZiZ0dLRHRxaGFLRE9wbUVtTGp0Z3MxSHF4NmdHNzczQjJpaVAwajRlOVFlYzFXT2VXbzdLVjhpWEZBSks?oc=5",
+        "published_at": "Fri, 04 Dec 2026 11:38:00 GMT",
+        "source": "Admirals",
+        "publisher_home": "https://admiralmarkets.com",
         "summary": ""
       }
     ]
