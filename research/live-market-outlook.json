@@ -1,8 +1,8 @@
 {
   "source": "Automated multi-source market snapshot",
   "snapshot_type": "live_heuristic",
-  "snapshot_date": "2026-12-05",
-  "updated_at": "2026-12-05T21:51:31.324Z",
+  "snapshot_date": "2026-12-06",
+  "updated_at": "2026-12-06T02:54:51.782Z",
   "live": true,
   "engine": "XAUS gold spot + cross-market Yahoo data + headline keyword heuristic",
   "caveat": "Automated quote snapshot, not calibrated prediction or verified analyst consensus. Each market input includes its own timestamp and freshness; stale or timestamp-unverified inputs are excluded from the heuristic. Headline links are Google News RSS redirects, not verified original article URLs; publisher labels are feed attribution. Check timestamps and broker price before decisions.",
@@ -90,9 +90,9 @@
       "detail": "Excluded: stale or timestamp-unverified nominal yield"
     },
     {
-      "bias": "positive",
+      "bias": "mixed",
       "title": "Headline tone",
-      "detail": "5 positive / 3 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
+      "detail": "4 positive / 4 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
     }
   ],
   "analyst_consensus": {
@@ -108,8 +108,8 @@
       "high_5d": 3821.8,
       "low_5d": 3594.8,
       "source": "XAUS spot API",
-      "as_of": "2026-12-05T21:51:21.475Z",
-      "age_seconds": 10,
+      "as_of": "2026-12-06T02:54:31.511Z",
+      "age_seconds": 20,
       "freshness": "fresh"
     },
     "dxy": {
@@ -117,7 +117,7 @@
       "change_5d_pct": null,
       "source": "Yahoo Finance",
       "as_of": "2026-12-04T21:00:00.000Z",
-      "age_seconds": 89491,
+      "age_seconds": 107692,
       "freshness": "stale"
     },
     "silver": {
@@ -125,7 +125,7 @@
       "change_5d_pct": null,
       "source": "Yahoo Finance",
       "as_of": "2026-12-04T21:00:00.000Z",
-      "age_seconds": 89491,
+      "age_seconds": 107692,
       "freshness": "stale"
     },
     "us10y": {
@@ -133,7 +133,7 @@
       "change_5d_points": null,
       "source": "Yahoo Finance",
       "as_of": "2026-12-04T19:20:00.000Z",
-      "age_seconds": 95491,
+      "age_seconds": 113692,
       "freshness": "stale"
     },
     "oil": {
@@ -141,22 +141,62 @@
       "change_5d_pct": null,
       "source": "Yahoo Finance",
       "as_of": "2026-12-04T21:00:00.000Z",
-      "age_seconds": 89491,
+      "age_seconds": 107692,
       "freshness": "stale"
     },
     "real_yield_10y": null,
     "headline_sentiment": {
-      "positive": 5,
-      "negative": 3,
-      "net": 2
+      "positive": 4,
+      "negative": 4,
+      "net": 0
     },
     "headlines": [
       {
         "title": "Gold Rate Prediction 2027: Will Gold Price in India Reach ₹1.50 Lakh or Fall Towards ₹1 Lakh? - theopenpress.in",
         "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbzhIbDhoOExVbmNqZWk3NmVnWEhLTFFnSEZaRnJCLVh5c3NSU2V6QjRYNklQazcwMFg3Ny0yZElDWllFRGR6NDFZTlFxTUZUOEJyT0owMURodEllbURaTmI1R2ZUUW9JaDFYT0tzbld4VXBTSTBkMFEyTnNUZExIY3NJMXBMd3Z5SUE?oc=5",
-        "published_at": "Sat, 05 Dec 2026 21:03:05 GMT",
+        "published_at": "Sun, 06 Dec 2026 01:36:53 GMT",
         "source": "theopenpress.in",
         "publisher_home": "https://theopenpress.in",
+        "summary": ""
+      },
+      {
+        "title": "Gold outlook: resilient dollar caps XAU/USD upside as Fed hikes loom - StoneX",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNX0lJbDU3aWVKaDByNkFCUEFVUVZ4TldjMGdPMU0zb1ZrLWdWT0NCQzFhLU55R0xZSkd0XzlCVy1DTHFZTThRbllXdExvSHJMUjhwSGNublRiLWtVY1RkOVdjTWlka3JaRHdUUEpsVmlGZGZVbHdVMlBiVXRZY3EwOTc0TDc3VWNhaUhwdGdKaEVDdHJxZGZEUTBKcHIyR1YzNDdxLUNfWTFUZW9SM3AwQzhiMkNRUQ?oc=5",
+        "published_at": "Sun, 06 Dec 2026 00:01:43 GMT",
+        "source": "StoneX",
+        "publisher_home": "https://www.stonex.com",
+        "summary": ""
+      },
+      {
+        "title": "British Pound Forecast: GBP/USD Selloff Stalls at Major Support Ahead of Fed Decision - FOREX.com",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQalRpZUU0R0hTeFFjalJrMENTbGVMSnQ1MG1HbklEa3ZtSUJxTEQwUS14emh1NkRVUVlrd09UQWZyOGdvNmhYeTZva216dVFveS1yWTNPeUdCdnVfR0E4cTNWVlhHWkNraEVXdVBmSXg2eDMyU3dMOHN6QkpXX0hURktleHFTb1RlZWFxcE9nY29JUEhSTXoxZmVIeEZLWVZjLXNCZWtGMkFkVjNaYk5rR2ZzYmNOUnNHSnJPQ0trYUJXTFd4SFZZbDlCcGRmdDhJSnhXUVZ2YVUwNjM1Ukkzc9IB4AFBVV95cUxQalRpZUU0R0hTeFFjalJrMENTbGVMSnQ1MG1HbklEa3ZtSUJxTEQwUS14emh1NkRVUVlrd09UQWZyOGdvNmhYeTZva216dVFveS1yWTNPeUdCdnVfR0E4cTNWVlhHWkNraEVXdVBmSXg2eDMyU3dMOHN6QkpXX0hURktleHFTb1RlZWFxcE9nY29JUEhSTXoxZmVIeEZLWVZjLXNCZWtGMkFkVjNaYk5rR2ZzYmNOUnNHSnJPQ0trYUJXTFd4SFZZbDlCcGRmdDhJSnhXUVZ2YVUwNjM1Ukkzcw?oc=5",
+        "published_at": "Sat, 05 Dec 2026 22:09:09 GMT",
+        "source": "FOREX.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Prices Today, Sunday, December 6, 2026: Check the Latest Antam, UBS, and Galeri24 Rates and Buyback Prices - Aktualita.co",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5MdGdka0tIamhYSW5QMVBoX0x5WkdkQjQtcXNLSlNlZmVOalI1bWZkeWVXdnBoVHEyYVp3Mks0SjZ5TnVuV0dKNFNsRzN4UUJSaTR0QWlFenFSLXliVFhwM2I4MmtuV1dCUm5ySkg2eVpyOGs?oc=5",
+        "published_at": "Sat, 05 Dec 2026 22:02:15 GMT",
+        "source": "Aktualita.co",
+        "publisher_home": "https://aktualita.co",
+        "summary": ""
+      },
+      {
+        "title": "USD/CAD falls as Canadian unemployment declines and US payrolls contract - www.equiti.com",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQX1lqT3d4em0wUmRldTlEU2ZxRnpCY3ZwMzhjalhJbzVIRkV6RkxUNjJGZ3laN2F2YmMtbDZma2hXQ2hLanVhOU5mVUpKR0JuV0loWElkakh2ODFKSllhMWdEcFdYd2FxNDI1RDNjdE5qQUkxbVdDMDNaQ2lQNS1Ocmx4YllpeE5xRUxxYmFqTmlhXzR3aktadkVtVXhuM2JBejJWTm5GZHQzS29sN1FIRldlNzJodnB2LTUzQQ?oc=5",
+        "published_at": "Sat, 05 Dec 2026 19:50:34 GMT",
+        "source": "www.equiti.com",
+        "publisher_home": "https://www.equiti.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold and silver forecast: Precious metals extend drop but seasonality hopes keeps bullish case alive - FOREX.com",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQV0lESGVfdHAwM0RqLW96aV9uemQ3V1dJYzJIZlhJOEpaZ2x1RkxsUjF3YXRDalNLRnA2Q2ZSU05tWW5zblQzX2lwSnpBNU9sWmt6b2ZzSEE1c21IYzNEX21seGZuUEpxdVNHODV0M3VyVXFZSl9qaFJDcFhCZVRBNFlJVWZUbzdNRHRiX0dHb0ZNUEswTmNyWFh1TXdWdnM0WFN3SXdoMUs1WnBrbmFZZVVobjJNX01UYkQ2VUhpYlRvUEI2ZnZMRUh1eU1UdlVpRElDRzZ3cE42Q2s?oc=5",
+        "published_at": "Sat, 05 Dec 2026 19:07:09 GMT",
+        "source": "FOREX.com",
+        "publisher_home": "https://www.forex.com",
         "summary": ""
       },
       {
@@ -192,6 +232,22 @@
         "summary": ""
       },
       {
+        "title": "Dollar Index steadies above 105 as markets eye US jobs data; euro, sterling and gold slide - VT Markets",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOcWd3OWNiTjRtcFVuWDJFdzFfYlByQ0hGME16Rkx2MERHZWdRcWhWcHpkSlB2SThqUkhQajAza0RWb0hET3FnUVprbU1SZU5ieTlNNWp5c1Y3dXBxUUVGQ1ZlWWplOW5pbExid0diX1poY1dhcFBRd3BWNHp6VXdvN3Q1cVRjTURDQjFQbFRkWHVhSk1RMWtuMnExTTBRTUh1RDJhUHZZS3VDblZ4cDd0dVpWNEF2ZE1PaEZJcFlvd3BteEdXcHk5TzR2Njc3d00?oc=5",
+        "published_at": "Sat, 05 Dec 2026 18:29:20 GMT",
+        "source": "VT Markets",
+        "publisher_home": "https://www.vtmarkets.com",
+        "summary": ""
+      },
+      {
+        "title": "The $9 Trillion Refinancing Cliff: Why Fiscal Dominance Will Force The Fed’s Hand - TalkMarkets - Howl.Link",
+        "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFA1Z0tQeGhQM3NmOWRGVXRQTFVOLTh4bUpnajFsZVh4RkpKZXJ1aGVwUEF6cXF1VWNXVm9v?oc=5",
+        "published_at": "Sat, 05 Dec 2026 18:14:00 GMT",
+        "source": "Howl.Link",
+        "publisher_home": "https://t.co",
+        "summary": ""
+      },
+      {
         "title": "Gold Price Today: Three Scenarios That Could Decide the Yellow Metal’s Next Move - theopenpress.in",
         "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNc2cwd0hWOER4X1QxWG9CUTdfcUd5dlBMQWY2b2VpdnhlTUY3TjJiOVRMYVdMWDN2ZHIzT0xRYXVwejh1R3k0ZGFyRDRnUTQ0VDZyOC1XX0RYbjZsRkpjaTd3QkdNWTRjSjFxcUZwSmo2aml2OXlMbS1NR1A2cjZMdXZDbmk3YUNqU3B1Ng?oc=5",
         "published_at": "Sat, 05 Dec 2026 17:14:09 GMT",
@@ -205,6 +261,14 @@
         "published_at": "Sat, 05 Dec 2026 15:53:12 GMT",
         "source": "Yahoo Finance",
         "publisher_home": "https://finance.yahoo.com",
+        "summary": ""
+      },
+      {
+        "title": "UBS Cuts 2026 Gold Price Target to $4,250 but Expects Recovery to $5,000 by End of 2027 - Yahoo Finance UK",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGT2RXZFU2R19WRGdFOHlJUUdaRHNuMjhYTFUwV0psNXllUzFwVnRPeHBPRzYybjFvWnR1MXBGdFBrMmtkT0ZtY3ZKVEptUnZMSnc5LWlOLXQwdTRVenZ5TWdsclp2dmhMNjBzcXh4QnZUSUh1NXByQXd0MGRJZw?oc=5",
+        "published_at": "Sat, 05 Dec 2026 15:52:40 GMT",
+        "source": "Yahoo Finance UK",
+        "publisher_home": "https://uk.finance.yahoo.com",
         "summary": ""
       },
       {
@@ -245,70 +309,6 @@
         "published_at": "Sat, 05 Dec 2026 13:53:00 GMT",
         "source": "Hokanews",
         "publisher_home": "https://www.hokanews.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold price prediction 2027: Can MCX gold rate in India reclaim ₹1.50 lakh or fall towards ₹1 lakh? Experts' views - Livemint",
-        "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPSnB2cFN2YjZhcXljMmNwUUZmOHdxTWdOTVZGMTBucC0zdWt5TU5nYmZUdGI4NXYzaURGNEZsQmFHcGcwc0dKc296ajFBN3dkUDViZVpkaGhWMEQ4VUlkZUI3ZWV2VEdLRFJiZ2g4Q3JPQUw1VkZNa0dMVlptNWJ0UXc3ekdxUEhwcTM0bFpYOUNtTGtBT2R0c0NGLWt3QThRSGdhbGRwNDdPbXQtVTViVDBjbjBBZVRlMUNaY2dTc0lfOVhaN0VPZGVLUWFCenhhNjlHeExKT0VJUDR5bm9CQ003SzUwWVgyM3ltekhPZzl3OWpzUWoyOG5FVVBkcW1hdnUwazU1UDVZQdIBjwJBVV95cUxOSlRuVnBUajlVSnJBZlZuYU1kaXdiejNPVFpnaU1sUlNhdGhsWG1SQmpXeURBU3czMUFaY19Pa3V1WGhQbGhraW9BeVRKdm9CZW1MOXlxQ1ZlLXlKU3VvTjVFeWR0WkhGYXo0eEl2Z1BlLUJiYjRtclNNc2FSeURvQ0t2Y1BtMG1lbU5LLUtmRm4xcmZNUGlDX3V3ZUlmaXhMTFEwdVZOaUc2MjFTeElGUDRFTjlTWTRwZnE1bUpUX2hDT2VNa1ZlTVpoTktncHlVLVZBOFpWVFl1Tkc2Y1RWWnJ3eFpfVDJvRFNoRi1LTUMzMVpuT01ZTF84aXNYLWtxcGRYaVY4U0t6OVIxRnFz?oc=5",
-        "published_at": "Sat, 05 Dec 2026 13:19:08 GMT",
-        "source": "Livemint",
-        "publisher_home": "https://www.livemint.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Tops 5,900 Pounds Locally as Ounce Gains 3.9% Weekly - Sada Elbalad English",
-        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1pM1MyWUZUcjNDUWVLdVVkSXBudUozYmRLaGRzd3dZS0hUZDBKU3Bpc1dWQnpJMVBBTGdTV1VqalJYa1RLeEVyUUhSb055aTFWSWFEcWpHMkl0Yjc4R0N3elB5b2E5anFGSk13elh6Z2ZIbEpiR1l0TzQ5TQ?oc=5",
-        "published_at": "Sat, 05 Dec 2026 12:56:58 GMT",
-        "source": "Sada Elbalad English",
-        "publisher_home": "https://see.news",
-        "summary": ""
-      },
-      {
-        "title": "Bank of America Cuts 2027 Copper Price Forecast by 4.1%,… - Longbridge",
-        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9fNjE2dXJMWDR2X3R0REVna05mR3owVlk0N2xsaXVrbWpsVnVNR3I2cGQxaTZ1NjBQZW9Wb0psMkh0NDJuSU9nSkhtcjdxeVNYNUE?oc=5",
-        "published_at": "Sat, 05 Dec 2026 12:17:34 GMT",
-        "source": "Longbridge",
-        "publisher_home": "https://longbridge.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Prices Cross Rs 1.30 Lakh Today, December 5: How RBI’s 50 bps Rate Hike Affects Gold Cost? Check City-Wise New Rates - Jagran Josh",
-        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNMEhDRzdYUzMwNUdpcXNrVmVvRVVvNi1ReWsyUWdxdWpqUDJGYWhCZFV2anl6UVVfZDlmUnJWeFNia3ljSWZJdXRKSmpYekhKem1tN1g5aWJCX1FjbG5ER05HbVN0dlA4d3MwYnF6dGxHd2wwcl9XRUlTRGc0el9ZTHJqWVQ4S19YUUloemdBSkZrRFdDSGJaZWxMR0ZVamdJNlIyY2pmdlJIdlluSGh0MGltbFJuSTg4dFdqUHpwU3hzal9kTVNYRS1jQkY5OG5QRWFhSjB0Rk5TMzBTcU54T2oyX0k5aGtTc05UUnc1c0lOZU13WDBqWlRBMFpJM2tyaWlR0gGDAkFVX3lxTE0wSENHN1hTMzA1R2lxc2tWZW9FVW82LVF5azJRZ3F1ampQMkZhaEJkVXZqeXpRVV9kOWZSclZ4U2JreWNJZkl1dEpKalh6SEp6bW03WDlpYkJfUWNsbkRHTkdtU3R2UDh3czBicXp0bEd3bDByX1dFSVNEZzR6X1lMcmpZVDhLX1hRSWh6Z0FKRmtEV0NIYlplbExHRlVqZ0k2UjJjamZ2Ukh2WW5IaHQwaW1sUm5JODh0V2pQenBTeHNqX2RNU1hFLWNCRjk4blBFYWFKMHRGTlMzMFNxTnhPajJfSTloa1NzTlRSdzVzSU5lTXdYMGpaVEEwWkkza3JpaVE?oc=5",
-        "published_at": "Sat, 05 Dec 2026 12:11:40 GMT",
-        "source": "Jagran Josh",
-        "publisher_home": "https://www.jagranjosh.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Today, Dec 5, 2026: Spot Near $3,794 as Fed Hike Looms, India ₹12,714 - The Eastern Herald",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBjSUlGbVQyV2hSSkRpRllXY0VnajFYbWd5LW82aFRfbkp5Q0s4VldkNzV3bERLWGtuNTlKRDYzSkNPNzRydnMydVR5NTBkX3FwWGMwZ0VMWThVVnY1VGZaNFo5LUdDenhaYXlLNDlLQW85VEt1?oc=5",
-        "published_at": "Sat, 05 Dec 2026 11:27:31 GMT",
-        "source": "The Eastern Herald",
-        "publisher_home": "https://easternherald.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Prices Snap Back as 4-Week Trend at Risk into EOW - FOREX.com",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPYzVZNUdQVEpyb0FxRlV3TGc5S2ozNzR0d0dibm1VX0pjbjNqZGZoalE1NUpVWi0wdUtmc3dZSTZ3bllBNDFDYWdxZU9pNHNVVTBVYW9zeFRLdmlkOWh4U3hWRXNsOW80MGZsWWFYSzloTmlSNnBQSmlmenBkZ2FmeWJKR3BpbXBOUFN6Y2c4WmZGM0pEejNnYjl0MF9vODg?oc=5",
-        "published_at": "Sat, 05 Dec 2026 11:24:59 GMT",
-        "source": "FOREX.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold, silver sell-off opens buying window; yellow metal may hit $4,400 in 2027: Motilal Oswal’s Jigar Dharamshi - Fortune India",
-        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPbGN0aV9fZ244Ri1HWlZlaDMzSVEybjN3QWZxd2hOTmJ3cmlOZmNyay1KX0UtNDU3ckI4VHpNblpaZkFzYVhHMXdoeGVvaWNUNUFTd2tsNnVrcS1pRTh6WlpzVTVSbWlYOFZZNTgzanQ0dkc4QVJST0JrNktQQWF3REZYRmM5eWlfcTRNZEJEWW5KZ2NPSVdwZlI5ZjJwVzl4UzQ1QmRUdGpTaXREWGVISVBZYTI4Vkt2RnZOR1c2b1l0bkRILU8wajZSalEtVW00dzhlQlJucWdiQlFiMjVaNGpMSUllYmljMlhr0gH4AUFVX3lxTE84Y0s0ZzJiNDkzYmlqUU92d2c0RTY1X2pXRVNWSE5aLXQ3U3JoaDNGaHVDMnFxc1hmWFVpd1JjbERtWnpkZG1aU05ZbU9haWRtT2psenpSMTV4cU5kMVVuTWpkNnROVkIzV0VIb3h1dG9ieW5HQzBKNE1raWkyb290NEE5SmRvb1FRa05ldVRNcTV2UEc0aEhPRlVDX0szVTJ1MkRiUWp4ZVJoVmc5dVBUVjdGU2Jkc1VsX2djcTd6RzZ1VDJXWGhZWG5XN01ucy1KZFZrcFFEYTNKMEhxbGEzSHFDakdoNkg0T2lDNjUtTmZrdTRiZVp4?oc=5",
-        "published_at": "Sat, 05 Dec 2026 11:15:00 GMT",
-        "source": "Fortune India",
-        "publisher_home": "https://www.fortuneindia.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold | Is it wise to invest in gold now? - India Today",
-        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMl83OUMzUzZtTDdlZFprbTd5UE9uLWNIQzJCcm9jZjk1MWt0b2xKQ0JUUUxtM1hwUWZySzNwOW8zVWRpNzBtVEZHRUV5R1hXbjFTa2RvdGZtWHdqa2lyY1ZmM2NNOG1xRjZqRmtYN29FeGNmdzdGVzRGaXh4ZWZFVTIyWG1SN3VJdTNYUlpoalNad1d1NlJzcmZTUTJ0eWhfNDlGc2UwRG00ajRWSWdJZHJhM3ZOMmlKNnfSAb8BQVVfeXFMTVRsX2p6OGtzeXJFQl9FaXBjSVVCUk9kNXVrZVVqOW9valA1akw0RzJsYjc1NzJ2SUk4ajFxOXRZNlNFcVhyUVJNQzJiODRxVkYycjZxbkhPdjZ0cWh4VThpazZKMWJHYm44azFRemdJVHpfODRONmVLeGdsUDF6RWJBRjQ5MHJTT0lZQVdPZGlFQlVycHFPeDJXdmlGU2NjSGJOa3d4dkZKOTY4d19FV0JPYWRDNXlyY0lELU9LRk0?oc=5",
-        "published_at": "Sat, 05 Dec 2026 11:09:41 GMT",
-        "source": "India Today",
-        "publisher_home": "https://www.indiatoday.in",
         "summary": ""
       }
     ]
