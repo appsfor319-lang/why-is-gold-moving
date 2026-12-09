@@ -1,212 +1,226 @@
 {
-  "updated_at": "2026-12-08T08:20:24Z",
-  "review_timestamp": "2026-12-08T08:20:24Z",
-  "snapshot_label": "Source-checked research · Tuesday 8 Dec 2026 · market open · Reuters spot $3,772.17 at 05:27 UTC (06:27 Algeria), 173m old at review; Feb 2027 futures $3,797.60; no verified live OANDA quote",
+  "updated_at": "2026-12-09T08:26:17Z",
+  "review_timestamp": "2026-12-09T08:26:17Z",
+  "snapshot_label": "Source-checked research · Wednesday 9 Dec 2026 · FOMC decision day · Reuters spot $3,753.95 at 06:33 GMT (07:33 Algeria), 113m old at review; US futures $3,778.00; no verified live OANDA quote",
   "price_reference": {
     "instrument": "XAUUSD OTC spot reference (not OANDA executable quote)",
-    "spot": 3772.17,
+    "spot": 3753.95,
     "currency": "USD/oz",
     "quote_source": "Reuters",
-    "quote_time_utc": "2026-12-08T05:27:00Z",
-    "quote_time_algeria": "2026-12-08T06:27:00+01:00",
-    "retrieved_at_utc": "2026-12-08T08:20:24Z",
-    "age_minutes_at_review": 173,
-    "market_status": "Open · Tuesday 8 Dec 2026; Reuters reference delayed and stale at review, not a live tick",
+    "quote_time_utc": "2026-12-09T06:33:00Z",
+    "quote_time_algeria": "2026-12-09T07:33:00+01:00",
+    "retrieved_at_utc": "2026-12-09T08:26:17Z",
+    "age_minutes_at_review": 113,
+    "market_status": "Open · Wednesday 9 Dec 2026; FOMC decision due 19:00 GMT. Reuters quote delayed and stale at review, not a live tick.",
     "futures": {
-      "contract": "COMEX gold futures · February 2027 delivery",
-      "price": 3797.6,
-      "quote_time_utc": "2026-12-08T05:27:00Z",
+      "contract": "US gold futures (Reuters generic futures reference; contract/expiry not specified in report)",
+      "price": 3778,
+      "quote_time_utc": "2026-12-09T06:33:00Z",
       "source": "Reuters",
-      "note": "Same Reuters report: February futures +0.3%; distinct futures contract, not spot."
+      "note": "Reuters same snapshot: futures down 0.5%; contract/expiry not identified in article, so do not label as a specific delivery month."
     },
     "secondary_quotes": [
       {
-        "source": "FXEmpire quote widget in 7 Dec article",
-        "price": 3762.53,
-        "quote_time_utc": "2026-12-07T13:58:00Z",
-        "note": "Previous-day reference, not a current cross-check."
+        "source": "Reuters via MarketScreener (earlier same-day snapshot)",
+        "price": 3779.51,
+        "quote_time_utc": "2026-12-09T04:08:00Z",
+        "note": "Earlier spot snapshot; not simultaneous with 06:33 GMT quote. Shows price moved lower between observations."
       }
     ],
     "session_range": {
       "low": null,
       "high": 3822.83,
-      "source": "Reuters reported Monday intraday high",
-      "session_definition": "Prior session high; no verified current-session low supplied."
+      "source": "Reuters reported Monday 7 Dec intraday high",
+      "session_definition": "Prior-session high; no verified current-session high/low."
     },
-    "note": "At review 08:20:24 UTC / 09:20:24 Algeria, Reuters spot $3,772.17 at 05:27 UTC is 173 minutes old; its report does not provide a synchronized executable bid/ask. February 2027 futures $3,797.60 are a separate instrument. No live OANDA quote or synchronized second spot feed verified.",
+    "note": "At review 08:26:17 UTC / 09:26:17 Algeria, Reuters spot $3,753.95 at 06:33 GMT is 113 minutes old; Reuters states all quotes delayed at least 15 minutes. Earlier Reuters-distributed snapshot showed $3,779.51 at 04:08 GMT. Reuters futures $3,778.00 are a separate futures reference and contract expiry is not specified. No live OANDA bid/ask or synchronized second spot feed verified.",
     "low": null,
     "high": 3822.83,
-    "current_quote_status": "Market open; last verified Reuters reference stale by 173 minutes; no direct OANDA quote verified"
+    "current_quote_status": "Market open; last Reuters spot reference stale by 113 minutes; no direct OANDA quote verified"
   },
-  "bias": "Intraday: no entry call from stale 173-minute Reuters quote; market open. Short swing (1–5 sessions): event-driven range/neutral-to-cautious around $3,700–$3,850 into Wednesday FOMC and Thursday US CPI. Monday's $3,822.83 high is near-term resistance; Reuters support near $3,700. A hawkish 2027 path risks $3,600; softer guidance/inflation could revive the recovery. Medium horizon: two-sided until Fed guidance and CPI clarify real-rate direction. Longer term: structural central-bank buying and China reserve accumulation remain supportive, but not a near-term timing signal.",
-  "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Main uncertainty is the Dec 9 Fed decision/projections followed by Dec 10 CPI. Reuters reports 95% pricing for a 25bp hike, so guidance and 2027 projections matter more than the expected move. Quote is stale and no OANDA tick is verified.",
-  "bottom_line": "Tuesday 8 Dec review 08:20:24 UTC / 09:20:24 Algeria. Market open. Latest timestamped Reuters spot $3,772.17 at 05:27 UTC, 173 minutes old; February 2027 futures $3,797.60. Monday reached $3,822.83, highest since Nov 18; gold is subdued as markets await Wednesday's FOMC decision. Reuters cites support near $3,700 and resistance near $3,850; a hawkish 2027 path could lift USD/yields and expose $3,600. Markets price 95% for a 25bp hike and 5% for 50bp. Silver was $45.78, +1.1%; China PBOC extended its gold-buying streak in November. CFTC latest positions as of Dec 1/released Dec 4: Managed Money net long 92,294, down 9,117; open interest 349,733. No fresh global WGC weekly ETF flow verified. Base: range $3,700–$3,850 into FOMC/CPI; bear: lose $3,700 then $3,600; bull: reclaim Monday high $3,822.83 and clear $3,850. No reliable intraday signal from stale quote. No authenticated original X posts; no TradingView individual ideas with fully verified date/author/engagement added.",
+  "bias": "Intraday: no entry call from 113-minute-old Reuters quote; FOMC decision at 19:00 GMT. Short swing (1–5 sessions): event-driven neutral/range-bound with a cautious downside risk while policy uncertainty persists; prior reference support ~$3,700 and resistance ~$3,850, not freshly validated today. Medium term: unresolved pending Fed guidance and CPI. Longer term: mixed—November ETF outflows interrupt recent inflow streak, while 2026 YTD ETF inflows remain substantial and official-sector demand is a structural support, not a timing signal.",
+  "confidence": "Qualitative low; no calibrated probabilities. FOMC decision and projections are due today, followed by US CPI Thursday. Reuters spot reference is 113 minutes old; no synchronized live OANDA quote, real-yield series or current intraday technical structure verified.",
+  "bottom_line": "Wednesday 9 Dec review 08:26:17 UTC / 09:26:17 Algeria. Market open; FOMC decision due 19:00 GMT. Latest Reuters spot $3,753.95 at 06:33 GMT (07:33 Algeria), 113 minutes old; Reuters futures $3,778.00 in same snapshot (contract expiry unspecified). Earlier Reuters-distributed spot was $3,779.51 at 04:08 GMT, showing the later snapshot lower; not simultaneous feeds. Markets price 95% for a 25bp hike and 5% for 50bp. Reuters says CPI is due Thursday; Marex analyst Edward Meir is neutral into December. WGC published November ETF data Dec 8: net outflows $1.6bn, holdings -21t to 4,254t, but YTD inflows remain $40bn/+225t. Latest CFTC report remains positions Dec 1/released Dec 4: Managed Money net +92,294, weekly -9,117; next report Dec 11. Prior Reuters technical references $3,700 support/$3,850 resistance and Monday high $3,822.83 are carry-forward levels, not revalidated today. Base: wait for Fed statement/projections; bear: hawkish guidance and loss of $3,700 expose prior conditional $3,600 risk; bull: less-hawkish guidance and reclaim of $3,822.83/$3,850. No intraday entry call from stale quote. No authenticated X posts; no fully verified new TradingView idea metadata.",
   "drivers": [
     {
-      "name": "Fed decision and updated projections dominate",
-      "bias": "two-sided; hawkish path is gold headwind",
-      "detail": "Reuters on 8 Dec says markets price 95% chance of a 25bp hike and 5% of 50bp at Wednesday's decision. Reuters quotes VT Markets strategist Ross Maxwell: a more hawkish 2027 path could lift yields and USD and push gold toward $3,600. Higher rates increase the opportunity cost of non-yielding bullion.",
-      "source_url": "https://www.reuters.com/world/india/gold-holds-steady-markets-await-fed-decision-2026-12-08/",
-      "published": "2026-12-08",
-      "title": "Reuters · Gold subdued as markets await Fed decision"
+      "name": "FOMC decision and forward guidance today",
+      "bias": "two-sided; hawkish guidance is a gold headwind",
+      "detail": "Reuters reports the Fed decision is due 19:00 GMT; market pricing in its 06:33 GMT snapshot was 95% for a 25bp hike and 5% for 50bp. A widely expected 25bp move may cause only a knee-jerk reaction; SEP, vote split and guidance on the future path are the key uncertainty.",
+      "source_url": "https://www.reuters.com/world/india/gold-subdued-us-fed-rate-decision-looms-2026-12-09/",
+      "published": "2026-12-09",
+      "title": "Reuters · Gold subdued with Fed rate decision on tap"
     },
     {
-      "name": "Price consolidates below Monday's high",
-      "bias": "near-term range / resistance",
-      "detail": "Reuters reported spot $3,772.17 at 05:27 GMT after Monday reached $3,822.83, the highest since 18 November. Reuters cited resistance near $3,850 and support near $3,700; range-bound positioning is plausible ahead of the FOMC.",
-      "source_url": "https://www.reuters.com/world/india/gold-holds-steady-markets-await-fed-decision-2026-12-08/",
-      "published": "2026-12-08",
-      "title": "Reuters spot quote and levels"
+      "name": "Spot quote lower in later Reuters snapshot",
+      "bias": "near-term pressure, but quote timestamps differ",
+      "detail": "Reuters reported spot $3,753.95 at 06:33 GMT, down 0.1%; an earlier Reuters-distributed snapshot at 04:08 GMT showed $3,779.51. These are sequential observations, not simultaneous cross-provider validation.",
+      "source_url": "https://www.reuters.com/world/india/gold-subdued-us-fed-rate-decision-looms-2026-12-09/",
+      "published": "2026-12-09",
+      "title": "Reuters · 06:33 GMT spot snapshot"
     },
     {
-      "name": "Weak November payrolls still support the recovery",
-      "bias": "supportive but already partly priced",
-      "detail": "Reuters notes gold gained 3.7% last week after November payrolls unexpectedly declined. The weak employment print helped ease higher-rate concerns, but unemployment/wage details and the Fed's updated projections leave policy uncertainty.",
-      "source_url": "https://www.reuters.com/world/india/gold-holds-steady-markets-await-fed-decision-2026-12-08/",
+      "name": "November gold ETF outflows",
+      "bias": "near-term demand headwind; longer-term flows still positive YTD",
+      "detail": "World Gold Council published its November review on 8 Dec: global physically backed gold ETFs saw $1.6bn net outflows and holdings fell 21 tonnes to 4,254t; AUM fell 7% to $502bn. Despite November outflows, YTD inflows remained $40bn, equivalent to +225t. North America led withdrawals, including $2.4bn outflows in the second half of November amid broad de-leveraging.",
+      "source_url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
       "published": "2026-12-08",
-      "title": "Reuters recap of November employment reaction"
+      "title": "World Gold Council · November outflows end buying streak"
     },
     {
-      "name": "China central-bank buying",
-      "bias": "structural support; not an intraday trigger",
-      "detail": "Reuters reports official data showed the People's Bank of China extended its bullion-buying streak in November, likely moving China ahead of France and Italy in reserve rankings.",
-      "source_url": "https://www.reuters.com/world/india/gold-holds-steady-markets-await-fed-decision-2026-12-08/",
-      "published": "2026-12-08",
-      "title": "Reuters on PBOC November reserve data"
+      "name": "US CPI due Thursday",
+      "bias": "event risk; direction depends on inflation surprise and rates repricing",
+      "detail": "Reuters confirms US CPI is due Thursday. No CPI result is available at this review; do not pre-judge the release.",
+      "source_url": "https://www.reuters.com/world/india/gold-subdued-us-fed-rate-decision-looms-2026-12-09/",
+      "published": "2026-12-09",
+      "title": "Reuters · US CPI due Thursday"
     },
     {
-      "name": "Silver breadth",
-      "bias": "modestly supportive",
-      "detail": "Reuters reported spot silver +1.1% to $45.78/oz in the same snapshot. This is a single contemporaneous metals comparison, not proof of broad risk appetite.",
-      "source_url": "https://www.reuters.com/world/india/gold-holds-steady-markets-await-fed-decision-2026-12-08/",
-      "published": "2026-12-08",
+      "name": "Silver cross-check",
+      "bias": "slightly weaker precious-metals breadth",
+      "detail": "Reuters reported spot silver down 0.2% to $44.98/oz in the same 06:33 GMT snapshot; platinum +0.2% and palladium -0.4%.",
+      "source_url": "https://www.reuters.com/world/india/gold-subdued-us-fed-rate-decision-looms-2026-12-09/",
+      "published": "2026-12-09",
       "title": "Reuters precious-metals prices"
     }
   ],
   "levels": [
     {
       "label": "Latest Reuters spot reference · stale",
-      "price": 3772.17,
-      "note": "05:27 UTC; 173 minutes old at 08:20 UTC review; not OANDA."
+      "price": 3753.95,
+      "note": "06:33 GMT / 07:33 Algeria; 113 minutes old at review; not OANDA."
+    },
+    {
+      "label": "Earlier Reuters-distributed spot snapshot",
+      "price": 3779.51,
+      "note": "04:08 GMT; earlier observation, not simultaneous cross-check."
     },
     {
       "label": "Monday prior-session high",
       "price": 3822.83,
-      "note": "Reuters reported intraday high on 7 Dec; highest since 18 Nov."
+      "note": "Reuters reported intraday high on 7 Dec; not today's high."
     },
     {
-      "label": "Reuters near-term resistance",
+      "label": "Carry-forward Reuters near-term resistance",
       "price": 3850,
-      "note": "Analyst level cited in 8 Dec Reuters report."
+      "note": "Analyst level cited in 8 Dec Reuters report; not independently revalidated on 9 Dec."
     },
     {
-      "label": "Reuters near-term support",
+      "label": "Carry-forward Reuters near-term support",
       "price": 3700,
-      "note": "Analyst level cited in 8 Dec Reuters report."
+      "note": "Analyst level cited in 8 Dec Reuters report; not independently revalidated on 9 Dec."
     },
     {
-      "label": "Hawkish-path downside risk",
+      "label": "Conditional hawkish-path downside risk",
       "price": 3600,
-      "note": "Conditional risk scenario cited by Reuters, not a guaranteed target."
+      "note": "Downside risk from prior Reuters analysis; not a guaranteed target."
     }
   ],
   "paths": [
     {
-      "name": "Base · pre-FOMC range",
-      "trigger": "Price remains above the Reuters $3,700 support and below Monday's $3,822.83 high while traders wait for Wednesday's decision.",
-      "target": "Range remains unresolved; $3,822.83 is first reclaim test, then Reuters resistance near $3,850.",
-      "invalidation": "Sustained break below $3,700 or acceptance above $3,850."
+      "name": "Base · wait for FOMC repricing",
+      "trigger": "No decisive break of the prior $3,700–$3,850 reference band before the statement; market waits for SEP, vote split and press conference.",
+      "target": "No directional target before guidance; monitor prior Monday high $3,822.83 and carry-forward $3,850 resistance.",
+      "invalidation": "A sustained break outside the prior band after the Fed communication."
     },
     {
-      "name": "Bear · hawkish 2027 projections / firm USD and yields",
-      "trigger": "Fed projections or press conference imply a more hawkish rate path; price loses $3,700 and USD/yields firm.",
-      "target": "Reuters cites $3,600 as a possible downside destination under a hawkish path.",
-      "invalidation": "Price reclaims $3,822.83 while USD/yields ease."
+      "name": "Bear · hawkish projections / USD and yields rise",
+      "trigger": "Fed projections or press conference signal a more hawkish path; gold loses prior $3,700 support and USD/yields strengthen.",
+      "target": "Prior Reuters commentary identified $3,600 as a conditional downside risk.",
+      "invalidation": "Gold reclaims $3,822.83/$3,850 while USD and yields ease."
     },
     {
-      "name": "Bull · less hawkish guidance / softer CPI",
-      "trigger": "Fed guidance does not validate further tightening and/or Thursday CPI eases rate pressure; price reclaims $3,822.83.",
-      "target": "Reuters resistance near $3,850 is first objective; further target withheld pending post-event structure.",
-      "invalidation": "Rejection below $3,850 followed by loss of $3,700."
+      "name": "Bull · less-hawkish guidance / softer CPI",
+      "trigger": "Fed guidance fails to validate further tightening and/or Thursday CPI reduces rate pressure; gold reclaims $3,822.83.",
+      "target": "Carry-forward resistance near $3,850; further target withheld pending post-event price structure.",
+      "invalidation": "Rejection below $3,850 followed by a sustained loss of $3,700."
     }
   ],
   "professional_views": [
     {
-      "source": "Reuters · Sukanya Mitra · 8 Dec 2026",
-      "view": "Spot gold $3,772.17 at 05:27 GMT, little changed; February futures $3,797.60. Monday high $3,822.83. Ross Maxwell (VT Markets) expects range trade before FOMC; resistance ~$3,850, support ~$3,700; hawkish 2027 path could lift USD/yields and expose $3,600.",
+      "source": "Reuters · Ashitha Shivaprasad · 9 Dec 2026",
+      "view": "Spot $3,753.95 at 06:33 GMT, down 0.1%; US futures $3,778.00, down 0.5%. Fed decision due 19:00 GMT; 95% odds of 25bp and 5% of 50bp. Capital.com's Kyle Rodda says 25bp is priced and attention will shift to SEP, vote split and policy path. Marex's Edward Meir says neutral on gold into December.",
       "horizon": "Intraday / 1–5 sessions",
-      "url": "https://www.reuters.com/world/india/gold-holds-steady-markets-await-fed-decision-2026-12-08/",
-      "published": "Dec 8 · quote 05:27 GMT",
-      "short_term_bias": "Range-bound pending FOMC; hawkish-path downside risk",
+      "url": "https://www.reuters.com/world/india/gold-subdued-us-fed-rate-decision-looms-2026-12-09/",
+      "published": "Dec 9 · quote 06:33 GMT",
+      "short_term_bias": "Neutral ahead of Fed; guidance determines follow-through",
       "long_term_bias": "No long-term target in report",
-      "source_type": "Reuters reporting with named VT Markets strategist"
+      "source_type": "Reuters reporting with named Capital.com and Marex analysts"
+    },
+    {
+      "source": "World Gold Council · 8 Dec 2026",
+      "view": "November global physically backed ETF outflows were $1.6bn and holdings fell 21t to 4,254t; YTD flows remained +$40bn/+225t. WGC attributes North American outflows partly to higher-rate expectations and broad de-leveraging.",
+      "horizon": "Monthly positioning / structural demand",
+      "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
+      "published": "Dec 8 2026",
+      "short_term_bias": "November outflows are a demand headwind",
+      "long_term_bias": "Positive YTD flows remain substantial",
+      "source_type": "World Gold Council research"
     },
     {
       "source": "FXEmpire · Christopher Lewis · 7 Dec 2026",
-      "view": "Pre-Fed analysis identifies downside risk ahead of the decision; its technical table is based on Dec 4 session and should not be mistaken for fresh Dec 8 support/resistance. Use only as a secondary prior-session view.",
-      "horizon": "Short swing · event risk",
+      "view": "Prior pre-Fed technical analysis; its levels are earlier-session references and are not presented as a fresh Dec 9 technical signal.",
+      "horizon": "Short swing · stale technical context",
       "url": "https://www.fxempire.com/forecasts/article/gold-price-forecast-gold-faces-downside-risk-ahead-of-fed-decision-1650234",
-      "published": "Dec 7 · updated 13:57 GMT",
+      "published": "Dec 7 2026",
       "short_term_bias": "Cautious ahead of Fed",
       "long_term_bias": "Not stated",
       "source_type": "FXEmpire analyst commentary"
-    },
-    {
-      "source": "StoneX · David Scutt · 9 Oct 2026",
-      "view": "Older StoneX article on gold attempting a breakout as USD and Treasury futures turned; too old to treat as a current call and retained only as historical context, not today's consensus.",
-      "horizon": "Historical context only",
-      "url": "https://www.stonex.com/en-gb/news-and-analysis/gold-breaks-out-as-dollar-rally-cracks-and-treasury-futures-find-buyers/",
-      "published": "Oct 9 2026",
-      "short_term_bias": "Not current",
-      "long_term_bias": "Not current",
-      "source_type": "Original StoneX analyst article; stale"
     }
   ],
   "community_views": [
     {
       "source": "TradingView · recent XAUUSD ideas",
-      "view": "No individual idea added today: accessible search results did not expose a complete verifiable combination of exact idea permalink, author, publication date and visible engagement metrics. Community consensus unavailable.",
+      "view": "No individual idea added today: direct accessible results did not provide a complete verifiable combination of exact permalink, author, publication date and visible engagement metrics. Community consensus unavailable.",
       "label": "Community · unavailable for verified update",
       "url": "https://www.tradingview.com/symbols/XAUUSD/ideas/?sort=recent",
-      "published": "Listing checked 2026-12-08; individual metadata not verified",
+      "published": "Listing checked 2026-12-09; individual metadata not verified",
       "visible_engagement": "Not available"
     }
   ],
-  "positioning": "Latest CFTC disaggregated futures-only gold report: positions as of Tue 1 Dec 2026, published Fri 4 Dec. Managed Money long 120,824, short 28,530, outright net +92,294 contracts (weekly change -9,117); open interest 349,733. Producer/Merchant net -545; Swap Dealers net -171,045. These are lagged weekly futures positions, not live order flow. Source: official CFTC current report listing. ETF: no new official WGC global weekly flow figure verified in this review; do not infer global flows from individual ETF holdings. Reuters reports PBOC extended its buying streak in November; official reserve data is structural context, not intraday positioning.",
+  "positioning": "Latest official CFTC report located remains positions as of Tue 1 Dec 2026, released Fri 4 Dec. Managed Money net +92,294 contracts (120,824 long / 28,530 short), weekly change -9,117; open interest 349,733. Next report for positions as of 8 Dec is scheduled Fri 11 Dec. WGC published November global ETF data on 8 Dec: net outflows $1.6bn; holdings -21t to 4,254t; AUM -7% to $502bn; YTD flows still +$40bn/+225t. No live whale/order-flow inference.",
   "sources": [
     {
-      "name": "Reuters · Gold subdued as markets await Fed decision",
-      "url": "https://www.reuters.com/world/india/gold-holds-steady-markets-await-fed-decision-2026-12-08/",
-      "published": "2026-12-08; quote snapshot 05:27 GMT",
-      "attribution": "Sukanya Mitra / Reuters",
-      "retrieved_at": "2026-12-08T08:20:24Z",
-      "status": "Primary dated market report; spot $3,772.17, Feb 2027 futures $3,797.60, Monday high $3,822.83; Reuters cites support $3,700/resistance $3,850 and 95% probability of 25bp hike."
+      "name": "Reuters · Gold subdued with Fed rate decision on tap",
+      "url": "https://www.reuters.com/world/india/gold-subdued-us-fed-rate-decision-looms-2026-12-09/",
+      "published": "2026-12-09; spot snapshot 06:33 GMT",
+      "attribution": "Ashitha Shivaprasad / Reuters",
+      "retrieved_at": "2026-12-09T08:26:17Z",
+      "status": "Primary dated report; spot $3,753.95 and futures $3,778.00; all Reuters quotes delayed at least 15 minutes; FOMC 19:00 GMT; CPI Thursday."
     },
     {
-      "name": "CFTC · Commitments of Traders current reports",
-      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
-      "published": "Report dated 2026-12-01; released 2026-12-04",
+      "name": "World Gold Council · November outflows end buying streak",
+      "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
+      "published": "2026-12-08",
+      "attribution": "World Gold Council",
+      "retrieved_at": "2026-12-09T08:26:17Z",
+      "status": "Official monthly global ETF data: -$1.6bn flows; holdings -21t to 4,254t; YTD +$40bn/+225t."
+    },
+    {
+      "name": "CFTC · COMEX futures-only COT",
+      "url": "https://www.cftc.gov/dea/futures/deacmxlf.htm",
+      "published": "Positions 2026-12-01; released 2026-12-04",
       "attribution": "US Commodity Futures Trading Commission",
-      "retrieved_at": "2026-12-08T08:20:24Z",
-      "status": "Official source; disaggregated futures-only metals report. Managed Money net +92,294, weekly change -9,117; OI 349,733."
+      "retrieved_at": "2026-12-09T08:26:17Z",
+      "status": "Latest official report located; Managed Money net +92,294, weekly -9,117; OI 349,733."
     },
     {
-      "name": "FXEmpire · Gold faces downside risk ahead of Fed decision",
-      "url": "https://www.fxempire.com/forecasts/article/gold-price-forecast-gold-faces-downside-risk-ahead-of-fed-decision-1650234",
-      "published": "2026-12-07 13:57 GMT",
-      "attribution": "Christopher Lewis / FXEmpire",
-      "retrieved_at": "2026-12-08T08:20:24Z",
-      "status": "Secondary technical opinion; Dec 4 technical levels, not a live Dec 8 quote."
+      "name": "Reuters-distributed earlier spot snapshot",
+      "url": "https://sa.marketscreener.com/news/gold-ticks-up-with-fed-rate-decision-on-tap-ce7850dadf80f122",
+      "published": "2026-12-09; quote 04:08 GMT",
+      "attribution": "Reuters via MarketScreener",
+      "retrieved_at": "2026-12-09T08:26:17Z",
+      "status": "Earlier same-day spot $3,779.51; sequential time comparison only, not simultaneous provider cross-check."
     }
   ],
   "limitations": [
-    "Latest verified spot is Reuters $3,772.17 at 05:27 UTC; 173 minutes old at review. No synchronized live OANDA quote or executable bid/ask verified.",
-    "February 2027 futures $3,797.60 are a different contract from OTC spot; do not compare as simultaneous same-instrument prices.",
-    "Reuters support $3,700 and resistance $3,850 are analyst levels, not broker-specific OANDA order-flow levels. Monday $3,822.83 is a reported prior-session high.",
-    "No fresh synchronized DXY, nominal/real Treasury yield, WTI or intraday silver cross-market dataset verified beyond Reuters' contemporaneous silver quote.",
-    "CFTC positioning is as of 1 Dec and released 4 Dec; it is weekly and lagged, not live whale/order flow.",
-    "No new official WGC global weekly ETF flow total verified. Reuters reports PBOC November buying, but this is not an intraday trigger.",
-    "No original X posts passed access and identity/affiliation checks. TradingView individual author/date/engagement metadata was insufficient for a new verified idea.",
+    "Latest Reuters spot $3,753.95 at 06:33 GMT is 113 minutes old at review; Reuters says quotes are delayed at least 15 minutes. No synchronized live OANDA bid/ask verified.",
+    "Reuters futures $3,778.00 are a separate futures reference; article does not specify contract/expiry. Do not label as February contract or compare as simultaneous spot.",
+    "Earlier Reuters-distributed spot $3,779.51 at 04:08 GMT is an earlier observation, not a simultaneous cross-provider validation.",
+    "Reuters $3,700 support/$3,850 resistance are carry-forward levels from 8 Dec commentary, not revalidated technical levels on 9 Dec; Monday $3,822.83 is a prior-session high.",
+    "No synchronized fresh DXY, nominal/real Treasury yield, WTI or intraday OHLC/RSI/ATR series verified.",
+    "CFTC positions are as of 1 Dec, released 4 Dec; next report due 11 Dec. Weekly lagged positioning, not live whale/order flow.",
+    "WGC November monthly ETF flows published 8 Dec; weekly December flows not separately verified. November outflows do not negate positive YTD flows.",
+    "No original X posts passed permalink, account identity/affiliation and timestamp checks. TradingView individual idea author/date/engagement metadata incomplete.",
     "No OANDA DOM, heatmap, footprint, resting liquidity or broker-specific volume profile data; no such claims made.",
     "No calibrated model supports probabilities; all scenario confidence is qualitative.",
     "Separate mechanical 15-minute snapshot was not used or overwritten; its current freshness was not independently checked."
@@ -214,25 +228,25 @@
   "horizon_outlook": {
     "intraday": {
       "bias": "No fresh entry call",
-      "reason": "Market open, but latest Reuters quote is 173 minutes old; no synchronized live OANDA data."
+      "reason": "Market open, but Reuters quote is 113 minutes old and no synchronized live OANDA data. FOMC decision due 19:00 GMT."
     },
     "short_swing": {
-      "bias": "Neutral/range-bound with event risk",
+      "bias": "Event-driven neutral/range-bound; cautious downside risk",
       "horizon": "1–5 sessions",
-      "confidence": "Qualitative low-to-moderate",
-      "base": "$3,700–$3,850 range into FOMC/CPI",
-      "bull": "Reclaim $3,822.83 then test $3,850",
-      "bear": "Lose $3,700; Reuters identifies $3,600 as possible hawkish-path destination"
+      "confidence": "Qualitative low; no calibrated probabilities",
+      "base": "Wait for FOMC guidance; prior reference band $3,700–$3,850",
+      "bull": "Less-hawkish guidance and reclaim of $3,822.83 then $3,850",
+      "bear": "Hawkish guidance, loss of $3,700; prior conditional $3,600 downside risk"
     },
     "medium_term": {
-      "bias": "Unresolved; policy and inflation dependent",
+      "bias": "Unresolved; Fed guidance and CPI dependent",
       "horizon": "Weeks",
-      "trigger": "Follow-through in USD, nominal/real yields and CPI after FOMC; no fresh synchronized real-yield series verified."
+      "trigger": "Follow-through in USD, nominal/real yields and inflation after FOMC/CPI; no synchronized real-yield series verified."
     },
     "long_term": {
-      "bias": "Structurally supported but timing uncertain",
+      "bias": "Mixed but still supported by positive YTD ETF demand",
       "horizon": "Months",
-      "support": "Central-bank demand, including PBOC November buying; no new verified global ETF flow total."
+      "support": "WGC YTD ETF inflows +$40bn/+225t through Nov despite November outflows; official-sector demand remains a structural factor, not a short-term price trigger."
     }
   },
   "positioning_data": {
@@ -245,42 +259,43 @@
     "open_interest": 349733,
     "producer_merchant_net": -545,
     "swap_dealers_net": -171045,
-    "source": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
-    "note": "Disaggregated futures-only COMEX gold; positions are Tuesday snapshot released Friday, not live."
+    "source": "https://www.cftc.gov/dea/futures/deacmxlf.htm",
+    "note": "Disaggregated futures-only COMEX gold; Tuesday positions released Friday; next report due Dec 11 for Dec 8 positions. Not live positioning."
   },
   "x_social": {
     "status": "Unavailable",
-    "reviewed_at": "2026-12-08T08:20:24Z",
-    "note": "No original accessible X post passed permalink, account identity/affiliation and timestamp checks; none included."
+    "reviewed_at": "2026-12-09T08:26:17Z",
+    "note": "No original accessible X post passed exact permalink, account identity/affiliation and timestamp checks; none included."
   },
   "social_posts": [],
-  "short_term_bias": "Neutral/range-bound into FOMC; bearish risk if $3,700 fails under hawkish guidance",
-  "short_term_summary": "Reuters 8 Dec spot $3,772.17 at 05:27 GMT, stale by 173 minutes at review. Monday high $3,822.83. Reuters analyst levels: $3,700 support/$3,850 resistance; hawkish 2027 path could expose $3,600. No live OANDA quote.",
-  "short_term_target": "$3,822.83 then $3,850 on upside; $3,700 then conditional $3,600 on downside",
-  "short_term_confidence": "Qualitative low-to-moderate; no calibrated probabilities; stale quote",
-  "long_term_bias": "Structurally constructive but conditional",
-  "long_term_summary": "PBOC continued gold purchases in November per Reuters; structural official-sector demand supports months-long thesis, but rate path, real yields and ETF flows can dominate interim performance.",
+  "short_term_bias": "Event-driven neutral/range-bound into FOMC; hawkish guidance and loss of prior $3,700 support create downside risk",
+  "short_term_summary": "Reuters 9 Dec spot $3,753.95 at 06:33 GMT, 113 minutes old at review; futures $3,778.00, contract expiry unspecified. FOMC due 19:00 GMT; 95% pricing for 25bp. WGC Nov ETF flows -$1.6bn but YTD +$40bn. Prior $3,700/$3,850 levels carry forward, not revalidated.",
+  "short_term_target": "Prior $3,822.83 high then $3,850 on recovery; loss of $3,700 exposes conditional $3,600 hawkish-path risk",
+  "short_term_confidence": "Qualitative low; no calibrated probabilities; quote stale and FOMC pending",
+  "long_term_bias": "Mixed structural support",
+  "long_term_summary": "WGC November ETF outflows of $1.6bn interrupted four-month inflow streak, but YTD inflows remained $40bn/+225t. Official-sector buying is structural context, not an intraday trigger.",
   "long_term_confidence": "Qualitative; no calibrated probability or fresh long-term target",
-  "live_snapshot_status": "Separate mechanical 15-minute snapshot not used or overwritten. Its latest timestamp/freshness was not independently checked in this review.",
+  "live_snapshot_status": "Separate mechanical 15-minute snapshot not used or overwritten. Its current timestamp/freshness was not independently checked.",
   "upcoming_catalysts": [
-    "FOMC decision and updated projections · 2026-12-09 · official schedule",
-    "US CPI · 2026-12-10 · verify release time against BLS calendar"
+    "FOMC decision, statement and projections · 2026-12-09 19:00 UTC",
+    "US CPI · 2026-12-10 · release time not independently verified in this run",
+    "Next CFTC COT release · 2026-12-11, positions as of 2026-12-08"
   ],
   "technical_structure": {
-    "trend": "Short-term rebound from last week's employment-led recovery, now consolidating below Monday's $3,822.83 high; medium/long trend not confirmed by this single session.",
-    "range": "Reuters near-term support $3,700 / resistance $3,850.",
+    "trend": "Gold subdued/consolidating ahead of FOMC after prior rebound; no fresh intraday structure verified.",
+    "range": "Carry-forward prior Reuters support ~$3,700 and resistance ~$3,850; Monday 7 Dec high $3,822.83.",
     "momentum": "No synchronized current RSI/ATR or intraday OHLC verified; omit numerical momentum claims.",
     "liquidity": "No verified OANDA DOM, heatmap, footprint or resting-liquidity data; no liquidity claims."
   },
   "source_freshness": {
-    "reviewed_at_utc": "2026-12-08T08:20:24Z",
-    "reviewed_at_algeria": "2026-12-08T09:20:24+01:00",
-    "price": "Reuters quote 05:27 UTC, 173m old; stale",
-    "futures": "Reuters February 2027 quote same report/time; stale",
-    "cftc": "positions 1 Dec, released 4 Dec; latest official report located",
-    "etf": "Fresh global WGC weekly flow not verified",
-    "technical": "Reuters support/resistance from same-day report; prior high from 7 Dec",
+    "reviewed_at_utc": "2026-12-09T08:26:17Z",
+    "reviewed_at_algeria": "2026-12-09T09:26:17+01:00",
+    "price": "Reuters spot 06:33 UTC, 113m old; stale",
+    "futures": "Reuters same report/time; futures contract expiry unspecified; stale",
+    "cftc": "positions 1 Dec, released 4 Dec; latest official report located; next due 11 Dec",
+    "etf": "WGC November monthly data published 8 Dec; fresh monthly, not weekly December flow",
+    "technical": "Carry-forward support/resistance from 8 Dec report; prior high from 7 Dec; not revalidated intraday",
     "social": "No authenticated original X posts; TradingView metadata incomplete"
   },
-  "review_status": "Reviewed 2026-12-08 08:20:24 UTC / 09:20:24 Algeria. New Reuters report and latest CFTC report checked. No synchronized live OANDA quote; no calibrated probabilities; no verified current global ETF flow; social/TradingView metadata incomplete. Deep research remains separate from mechanical snapshot."
+  "review_status": "Reviewed 2026-12-09 08:26:17 UTC / 09:26:17 Algeria. Reuters 9 Dec report, WGC November ETF report and CFTC latest report checked. FOMC decision due 19:00 UTC. Spot reference 113m old; no live OANDA quote; no calibrated probabilities; no verified current weekly ETF flow; social/TradingView metadata incomplete. Deep research remains separate from mechanical snapshot."
 }
