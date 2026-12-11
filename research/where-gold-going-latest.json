@@ -1,283 +1,218 @@
 {
-  "updated_at": "2026-12-10T08:11:44Z",
-  "review_timestamp": "2026-12-10T08:11:44Z",
-  "snapshot_label": "Source-checked research · Thursday 10 Dec 2026 · post-FOMC, pre-CPI · Reuters spot $3,775.19 at 06:30 UTC (07:30 Algeria), 101m old at review; Reuters futures $3,797.30; no verified live OANDA quote",
+  "updated_at": "2026-12-11T07:40:43Z",
+  "review_timestamp": "2026-12-11T07:40:43Z",
+  "snapshot_label": "Source-checked research · Friday 11 Dec 2026 · post-FOMC and post-CPI · Reuters spot $3,665.84 at 06:45 GMT, down 3.3% week-to-date; generic US futures $3,686.40; 55m old at review",
   "price_reference": {
     "instrument": "XAUUSD OTC spot reference (not OANDA executable quote)",
-    "spot": 3775.19,
+    "spot": 3665.84,
     "currency": "USD/oz",
     "quote_source": "Reuters",
-    "quote_time_utc": "2026-12-10T06:30:00Z",
-    "quote_time_algeria": "2026-12-10T07:30:00+01:00",
-    "retrieved_at_utc": "2026-12-10T08:11:44Z",
-    "age_minutes_at_review": 101,
-    "market_status": "Open · Thursday 10 Dec 2026; US CPI due 13:30 UTC / 14:30 Algeria. Reuters quote delayed at least 15 minutes and 101 minutes old at review.",
+    "quote_time_utc": "2026-12-11T06:45:00Z",
+    "quote_time_algeria": "2026-12-11T07:45:00+01:00",
+    "retrieved_at_utc": "2026-12-11T07:40:43Z",
+    "age_minutes_at_review": 55,
+    "market_status": "Open · Friday 11 Dec 2026. Reuters reports spot as of 06:45 GMT. All Reuters quotes delayed at least 15 minutes; 55 minutes old at review.",
     "futures": {
-      "contract": "US gold futures (Reuters generic futures reference; contract/expiry not specified in report)",
-      "price": 3797.3,
-      "quote_time_utc": "2026-12-10T06:30:00Z",
+      "contract": "US gold futures (Reuters generic futures reference; contract/expiry not specified)",
+      "price": 3686.4,
+      "quote_time_utc": "2026-12-11T06:45:00Z",
       "source": "Reuters",
-      "note": "Same Reuters report; futures down 0.1%; expiry not specified."
+      "note": "Reuters report says futures slipped 1.6%; expiry not specified; not directly comparable with OTC spot."
     },
-    "secondary_quotes": [
-      {
-        "source": "Reuters via Fidelity syndicated copy",
-        "price": 3815.42,
-        "quote_time_utc": "2026-12-10T00:15:00Z",
-        "note": "Earlier spot observation; not simultaneous. Shows intervening price change, not a second live validation."
-      }
-    ],
+    "secondary_quotes": [],
     "session_range": {
       "low": null,
       "high": null,
-      "source": "No verified current-session OHLC",
-      "session_definition": "Current session high/low unavailable at review."
+      "source": "No verified current-session OHLC cross-check",
+      "session_definition": "Current session high/low unavailable."
     },
-    "note": "At review 08:11:44 UTC / 09:11:44 Algeria, Reuters spot $3,775.19 at 06:30 UTC is 101 minutes old; Reuters states all quotes delayed at least 15 minutes. Reuters futures $3,797.30 are separate and contract expiry unspecified. Earlier Reuters-distributed spot was $3,815.42 at 00:15 UTC. No synchronized live OANDA bid/ask or independent same-time spot feed verified.",
+    "note": "Reuters spot $3,665.84 at 06:45 GMT / 07:45 Algeria; review at 07:40 UTC / 08:40 Algeria gives quote age 55 minutes. Reuters states all quotes delayed at least 15 minutes. Reuters generic US futures $3,686.40; expiry unspecified. No synchronized second spot provider or live OANDA bid/ask verified.",
     "low": null,
     "high": null,
-    "current_quote_status": "Market open; Reuters spot reference stale by 101 minutes; no direct OANDA quote verified"
+    "current_quote_status": "Market open; Reuters reference 55m old at review; no direct OANDA quote or synchronized second source verified"
   },
-  "bias": "Intraday: no entry call from a 101-minute-old Reuters quote; US CPI due 13:30 UTC. Short swing (1–5 sessions): cautious/neutral-to-bearish after the Fed's hawkish hike and signal of two or possibly three additional 2027 hikes; CPI is the next catalyst. Medium term: mixed, with higher projected rates a headwind but official-sector demand and ANZ's 2027 macro view a support. Longer term: structural support remains, but near-term monetary-policy headwinds dominate.",
-  "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Reuters spot quote is 101 minutes old; CPI has not yet been released. No synchronized live OANDA quote, current real-yield series or fresh intraday OHLC verified.",
-  "bottom_line": "Thursday 10 Dec review 08:11:44 UTC / 09:11:44 Algeria. Market open; US November CPI due 13:30 UTC / 14:30 Algeria, not yet released. Reuters spot $3,775.19 at 06:30 UTC, down 1.6% in that snapshot and 101 minutes old at review; Reuters futures $3,797.30, down 0.1%, expiry unspecified. Fed raised 25bp to 4.00–4.25% on 9 Dec and signalled further tightening; Reuters says policymakers projected two or possibly three hikes next year. Fed SEP median 2027 funds rate 4.6%, up from 4.1% in September. Higher expected rates pressure non-yielding gold; geopolitical risk and central-bank buying are structural supports, and ANZ sees a potentially more supportive 2027 macro backdrop. Reuters reports silver -3.5% to $45.40 in same snapshot, showing weaker metals breadth. Base: event-driven consolidation until CPI; bear: hotter CPI/stronger USD-yields and failure of $3,756/$3,734 supports extends post-Fed pressure; bull: softer CPI and recovery through $3,807/$3,817 then $3,848. No intraday entry call from stale quote. No authenticated X posts; no individually verified TradingView idea metadata.",
+  "bias": "Intraday: no entry call from a delayed Reuters quote; post-CPI price discovery continues. Short swing (1–5 sessions): bearish/defensive while dollar strength and hawkish 2027 Fed repricing persist; $3,500 is the major support zone cited by Reuters. Medium term: mixed; OCBC sees tightening risks potentially peaking by early Q2 2027, with recovery supported by safe-haven demand and diversification. Longer term: structural support remains possible, but current policy and dollar headwinds dominate.",
+  "confidence": "Qualitative low-to-moderate; no calibrated probabilities. Reuters quote is 55 minutes old at review and delayed at least 15 minutes. No synchronized live OANDA quote, DXY/real-yield series or current-session OHLC cross-check verified.",
+  "bottom_line": "Friday 11 Dec review 07:40:43 UTC / 08:40:43 Algeria. Market open. Reuters spot $3,665.84 at 06:45 GMT (07:45 Algeria), down 0.4% on the day and 3.3% week-to-date; generic US gold futures $3,686.40, down 1.6%, expiry unspecified. Quote is 55m old at review and delayed at least 15m; no live OANDA quote or simultaneous independent spot cross-check. Fed's 9 Dec 25bp hike and signal of further 2027 tightening, plus dollar strength (seventh weekly gain in prospect), are the main near-term pressures. November CPI released 10 Dec: headline -0.1% m/m but +3.7% y/y; core +0.2% m/m and +2.9% y/y. Lower gasoline drove headline monthly decline; food rose 0.5%, so disinflation is not broad enough to remove Fed concerns. Reuters quotes OCBC expecting tightening risks to peak by early Q2 2027 and gold to recover thereafter; $3,500 is an increasingly important support zone. Base: defensive/volatile while USD and Fed path remain firm. Bear: continued dollar/yield strength risks test of $3,500. Bull: easing Fed repricing and weaker dollar allow stabilization/recovery; no unverified upside target assigned. No fresh intraday entry call.",
   "drivers": [
     {
-      "name": "Hawkish Fed repricing",
+      "name": "Firm US dollar and Fed tightening outlook",
       "bias": "gold headwind",
-      "detail": "FOMC raised 25bp on 9 Dec to 4.00–4.25%. Reuters reports policymakers signalled further increases next year, with two or possibly three hikes in projections. SEP median 2027 policy rate is 4.6% versus 4.1% in September. Higher expected rates raise the opportunity cost of non-yielding bullion.",
-      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
-      "published": "2026-12-09",
-      "title": "Federal Reserve · FOMC statement"
+      "detail": "Reuters reports dollar poised for a seventh consecutive weekly gain. The Fed raised rates 25bp on 9 Dec and signalled further increases in 2027. Higher expected rates support yields and the dollar, raising the opportunity cost of non-yielding gold.",
+      "source_url": "https://www.reuters.com/world/india/gold-heads-for-weekly-loss-firm-dollar-fed-tightening-outlook-2026-12-11/",
+      "published": "2026-12-11",
+      "title": "Reuters · Gold heads for weekly loss"
     },
     {
-      "name": "Post-Fed price retreat",
-      "bias": "near-term bearish pressure",
-      "detail": "Reuters reported spot $3,775.19 at 06:30 UTC, down 1.6%, retreating from Wednesday's three-week high. Reuters US gold futures were $3,797.30, down 0.1%; futures expiry not specified.",
-      "source_url": "https://www.reuters.com/markets/europe/gold-falls-3-week-high-markets-assess-fed-decision-2026-12-10/",
+      "name": "November CPI: headline relief, core and food still firm",
+      "bias": "mixed; not enough to overturn hawkish Fed",
+      "detail": "BLS reported headline CPI -0.1% m/m and +3.7% y/y; core +0.2% m/m and +2.9% y/y. Energy fell 4.6%, gasoline 8.6%, while food rose 0.5%. The monthly headline decline was heavily energy-led; core and grocery inflation remain material.",
+      "source_url": "https://www.bls.gov/news.release/cpi.htm",
       "published": "2026-12-10",
-      "title": "Reuters · Gold falls from 3-week high as markets assess Fed decision"
+      "title": "BLS · November 2026 CPI"
     },
     {
-      "name": "US November CPI due today",
-      "bias": "two-sided event risk",
-      "detail": "BLS schedule confirms November CPI release on 10 Dec at 08:30 ET / 13:30 UTC. At this review the release is still in the future; no result or surprise should be assumed.",
-      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "published": "Schedule checked 2026-12-10",
-      "title": "BLS · CPI release schedule"
+      "name": "Weekly price and cross-metals weakness",
+      "bias": "near-term bearish",
+      "detail": "Reuters spot $3,665.84 at 06:45 GMT, down 0.4% on day and 3.3% week-to-date; gold futures $3,686.40, down 1.6%. Silver $42.95, down 0.4%; platinum and palladium also fell. These are Reuters snapshots, not synchronized live feeds.",
+      "source_url": "https://www.reuters.com/world/india/gold-heads-for-weekly-loss-firm-dollar-fed-tightening-outlook-2026-12-11/",
+      "published": "2026-12-11",
+      "title": "Reuters · Metals market snapshot"
     },
     {
-      "name": "Silver weakness",
-      "bias": "weaker precious-metals breadth",
-      "detail": "Reuters reported spot silver down 3.5% to $45.40, platinum down 2.9% and palladium down 1.7% in the 06:30 UTC snapshot.",
-      "source_url": "https://www.reuters.com/markets/europe/gold-falls-3-week-high-markets-assess-fed-decision-2026-12-10/",
-      "published": "2026-12-10",
-      "title": "Reuters · Precious-metals prices"
-    },
-    {
-      "name": "Structural central-bank support",
-      "bias": "longer-term support",
-      "detail": "Reuters quotes ANZ saying geopolitical risks and lower prices support central-bank gold buying and that the macro environment could gradually become more supportive in 2027. This is an analyst view, not a measured live flow.",
-      "source_url": "https://www.reuters.com/markets/europe/gold-falls-3-week-high-markets-assess-fed-decision-2026-12-10/",
-      "published": "2026-12-10",
-      "title": "Reuters · ANZ analyst view"
+      "name": "Medium-term counterweight from OCBC",
+      "bias": "potential recovery after tightening risk peaks",
+      "detail": "OCBC analysts quoted by Reuters expect macro conditions to become more favourable once Fed tightening risks peak by early Q2 2027; they cite safe-haven demand and portfolio diversification. This is a dated analyst view, not a guaranteed target.",
+      "source_url": "https://www.reuters.com/world/india/gold-heads-for-weekly-loss-firm-dollar-fed-tightening-outlook-2026-12-11/",
+      "published": "2026-12-11",
+      "title": "Reuters · OCBC analyst view"
     }
   ],
   "levels": [
     {
-      "label": "Latest Reuters spot reference · stale",
-      "price": 3775.19,
-      "note": "06:30 UTC / 07:30 Algeria; 101 minutes old at review; not OANDA."
+      "label": "Latest Reuters spot reference · delayed",
+      "price": 3665.84,
+      "note": "06:45 GMT / 07:45 Algeria; 55m old at review; not OANDA."
     },
     {
-      "label": "Post-Fed intraday support · prior-session scan",
-      "price": 3756.91,
-      "note": "JAFX 15m scan dated 9 Dec 20:16 UTC; prior-session level, not revalidated today."
-    },
-    {
-      "label": "Prior-session secondary support",
-      "price": 3736.6,
-      "note": "JAFX scan 9 Dec; not a current live level."
-    },
-    {
-      "label": "Post-Fed swing low",
-      "price": 3717.91,
-      "note": "JAFX scan 9 Dec; post-Fed low, not today's low."
-    },
-    {
-      "label": "Post-Fed rebound high",
-      "price": 3806.68,
-      "note": "JAFX scan 9 Dec; prior-session high, not today's high."
-    },
-    {
-      "label": "New York session high reference",
-      "price": 3816.93,
-      "note": "JAFX scan 9 Dec; prior-session reference."
-    },
-    {
-      "label": "Upside extension reference",
-      "price": 3848,
-      "note": "Investing.com VC PMI technical commentary published 9 Dec; not independently validated."
+      "label": "Reuters important support zone",
+      "price": 3500,
+      "note": "OCBC analysts quoted by Reuters call $3,500 an increasingly important support zone; broad zone, not an intraday support tick."
     }
   ],
   "paths": [
     {
-      "name": "Base · CPI wait / volatile consolidation",
-      "trigger": "CPI close to consensus and price holds the prior post-Fed reaction area; no sustained break of nearby supports.",
-      "target": "No precise directional target before CPI; monitor prior-session $3,756.91 support and $3,806.68–$3,816.93 resistance.",
-      "invalidation": "A decisive CPI-driven break and hold outside the post-Fed reaction range."
+      "name": "Base · defensive consolidation / volatility",
+      "trigger": "Dollar strength pauses and price stabilizes without a fresh hawkish repricing; no verified intraday range to define a tighter trigger.",
+      "target": "No precise short-term target assigned; monitor whether price can stabilize above the Reuters reference and whether $3,500 support remains distant.",
+      "invalidation": "Sustained renewed dollar/yield acceleration and fresh lows would shift the base toward the bear case."
     },
     {
-      "name": "Bear · hotter CPI / yields and USD rise",
-      "trigger": "CPI above expectations, firmer rate pricing and sustained loss of $3,756.91 then $3,736.60.",
-      "target": "Prior post-Fed low $3,717.91; below that, further downside targets withheld until fresh price structure confirms.",
-      "invalidation": "Recovery above $3,806.68 and then $3,816.93 with easing yields/USD."
+      "name": "Bear · continued dollar and rate pressure",
+      "trigger": "Dollar extends its seventh-weekly-gain trend and markets price a firmer 2027 Fed path; gold fails to stabilize.",
+      "target": "Reuters/OCBC identify $3,500/oz as increasingly important support; further targets withheld pending fresh chart structure.",
+      "invalidation": "Dollar and yields reverse lower while gold reclaims and holds the breakdown area; no exact reclaim level verified."
     },
     {
-      "name": "Bull · softer CPI / rates ease",
-      "trigger": "CPI below expectations and gold reclaims $3,806.68, then clears $3,816.93.",
-      "target": "Prior technical extension $3,848 from 9 Dec commentary; not a fresh validated target.",
-      "invalidation": "Rejection below $3,806.68 followed by a sustained break of $3,756.91."
+      "name": "Bull · tightening risk peaks / safe-haven demand returns",
+      "trigger": "Subsequent data softens rate expectations, USD weakens and gold stabilizes; OCBC's medium-term thesis gains support as tightening risks approach a peak.",
+      "target": "Recovery potential over coming weeks/months; no numerical upside target supplied by the cited Reuters report.",
+      "invalidation": "Persistent hawkish repricing, rising dollar and continued weekly losses."
     }
   ],
   "professional_views": [
     {
-      "source": "Reuters · Ashitha Shivaprasad · 10 Dec 2026",
-      "view": "Spot $3,775.19 at 06:30 UTC, down 1.6%; US gold futures $3,797.30, down 0.1%. Fed raised 25bp and signalled two or possibly three hikes next year. CPI due 13:30 UTC. ANZ sees central-bank demand as structural support and a potentially more supportive 2027 macro environment.",
-      "horizon": "Intraday / 1–5 sessions and 2027 structural view",
-      "url": "https://www.reuters.com/markets/europe/gold-falls-3-week-high-markets-assess-fed-decision-2026-12-10/",
-      "published": "2026-12-10 · quote 06:30 UTC",
-      "short_term_bias": "Near-term pressure after hawkish Fed; CPI next",
-      "long_term_bias": "ANZ sees 2027 macro potentially supportive",
-      "source_type": "Reuters reporting with named analyst views"
+      "source": "Reuters · Ashitha Shivaprasad · 11 Dec 2026",
+      "view": "Spot $3,665.84 at 06:45 GMT, down 0.4% and 3.3% for week; US futures $3,686.40. Dollar poised for seventh weekly gain; Fed tightening outlook weighs. Reuters identifies $3,500 as important support.",
+      "horizon": "Intraday / 1–5 sessions",
+      "url": "https://www.reuters.com/world/india/gold-heads-for-weekly-loss-firm-dollar-fed-tightening-outlook-2026-12-11/",
+      "published": "2026-12-11 · quote 06:45 GMT",
+      "short_term_bias": "Bearish/defensive",
+      "long_term_bias": "Not a standalone long-term forecast",
+      "source_type": "Reuters reporting with named market commentary"
+    },
+    {
+      "source": "OCBC · analyst note quoted by Reuters · 11 Dec 2026",
+      "view": "Near-term volatility likely; tightening risks may peak by early Q2 2027, after which safer-haven demand and portfolio diversification may support recovery. $3,500 cited as important support.",
+      "horizon": "Weeks to 2027 medium term",
+      "url": "https://www.reuters.com/world/india/gold-heads-for-weekly-loss-firm-dollar-fed-tightening-outlook-2026-12-11/",
+      "published": "2026-12-11",
+      "short_term_bias": "Volatile / downside support watch",
+      "long_term_bias": "Potential recovery after Fed tightening risk peaks",
+      "source_type": "OCBC analyst view reported by Reuters"
     },
     {
       "source": "Federal Reserve · 9 Dec 2026",
-      "view": "FOMC raised target range 25bp to 4.00–4.25%; official SEP median policy rate for 2027 is 4.6%, compared with 4.1% in September projections.",
+      "view": "FOMC raised target range 25bp to 4.00–4.25%; official SEP median 2027 funds rate 4.6%, above September's 4.1%.",
       "horizon": "Medium-term policy path",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
       "published": "2026-12-09",
-      "short_term_bias": "Hawkish rate path is a headwind for non-yielding gold",
-      "long_term_bias": "Policy path remains conditional on data",
+      "short_term_bias": "Hawkish policy headwind",
+      "long_term_bias": "Conditional on incoming data",
       "source_type": "Official FOMC projections"
-    },
-    {
-      "source": "JAFX · 9 Dec 2026",
-      "view": "Post-Fed 15-minute scan described a wide 3,718–3,807 reaction range, with support references 3,756.91 / 3,736.60 / 3,717.91 and resistance 3,775.10 / 3,806.68 / 3,816.93. This is previous-session context only.",
-      "horizon": "Short-term technical context · stale",
-      "url": "https://jafx.com/live-scan/xauusd/09-12-2026/15m/",
-      "published": "2026-12-09 20:16 UTC",
-      "short_term_bias": "Whipsaw / no clean direction at scan time",
-      "long_term_bias": "Not stated",
-      "source_type": "Time-stamped technical scan"
     }
   ],
   "community_views": [
     {
       "source": "TradingView · recent XAUUSD ideas",
-      "view": "No individual idea added today: accessible results did not expose a complete verifiable combination of exact permalink, author, publication date and visible engagement. Community consensus unavailable.",
+      "view": "No individual idea added: this review did not verify the complete exact permalink, author, publication date and visible engagement metrics for a recent idea. Community consensus not established.",
       "label": "Community · unavailable for verified update",
       "url": "https://www.tradingview.com/symbols/XAUUSD/ideas/?sort=recent",
-      "published": "Listing not fully verified 2026-12-10",
+      "published": "Listing not fully verified 2026-12-11",
       "visible_engagement": "Not available"
     }
   ],
-  "positioning": "Latest CFTC report located remains positions as of 1 Dec 2026, released 4 Dec: Managed Money net +92,294 (120,824 long / 28,530 short), weekly -9,117; open interest 349,733. No newer COT report yet verified. WGC November monthly ETF data remains latest official global monthly series checked: -$1.6bn net flows, holdings -21t to 4,254t, YTD +$40bn/+225t. Reuters reports structural central-bank demand but no new quantified purchase total in today's article. No live whale/order-flow inference.",
+  "positioning": "Latest CFTC report available at review: positions as of 1 Dec 2026, released 4 Dec; Managed Money net +92,294 (120,824 long / 28,530 short), weekly change -9,117; open interest 349,733. The next weekly report is expected later Friday 11 Dec and was not yet available at 07:40 UTC. WGC November global ETF data (published 8 Dec) remains latest monthly total checked: -$1.6bn flows, holdings -21t to 4,254t, YTD +$40bn. Reuters describes structural official-sector demand but supplies no new quantified central-bank purchase figure. No live whale/order-flow inference.",
   "sources": [
     {
-      "name": "Reuters · Gold falls from 3-week high as markets assess Fed decision",
-      "url": "https://www.reuters.com/markets/europe/gold-falls-3-week-high-markets-assess-fed-decision-2026-12-10/",
-      "published": "2026-12-10; spot snapshot 06:30 UTC",
+      "name": "Reuters · Gold heads for weekly loss on firm dollar, Fed tightening outlook",
+      "url": "https://www.reuters.com/world/india/gold-heads-weekly-loss-firm-dollar-fed-tightening-outlook-2026-12-11/",
+      "published": "2026-12-11; spot quote 06:45 GMT",
       "attribution": "Ashitha Shivaprasad / Reuters",
-      "retrieved_at": "2026-12-10T08:11:44Z",
-      "status": "Primary dated report; spot $3,775.19 (-1.6%), futures $3,797.30 (-0.1%); CPI due 13:30 UTC; quotes delayed at least 15 minutes."
+      "retrieved_at": "2026-12-11T07:40:43Z",
+      "status": "Primary dated report; spot $3,665.84 (-0.4% at 06:45 GMT), down 3.3% week-to-date; US gold futures $3,686.40 (-1.6%); Reuters quotes delayed at least 15 minutes."
     },
     {
-      "name": "Federal Reserve · FOMC statement",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
-      "published": "2026-12-09",
-      "attribution": "Board of Governors of the Federal Reserve System",
-      "retrieved_at": "2026-12-10T08:11:44Z",
-      "status": "Official statement; target range raised 25bp to 4.00–4.25%."
-    },
-    {
-      "name": "Federal Reserve · December 2026 projections",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
-      "published": "2026-12-09",
-      "attribution": "Federal Reserve / FOMC",
-      "retrieved_at": "2026-12-10T08:11:44Z",
-      "status": "Official SEP; 2027 median federal funds rate 4.6%, versus September 4.1%."
-    },
-    {
-      "name": "BLS · CPI release schedule",
-      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "published": "Schedule checked 2026-12-10",
+      "name": "BLS · November 2026 Consumer Price Index",
+      "url": "https://www.bls.gov/news.release/cpi.htm",
+      "published": "2026-12-10 08:30 ET",
       "attribution": "US Bureau of Labor Statistics",
-      "retrieved_at": "2026-12-10T08:11:44Z",
-      "status": "November CPI scheduled 10 Dec at 08:30 ET / 13:30 UTC; not released at review."
+      "retrieved_at": "2026-12-11T07:40:43Z",
+      "status": "Official release: headline CPI -0.1% m/m and +3.7% y/y; core +0.2% m/m and +2.9% y/y. Energy -4.6%, gasoline -8.6%; food +0.5%."
     },
     {
-      "name": "World Gold Council · November ETF report",
+      "name": "World Gold Council · November 2026 ETF report",
       "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
       "published": "2026-12-08",
       "attribution": "World Gold Council",
-      "retrieved_at": "2026-12-10T08:11:44Z",
-      "status": "Latest global monthly ETF data checked; November outflows $1.6bn, YTD +$40bn."
+      "retrieved_at": "2026-12-11T07:40:43Z",
+      "status": "Latest global monthly ETF series checked; November net outflows $1.6bn, holdings -21t to 4,254t, YTD inflows +$40bn."
     },
     {
       "name": "CFTC · COMEX futures-only COT",
       "url": "https://www.cftc.gov/dea/futures/deacmxlf.htm",
       "published": "Positions 2026-12-01; released 2026-12-04",
       "attribution": "US Commodity Futures Trading Commission",
-      "retrieved_at": "2026-12-10T08:11:44Z",
-      "status": "Latest official report located; Managed Money net +92,294; lagged positioning."
-    },
-    {
-      "name": "JAFX · XAUUSD 15-minute post-Fed scan",
-      "url": "https://jafx.com/live-scan/xauusd/09-12-2026/15m/",
-      "published": "2026-12-09 20:16 UTC",
-      "attribution": "JAFX",
-      "retrieved_at": "2026-12-10T08:11:44Z",
-      "status": "Prior-session post-Fed levels only; not current intraday validation."
+      "retrieved_at": "2026-12-11T07:40:43Z",
+      "status": "Latest report available at 07:40 UTC Friday; next weekly release expected later today, not yet published at review. Managed Money net +92,294, lagged."
     }
   ],
   "limitations": [
-    "Reuters spot $3,775.19 at 06:30 UTC is 101 minutes old at review; Reuters says quotes delayed at least 15 minutes. No synchronized live OANDA bid/ask verified.",
-    "Reuters futures $3,797.30 are a generic futures reference; article does not specify contract/expiry. Do not assign a delivery month or compare as spot.",
-    "Reuters earlier syndicated observation $3,815.42 at 00:15 UTC is sequential, not simultaneous independent-provider confirmation.",
-    "Current US CPI has not been released at review; BLS schedule says 13:30 UTC / 14:30 Algeria.",
-    "JAFX 9 Dec post-Fed technical levels are prior-session references; no current-session OHLC or fresh OANDA structure verified.",
-    "No synchronized fresh DXY, nominal/real Treasury yield, WTI or intraday RSI/ATR series verified.",
-    "CFTC positions are as of 1 Dec, released 4 Dec; weekly lagged positioning, not live whale/order flow.",
-    "WGC November monthly ETF flows remain latest global total checked; no newer weekly December global total verified.",
-    "Reuters quotes ANZ's structural central-bank demand view but gives no new quantified official-sector purchase figure in today's report.",
-    "No original X posts passed permalink, identity/affiliation and timestamp checks. TradingView individual author/date/engagement metadata incomplete.",
-    "No OANDA DOM, heatmap, footprint or resting liquidity data; no such claims made.",
-    "No calibrated model supports probabilities; scenario confidence is qualitative.",
+    "Reuters spot $3,665.84 is timestamped 06:45 GMT and 55 minutes old at 07:40 UTC review; Reuters states all quotes delayed at least 15 minutes. No synchronized live OANDA bid/ask or simultaneous independent spot quote verified.",
+    "Reuters generic US gold futures $3,686.40 are a separate instrument; contract/expiry not specified. Do not assign a delivery month or treat futures/spot difference as arbitrage.",
+    "BLS November CPI released 10 Dec: headline -0.1% m/m but +3.7% y/y; core +0.2% m/m and +2.9% y/y. Headline monthly decline was energy-led; food rose 0.5%.",
+    "No synchronized fresh DXY, nominal/real Treasury yield, WTI or intraday RSI/ATR series verified in this review.",
+    "No current-session XAUUSD OHLC cross-check; $3,500 is Reuters/OCBC broad support zone, not a verified intraday technical level. No unsupported liquidity levels supplied.",
+    "CFTC report as of 1 Dec / released 4 Dec remains latest available at 07:40 UTC; next Friday report not yet published. Positioning is lagged, not live whale/order flow.",
+    "WGC November monthly ETF report published 8 Dec remains latest global total checked; no newer weekly global ETF total verified.",
+    "Reuters reports OCBC medium-term view that tightening risks may peak by early Q2 2027; this is an attributed analyst view, not a consensus or guaranteed recovery.",
+    "No original X posts passed exact permalink, account identity/affiliation and timestamp checks. TradingView individual author/date/engagement metadata incomplete.",
+    "No OANDA DOM, heatmap, footprint or resting-liquidity data; no such claims made.",
+    "No calibrated model supports probabilities; all scenario confidence remains qualitative.",
     "Separate mechanical 15-minute snapshot was not used or overwritten; its current freshness was not independently checked."
   ],
   "horizon_outlook": {
     "intraday": {
       "bias": "No fresh entry call",
-      "reason": "Market open but Reuters quote 101 minutes old; CPI due 13:30 UTC / 14:30 Algeria. No synchronized live OANDA feed."
+      "reason": "Market open, but Reuters spot quote is 55m old at review and delayed at least 15m; no synchronized OANDA feed or current-session OHLC."
     },
     "short_swing": {
-      "bias": "Cautious / neutral-to-bearish after hawkish Fed; CPI-dependent",
+      "bias": "Bearish/defensive while USD strength and hawkish Fed repricing persist",
       "horizon": "1–5 sessions",
       "confidence": "Qualitative low-to-moderate; no calibrated probabilities",
-      "base": "Wait for CPI; monitor prior post-Fed reaction references 3,756.91–3,806.68.",
-      "bull": "Softer CPI, reclaim 3,806.68 then 3,816.93; prior 3,848 extension reference.",
-      "bear": "Hotter CPI and sustained loss 3,756.91 then 3,736.60; prior 3,717.91 low."
+      "base": "Volatile stabilization attempt; no precise target pending fresh structure.",
+      "bull": "USD/rate expectations ease; gold stabilizes and recovers. No numerical target verified.",
+      "bear": "Dollar extends weekly gains and gold tests the Reuters/OCBC $3,500 support zone."
     },
     "medium_term": {
-      "bias": "Mixed; higher Fed path is a headwind, official-sector demand a counterweight",
+      "bias": "Mixed; potential recovery if Fed tightening risk peaks",
       "horizon": "Weeks",
-      "trigger": "Watch CPI, repricing of the 2027 Fed path, USD and nominal/real yields. No synchronized current real-yield series verified."
+      "trigger": "Monitor subsequent inflation/jobs data, 2027 rate pricing, dollar and real yields. OCBC expects tightening risk may peak by early Q2 2027."
     },
     "long_term": {
-      "bias": "Mixed; structural central-bank demand may support while policy headwinds persist",
+      "bias": "Structural support possible, near-term monetary headwinds",
       "horizon": "Months",
-      "support": "ANZ view quoted by Reuters: geopolitics and lower prices support central-bank buying; broader macro could gradually become more favourable in 2027. No new quantified central-bank flow in today's report."
+      "support": "Safe-haven demand and portfolio diversification cited by OCBC; official-sector demand remains a structural factor but no new quantified purchase data in today's Reuters report."
     }
   },
   "positioning_data": {
@@ -291,43 +226,44 @@
     "producer_merchant_net": -545,
     "swap_dealers_net": -171045,
     "source": "https://www.cftc.gov/dea/futures/deacmxlf.htm",
-    "note": "Latest CFTC report verified in this run remains positions 1 Dec / release 4 Dec; values carried forward, not live. WGC November ETF report 8 Dec remains latest monthly global total checked."
+    "note": "Latest CFTC report available at 2026-12-11 07:40 UTC is positions 1 Dec / released 4 Dec; next weekly report not yet posted. WGC November ETF report published 8 Dec is latest global monthly flow total checked."
   },
   "x_social": {
     "status": "Unavailable",
-    "reviewed_at": "2026-12-10T08:11:44Z",
+    "reviewed_at": "2026-12-11T07:40:43Z",
     "note": "No original accessible X post passed exact permalink, account identity/affiliation and timestamp checks; none included."
   },
   "social_posts": [],
-  "short_term_bias": "Cautious / neutral-to-bearish after hawkish Fed repricing; CPI-dependent",
-  "short_term_summary": "Reuters 10 Dec spot $3,775.19 at 06:30 UTC, down 1.6%, 101 minutes old at review; generic US gold futures $3,797.30, expiry unspecified. Fed raised 25bp to 4.00–4.25% and signalled two or possibly three hikes in 2027. CPI due 13:30 UTC.",
-  "short_term_target": "Softer CPI: reclaim prior post-Fed $3,806.68/$3,816.93, with $3,848 prior extension reference; hotter CPI: lose $3,756.91/$3,736.60 and revisit $3,717.91 prior low.",
-  "short_term_confidence": "Qualitative low-to-moderate; no calibrated probabilities; quote stale and CPI pending",
-  "long_term_bias": "Mixed structural support with near-term policy headwind",
-  "long_term_summary": "Reuters quotes ANZ that geopolitical risk and lower prices support central-bank buying and macro could become more favourable in 2027; not a quantified flow forecast.",
-  "long_term_confidence": "Qualitative; no calibrated probability or long-term target",
+  "short_term_bias": "Bearish/defensive while dollar strength and hawkish Fed repricing persist; $3,500 is the Reuters/OCBC support zone",
+  "short_term_summary": "Reuters 11 Dec spot $3,665.84 at 06:45 GMT, down 0.4% on day and 3.3% week-to-date; generic US gold futures $3,686.40, expiry unspecified. Quote 55m old at review and delayed at least 15m. Dollar on track for seventh weekly gain; Fed signalled more hikes in 2027.",
+  "short_term_target": "No precise near-term target beyond Reuters/OCBC $3,500 support zone; upside target withheld pending fresh chart structure.",
+  "short_term_confidence": "Qualitative low-to-moderate; no calibrated probabilities; quote delayed and no live OANDA cross-check",
+  "long_term_bias": "Mixed structural support with near-term policy headwind; OCBC sees recovery potential after tightening risks peak",
+  "long_term_summary": "OCBC analysts quoted by Reuters expect the macro backdrop to become more favourable once Fed tightening risks peak by early Q2 2027, with safe-haven demand and portfolio diversification supportive.",
+  "long_term_confidence": "Qualitative; no calibrated probability or long-term numerical target",
   "live_snapshot_status": "Separate mechanical 15-minute snapshot not used or overwritten. Its current timestamp/freshness was not independently checked.",
   "upcoming_catalysts": [
-    "US November CPI · 2026-12-10 13:30 UTC / 14:30 Algeria",
-    "Next CFTC COT report · expected 2026-12-11 for positions as of 2026-12-08"
+    "Next CFTC COT weekly report · expected Friday 2026-12-11, positions as of 2026-12-08; not yet published at 07:40 UTC review",
+    "US November CPI · released 2026-12-10: headline -0.1% m/m / +3.7% y/y; core +0.2% m/m / +2.9% y/y",
+    "US November PPI · scheduled 2026-12-15 per BLS calendar"
   ],
   "technical_structure": {
-    "trend": "Gold retreats from Wednesday 9 Dec three-week high after hawkish Fed; no current-session OHLC verified.",
-    "range": "Prior post-Fed reaction scan 9 Dec: low 3,717.91 / high 3,806.68; separate NY high reference 3,816.93. Prior-session levels, not current range.",
+    "trend": "Gold down for a second consecutive session and 3.3% week-to-date as dollar strength and Fed tightening outlook weigh; no current-session OHLC verified.",
+    "range": "No verified current intraday range. Reuters/OCBC identify $3,500 as increasingly important broad support.",
     "momentum": "No synchronized current RSI/ATR or current intraday OHLC verified.",
     "liquidity": "No verified OANDA DOM, heatmap, footprint or resting-liquidity data; no liquidity claims."
   },
   "source_freshness": {
-    "reviewed_at_utc": "2026-12-10T08:11:44Z",
-    "reviewed_at_algeria": "2026-12-10T09:11:44+01:00",
-    "price": "Reuters spot 06:30 UTC, 101m old at review; stale",
-    "futures": "Reuters generic futures 06:30 UTC; expiry unspecified; delayed/stale",
-    "fed": "FOMC statement and SEP published 9 Dec; current primary source",
-    "cpi": "BLS November CPI scheduled 10 Dec 13:30 UTC; not released at review",
-    "cftc": "positions 1 Dec, released 4 Dec; latest located",
-    "etf": "WGC November monthly data published 8 Dec; no newer global monthly report",
-    "technical": "JAFX post-Fed scan from 9 Dec 20:16 UTC; prior-session only",
+    "reviewed_at_utc": "2026-12-11T07:40:43Z",
+    "reviewed_at_algeria": "2026-12-11T08:40:43+01:00",
+    "price": "Reuters spot 06:45 GMT, 55m old at review; delayed at least 15m; no second simultaneous provider",
+    "futures": "Reuters generic US futures 06:45 GMT; expiry unspecified; delayed",
+    "fed": "FOMC statement/SEP published 9 Dec; primary source, current",
+    "cpi": "BLS November CPI released 10 Dec; headline -0.1% m/m, core +0.2% m/m; current",
+    "cftc": "positions 1 Dec, released 4 Dec; latest available at review; next weekly release not yet posted",
+    "etf": "WGC November monthly data published 8 Dec; latest global monthly report checked",
+    "technical": "No current-session OHLC; $3,500 broad support cited by Reuters/OCBC",
     "social": "No authenticated original X posts; TradingView individual metadata incomplete"
   },
-  "review_status": "Reviewed 2026-12-10 08:11:44 UTC / 09:11:44 Algeria. Reuters 10 Dec report, Fed 9 Dec statement/SEP, BLS CPI schedule, WGC Nov ETF report and latest located CFTC report checked. Reuters spot 101m old; no live OANDA quote. CPI due 13:30 UTC and not yet released. Prior post-Fed technical levels are carry-forward only. No authenticated X posts; no verified individual TradingView idea metadata. Deep research remains separate from mechanical snapshot."
+  "review_status": "Reviewed 2026-12-11 07:40:43 UTC / 08:40:43 Algeria. Reuters 11 Dec quote, BLS November CPI release, FOMC 9 Dec, WGC November ETF report and latest available CFTC COT checked. Reuters spot $3,665.84 at 06:45 GMT, 55m old and delayed at least 15m; no live OANDA quote or simultaneous second-provider validation. CPI is now known: headline -0.1% m/m, +3.7% y/y; core +0.2% m/m, +2.9% y/y. Dollar strength and hawkish Fed path weigh; Reuters/OCBC cite $3,500 support and possible recovery once tightening risks peak by early Q2 2027. Next CFTC weekly report not yet available. No authenticated X or verified individual TradingView ideas. Deep research remains separate from mechanical snapshot."
 }
