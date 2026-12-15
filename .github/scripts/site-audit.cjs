@@ -18,12 +18,12 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
   const txt=id=>document.getElementById(id)?.innerText?.trim()||"";
   const get=async u=>{try{const r=await fetch(u+"?audit="+Date.now(),{cache:"no-store"});return{status:r.status,data:r.ok?await r.json():null}}catch(e){return{status:String(e)}}};
   const [research,radar]=await Promise.all([get("./research/where-gold-going-latest.json"),get("./research/daily-research-radar.json")]);
-  return{title:document.title,h1:document.querySelector("h1")?.innerText||"",scripts:[...document.scripts].map(x=>x.src),images:document.images.length,ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),sections:[...document.querySelectorAll("main section")].map(x=>x.id),research,radar,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
+  return{title:document.title,h1:document.querySelector("h1")?.innerText||"",scripts:[...document.scripts].map(x=>x.src),images:document.images.length,legacySelectorsAbsent:!document.querySelector("#xau-chart, #chart, #news-panel, #academy, #calendar-panel"),ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),sections:[...document.querySelectorAll("main section")].map(x=>x.id),research,radar,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
  });
  evidence.snapshot=snap;
  check("Three requested sections exist in order",JSON.stringify(snap.sections.slice(0,3))===JSON.stringify(["present","destination","scenarios"]),JSON.stringify(snap.sections));
  check("No inserted pictures or stock/AI images",snap.images===0,snap.images+" img elements");
- check("No chart or unrelated dashboard sections",!document.querySelector("#xau-chart, #chart, #news-panel, #academy, #calendar-panel"),"No legacy chart/extra panel selectors");
+ check("No chart or unrelated dashboard sections",snap.legacySelectorsAbsent,"No legacy chart/extra panel selectors");
  check("Live market renderer is loaded",snap.scripts.some(x=>x.includes("site.js?v=nightdesk-4")),snap.scripts.join(" | "));
  check("Research snapshot is published",snap.research.status===200&&snap.research.data?.professional_views?.length>=3,String(snap.research.status)+" · "+(snap.research.data?.professional_views?.length||0)+" analyst views");
  check("Daily research radar is published",snap.radar.status===200&&Array.isArray(snap.radar.data?.items),String(snap.radar.status));
