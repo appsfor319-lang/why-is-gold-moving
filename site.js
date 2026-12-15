@@ -116,7 +116,7 @@ async function renderEvent(d){
 }
 let busy=false,lastMarket=null;
 async function refresh(){
- if(busy)return;busy=true;$("connection").textContent="UPDATING";
+ if(busy)return;busy=true;$("updated").textContent="CONNECTING TO LIVE DATA";
  try{
   const urls=[API+"/api/terminal?ts="+Date.now(),"./research/where-gold-going-latest.json?ts="+Date.now()];
   const responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store",signal:AbortSignal.timeout(25000)})));
@@ -124,15 +124,15 @@ async function refresh(){
   const market=await responses[0].json(),research=responses[1].ok?await responses[1].json():null;
   lastMarket=market;renderMarket(market.market||{});renderBrief(market);updateMood(market.market||{},market.briefing||{},research||{});await renderEvent(market);
   if(research)renderOutlook(research);
-  $("connection").textContent=market.status==="ok"?"LIVE DATA":"PARTIAL DATA";
+
   $("updated").textContent="UPDATED "+stamp(market.updated_at);
   $("macro-updated").textContent="UPDATED "+stamp(market.updated_at);
  }catch(e){
-  $("connection").textContent="RETRYING";$("updated").textContent="LIVE FEED RETRYING";
+  $("updated").textContent="LIVE FEED RETRYING";
   console.error("Gold desk refresh:",e);
  }finally{busy=false}
 }
-$("refresh").addEventListener("click",refresh);
+
 refresh();
 setInterval(refresh,60000);
 // Stream XAU/USD ticks when the provider grants WebSocket access; REST refresh remains the fallback.
