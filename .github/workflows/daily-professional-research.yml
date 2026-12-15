@@ -1,0 +1,35 @@
+name: Daily professional gold research radar
+on:
+  schedule:
+    - cron: "15 7 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/refresh-daily-research.js
+      - .github/workflows/daily-professional-research.yml
+permissions:
+  contents: write
+concurrency:
+  group: daily-gold-research
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate research updater
+        run: node --check scripts/refresh-daily-research.js
+      - name: Refresh publisher and analyst research radar
+        run: node scripts/refresh-daily-research.js
+      - name: Validate output
+        run: node -e "const d=JSON.parse(require('fs').readFileSync('research/daily-research-radar.json','utf8')); if(!d.updated_at||!Array.isArray(d.items)) throw Error('Invalid research radar'); console.log(d.updated_at,d.items.length)"
+      - name: Commit refreshed research
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/daily-research-radar.json
+          if git diff --cached --quiet; then echo "No research changes"; else git commit -m "Refresh daily professional gold research radar"; git push; fi
