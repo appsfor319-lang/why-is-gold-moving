@@ -42,16 +42,19 @@ function renderMarket(m){
  $("seller-status").classList.toggle("active",Number.isFinite(price)&&price<3705);
 }
 function renderBrief(d){
- const p=d.positioning||{};
+ const b=d.briefing||{};
+ $("story-headline").textContent=b.headline||"No verified single driver yet";
+ $("story-copy").textContent=b.body||"The live feed has not returned a supported explanation. No cause will be guessed.";
  const unavailable=[
-  ["COMEX · MANAGED MONEY","NO LIVE PUBLIC DATA"],
-  ["COMEX · SWAP DEALERS","NO LIVE PUBLIC DATA"],
+  ["COMEX · MANAGED MONEY","NO LIVE PUBLIC TAPE"],
+  ["COMEX · SWAP DEALERS","NO LIVE PUBLIC TAPE"],
   ["CHINA · PBOC CENTRAL BANK","NO LIVE INTRADAY DISCLOSURE"],
   ["CHINA · GOLD ETF INVESTORS","NO LIVE INTRADAY FLOW"],
   ["GLOBAL GOLD ETF FUNDS","NO LIVE INTRADAY FLOW"],
   ["BULLION BANKS · OTHER INSTITUTIONS","NO PUBLIC LIVE TRADE TAPE"]
  ];
- $("whale-list").innerHTML=unavailable.map((x,i)=>'<article class="scenario-card '+(i%2===0?"buyers":"sellers")+'"><div class="scenario-kicker">'+esc(x[0])+'</div><div class="scenario-price">'+esc(x[1])+'</div><h3>NOT PUBLISHED LIVE</h3></article>').join("");
+ $("whale-list").innerHTML=unavailable.map((x,i)=>'<article class="scenario-card '+(i%2===0?"buyers":"sellers")+'"><div class="scenario-kicker">'+esc(x[0])+'</div><div class="scenario-price">'+esc(x[1])+'</div></article>').join("");
+ $("source-health").innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
 }
 function renderOutlook(d){
  const short=d.horizon_outlook?.short_swing||d.horizon_outlook?.intraday||{};
