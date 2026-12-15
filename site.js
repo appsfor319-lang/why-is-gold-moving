@@ -108,8 +108,26 @@ async function renderEvent(d){
  const future=events.filter(x=>x.datetime&&Date.parse(x.datetime)>now&&/CPI|PCE|payroll|employment|FOMC|Federal Reserve|GDP|producer price|PPI|retail sales|jobless|claims|PMI|inflation/i.test(x.event||"")).sort((a,b)=>Date.parse(a.datetime)-Date.parse(b.datetime)).slice(0,6);
  $("upcoming-events").innerHTML=future.length?future.map(x=>'<article class="future-row"><b>'+esc(x.event)+'</b><span>'+esc(stamp(x.datetime))+' · '+esc(x.impact||"US release")+'</span><small>Forecast: '+esc(fmtVal(x.forecast))+' · Previous: '+esc(fmtVal(x.previous))+'</small></article>').join(""):'<p>No verified upcoming high-impact US release is available in the connected calendar.</p>';
 }
-let busy=false,lastMarket=null;
-async function refresh(){
+let busy=false,lastMarket=null,priceSocket=null,socketRetry=null;
+async function connectLivePrice(){
+ if(priceSocket&&[WebSocket.OPEN,WebSocket.CONNECTING].includes(priceSocket.readyState))return;
+ try{
+  priceSocket=new WebSocket(API.replace(/^https:/,"wss:").replace(/^http:/,"ws:")+"/api/stream");
+  priceSocket.addEventListener("message",event=>{
+   try{
+    const tick=JSON.parse(event.data),price=Number(tick.price??tick.close??tick.value);
+    if(!Number.isFinite(price)||price<=0)return;
+    $("gold-price").textContent="$"+fmt(price);
+    $("gold-source").textContent="XAU/USD · live stream";
+    const ts=Number(tick.timestamp??tick.time);
+    $("gold-time").textContent=Number.isFinite(ts)?"LIVE · "+stamp(new Date(ts>1e12?ts:ts*1000).toISOString()):"LIVE PRICE";
+   }catch(e){console.warn("Ignored non-price stream message",e)}
+  });
+  priceSocket.addEventListener("close",()=>{priceSocket=null;clearTimeout(socketRetry);socketRetry=setTimeout(connectLivePrice,5000)});
+  priceSocket.addEventListener("error",()=>{try{priceSocket?.close()}catch{}});
+ }catch(e){console.warn("Live price stream unavailable",e);clearTimeout(socketRetry);socketRetry=setTimeout(connectLivePrice,10000)}
+}
+function refresh(){
  if(busy)return;busy=true;$("updated").textContent="CONNECTING TO LIVE DATA";
  try{
   const urls=[API+"/api/terminal?ts="+Date.now(),"./research/where-gold-going-latest.json?ts="+Date.now()];
@@ -128,5 +146,6 @@ async function refresh(){
 }
 
 refresh();
+connectLivePrice();
 setInterval(refresh,60000);
 })();
