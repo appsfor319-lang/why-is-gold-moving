@@ -45,15 +45,47 @@ function renderBrief(d){
  const b=d.briefing||{};
  $("story-headline").textContent=b.headline||"No verified single driver yet";
  $("story-copy").textContent=b.body||"The live feed has not returned a supported explanation. No cause will be guessed.";
- const unavailable=[
-  ["COMEX · MANAGED MONEY","NO LIVE PUBLIC TAPE"],
-  ["COMEX · SWAP DEALERS","NO LIVE PUBLIC TAPE"],
-  ["CHINA · PBOC CENTRAL BANK","NO LIVE INTRADAY DISCLOSURE"],
-  ["CHINA · GOLD ETF INVESTORS","NO LIVE INTRADAY FLOW"],
-  ["GLOBAL GOLD ETF FUNDS","NO LIVE INTRADAY FLOW"],
-  ["BULLION BANKS · OTHER INSTITUTIONS","NO PUBLIC LIVE TRADE TAPE"]
- ];
- $("whale-list").innerHTML=unavailable.map((x,i)=>'<article class="scenario-card '+(i%2===0?"buyers":"sellers")+'"><div class="scenario-kicker">'+esc(x[0])+'</div><div class="scenario-price">'+esc(x[1])+'</div></article>').join("");
+ const p=d.positioning||{},groups=p.groups||{},china=p.china||{},etf=p.etf_flows||{};
+ const cards=[];
+ const add=(name,value,status,dir,meta="")=>cards.push({name,value,status,dir,meta});
+ const money=groups.managed_money,swaps=groups.swap_dealers,other=groups.other_reportables,producers=groups.producers;
+ const n=x=>Number.isFinite(Number(x))?Number(x):null;
+ const signed=x=>x===null?"—":(x>0?"+":"")+Math.round(x).toLocaleString("en-US");
+ const reportDate=p.report_date?String(p.report_date).slice(0,10):"";
+ if(money&&n(money.net)!==null){
+  const change=n(money.weekly_net_change);
+  add("COMEX · MANAGED MONEY","NET "+(money.net>=0?"LONG ":"SHORT ")+Math.abs(money.net).toLocaleString("en-US"),change===null?"LATEST COT POSITION":(change>0?"ADDED "+signed(change):change<0?"CUT "+signed(change):"NO NET CHANGE"),change>0?"buyers":change<0?"sellers":"neutral","CFTC · "+reportDate);
+ }
+ if(swaps&&n(swaps.net)!==null){
+  const change=n(swaps.weekly_net_change);
+  add("COMEX · SWAP DEALERS","NET "+(swaps.net>=0?"LONG ":"SHORT ")+Math.abs(swaps.net).toLocaleString("en-US"),change===null?"LATEST COT POSITION":(change<0?"NET SHORT INCREASED "+Math.abs(change).toLocaleString("en-US"):change>0?"NET SHORT REDUCED "+change.toLocaleString("en-US"):"NO NET CHANGE"),change<0?"sellers":change>0?"buyers":"neutral","CFTC · "+reportDate);
+ }
+ if(other&&n(other.net)!==null){
+  const change=n(other.weekly_net_change);
+  add("COMEX · OTHER REPORTABLES","NET "+(other.net>=0?"LONG ":"SHORT ")+Math.abs(other.net).toLocaleString("en-US"),change===null?"LATEST COT POSITION":(change>0?"ADDED "+signed(change):change<0?"CUT "+signed(change):"NO NET CHANGE"),change>0?"buyers":change<0?"sellers":"neutral","CFTC · "+reportDate);
+ }
+ if(producers&&n(producers.net)!==null){
+  const change=n(producers.weekly_net_change);
+  add("COMEX · PRODUCERS / MERCHANTS","NET "+(producers.net>=0?"LONG ":"SHORT ")+Math.abs(producers.net).toLocaleString("en-US"),change===null?"LATEST COT POSITION":(change>0?"NET LONG INCREASED "+change.toLocaleString("en-US"):change<0?"NET LONG REDUCED "+Math.abs(change).toLocaleString("en-US"):"NO NET CHANGE"),change>0?"buyers":change<0?"sellers":"neutral","CFTC · "+reportDate);
+ }
+ if(china.pboc_buying_streak){
+  add("CHINA · PBOC CENTRAL BANK",china.pboc_buying_streak.toUpperCase(),"REPORTED THROUGH "+String(china.pboc_as_of||china.report_date||"LATEST MONTH").toUpperCase(),"buyers","WORLD GOLD COUNCIL · MONTHLY");
+ }
+ if(n(china.etf_tonnes)!==null){
+  add("CHINA · GOLD ETF INVESTORS",china.etf_tonnes+" TONNES NET OUTFLOW","SELLING · "+String(china.report_date||"LATEST REPORT").toUpperCase(),"sellers","WORLD GOLD COUNCIL");
+ }else if(china.etf_summary){
+  add("CHINA · GOLD ETF INVESTORS","LATEST FLOW NOT QUANTIFIED",String(china.etf_status||"REPORT AVAILABLE").toUpperCase(),"neutral","WORLD GOLD COUNCIL");
+ }
+ if(etf.summary){
+  const textSummary=String(etf.summary).replace(/\\s+/g," ").trim();
+  const direction=/outflow|shed|redemption|fell|declin/i.test(textSummary)?"sellers":/inflow|inflows|added|rose|increase/i.test(textSummary)?"buyers":"neutral";
+  const key=textSummary.match(/.{0,90}(?:outflows?|inflows?|shed|added|rose|fell|declin\\w*).{0,130}/i)?.[0]||textSummary.slice(0,210);
+  add("GLOBAL GOLD ETF FUNDS",key.trim(),String(etf.data_as_of||etf.report||"LATEST WGC REPORT").toUpperCase(),direction,"WORLD GOLD COUNCIL");
+ }
+ if(!cards.length){
+  add("INSTITUTIONAL POSITIONING","DATA UNAVAILABLE","WAITING FOR VERIFIED SOURCE","neutral","");
+ }
+ $("whale-list").innerHTML=cards.map(c=>'<article class="scenario-card '+c.dir+'"><div class="scenario-kicker">'+esc(c.name)+'</div><div class="scenario-price">'+esc(c.value)+'</div><h3>'+esc(c.status)+'</h3><div class="scenario-detail">'+esc(c.meta)+'</div></article>').join("");
  const health=$("source-health");if(health)health.innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
 }
 function renderOutlook(d){
