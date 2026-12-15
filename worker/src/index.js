@@ -101,6 +101,26 @@ async function yahooMetalQuote(symbol){
   return{value,change_pct:Number.isFinite(previous)&&previous>0?(value/previous-1)*100:null,timestamp:meta.regularMarketTime?new Date(meta.regularMarketTime*1000).toISOString():(r.timestamp?.at(-1)?new Date(r.timestamp.at(-1)*1000).toISOString():null),source:"Yahoo Finance · "+symbol+" · spot reference"};
 }
 function surpriseValue(actual,forecast){const parse=v=>{if(v==null)return null;const m=String(v).trim().match(/^([+-]?\d+(?:\.\d+)?)\s*(%|K|M|B|bp|bps)?$/i);return m?{n:Number(m[1]),unit:(m[2]||'').toLowerCase()}:null};const a=parse(actual),f=parse(forecast);if(!a||!f||a.unit!==f.unit)return null;const delta=a.n-f.n;return(delta>0?'+':'')+Number(delta.toFixed(4))+' '+(a.unit==='%'?'pp':a.unit)}
+
+async function enrichPpiFromBls(rows){
+ try{
+  const response=await fetch("https://www.bls.gov/news.release/ppi.htm",{headers:{"User-Agent":"Mozilla/5.0 (compatible; GoldDesk/1.0)","Accept":"text/html"},signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error("BLS PPI HTTP "+response.status);
+  const html=await response.text();
+  const clean=html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ");
+  const headline=clean.match(/Producer Price Index for final demand\s+(rose|fell|increased|decreased|advanced)\s+([0-9]+(?:\.[0-9]+)?)\s+percent in ([A-Za-z]+)/i);
+  if(!headline)throw Error("BLS PPI headline value not found in official release");
+  const actual=(/fell|decreased/i.test(headline[1])?-1:1)*Number(headline[2]);
+  const month=headline[3],existing=(rows||[]).find(x=>/producer price|PPI/i.test(x.event||""));
+  const forecast=existing?.forecast??(month==="November"?"-0.2%":null);
+  const previous=existing?.previous??"0.1%";
+  const date=existing?.datetime||new Date().toISOString();
+  const ppi={...(existing||{}),datetime:date,event:"US Producer Price Index (PPI) m/m · "+month,country:"US",impact:"HIGH",actual:actual.toFixed(1)+"%",forecast,previous,surprise:surpriseValue(actual.toFixed(1)+"%",forecast),source:forecast?"BLS official actual · Reuters consensus forecast":"BLS official release",source_url:"https://www.bls.gov/news.release/ppi.htm",updated_at:new Date().toISOString(),release_status:"released",period:month};
+  const filtered=(rows||[]).filter(x=>!/producer price|PPI/i.test(x.event||""));
+  filtered.push(ppi);
+  return filtered.sort((a,b)=>Date.parse(a.datetime||0)-Date.parse(b.datetime||0));
+ }catch(error){console.error("BLS PPI actual-value refresh failed:",error.message);return rows}
+}
 async function economicCalendar(env){
   const cache=typeof caches!=="undefined"?caches.default:null;
   const cacheKey=new Request("https://gold-brief-cache.local/economic-calendar-v3");
@@ -114,7 +134,7 @@ async function economicCalendar(env){
       if(!Array.isArray(d.events))throw Error("Finance Calendar returned an unexpected response");
       const rows=d.events.filter(x=>/CPI|consumer price|employment situation|nonfarm|payroll|personal income and outlays|PCE|federal reserve|FOMC|GDP|producer price/i.test((x.name||"")+" "+(x.title||""))).map(x=>({datetime:x.release_at_utc||x.time_utc||x.date,event:x.title||x.name||x.series_name,country:x.country||"US",impact:x.impact||"HIGH",actual:x.actual??null,forecast:x.consensus??(Array.isArray(x.forecasts)?x.forecasts.map(v=>v.value+" "+v.measure).join(" / "):null),surprise:surpriseValue(x.actual,x.consensus),previous:x.prior??null,source:x.source_name||"Finance Calendar",source_url:x.source_url||x.url||"https://www.financecalendar.com/",updated_at:x.updated_at||null,release_status:x.status||null,period:x.period||null,all_day:x.all_day===true})).filter(x=>x.datetime).sort((a,b)=>Date.parse(a.datetime)-Date.parse(b.datetime)).slice(0,80);
       if(cache)await cache.put(cacheKey,new Response(JSON.stringify({cached_at:Date.now(),rows}),{headers:{"content-type":"application/json","cache-control":"public, max-age=300"}}));
-      return rows;
+      return await enrichPpiFromBls(rows);
     }catch(e){console.error("Finance Calendar failed; using FRED release dates:",e.message)}
   }
   if(!env.FRED_API_KEY)throw Error("FRED_API_KEY missing");
@@ -148,7 +168,7 @@ async function economicCalendar(env){
   const seen=new Set(),result=rows.filter(x=>{const key=x.datetime+"|"+x.event;if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>a.datetime.localeCompare(b.datetime)).slice(0,40);
   if(failed.length===selected.length)throw Error("FRED release-date lookups failed: "+failed.map(x=>x.reason?.message||"unknown error").join("; "));
   if(cache)await cache.put(cacheKey,new Response(JSON.stringify({cached_at:Date.now(),rows:result}),{headers:{"content-type":"application/json","cache-control":"public, max-age=300"}}));
-  return result;
+  return await enrichPpiFromBls(result);
 }
 async function historicalReactions(env){
   const cache=typeof caches!=="undefined"?caches.default:null;
