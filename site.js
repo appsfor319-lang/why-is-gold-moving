@@ -5,6 +5,24 @@ const stamp=s=>s&&Number.isFinite(Date.parse(s))?new Date(s).toLocaleString("en-
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function direction(el,change){if(!el)return;el.classList.remove("up","down","flat");const n=Number(change);el.classList.add(Number.isFinite(n)&&n>0.005?"up":Number.isFinite(n)&&n<-.005?"down":"flat")}
 function setChange(id,change,suffix="%"){const el=$(id);if(!el)return;el.textContent=change==null?"Change unavailable":(change>0?"+":"")+fmt(change)+(suffix||"");direction(el,change)}
+function updateMood(m,briefing,research){
+ const g=m.gold||{},d=m.dxy||{},y=m.yield||{},silver=m.silver||{};
+ const signals=[
+  Number(g.change_pct),
+  Number(silver.change_pct),
+  -Number(d.change_pct),
+  -Number(y.change_bp)
+ ].filter(Number.isFinite).filter(v=>Math.abs(v)>.005);
+ const score=signals.reduce((sum,v)=>sum+Math.sign(v),0);
+ const words=[briefing?.bias,briefing?.direction,briefing?.sentiment,research?.bias,research?.direction].filter(Boolean).join(" ").toLowerCase();
+ let mood="mood-uncertain";
+ if(signals.length>=3&&score>=2&&!/bearish|downside|negative|risk-off/.test(words))mood="mood-up";
+ else if(signals.length>=3&&score<=-2&&!/bullish|upside|positive/.test(words))mood="mood-down";
+ else if(/strongly bullish|clear bullish|bullish consensus/.test(words)&&signals.length>=2&&score>0)mood="mood-up";
+ else if(/strongly bearish|clear bearish|bearish consensus/.test(words)&&signals.length>=2&&score<0)mood="mood-down";
+ document.body.classList.remove("mood-up","mood-down","mood-uncertain");
+ document.body.classList.add(mood);
+}
 function renderMarket(m){
  const g=m.gold||{},d=m.dxy||{},y=m.yield||{},s=m.silver||{},o=m.oil||{};
  $("gold-price").textContent=g.value==null?"—":"$"+fmt(g.value);
