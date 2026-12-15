@@ -26,7 +26,12 @@ function updateMood(m,briefing,research){
 function renderMarket(m){
  const g=m.gold||{},d=m.dxy||{},y=m.yield||{},s=m.silver||{},o=m.oil||{};
  $("gold-price").textContent=g.value==null?"—":"$"+fmt(g.value);
- setChange("gold-change",g.change_pct,"%");$("gold-source").textContent=g.source||"Source unavailable";
+ setChange("gold-change",g.change_pct,"%");
+ const dayUp=Number(g.change_pct)>0.005,dayDown=Number(g.change_pct)<-0.005;
+ $("moving-word").classList.remove("up","down","flat");$("moving-word").classList.add(dayUp?"up":dayDown?"down":"flat");
+ const day=$("day-direction");day.classList.remove("up","down","flat");day.classList.add(dayUp?"up":dayDown?"down":"flat");
+ day.textContent=dayUp?"UP ON THE DAY":dayDown?"DOWN ON THE DAY":"FLAT / UNCERTAIN";
+ $("gold-source").textContent=g.source||"Source unavailable";
  $("gold-time").textContent=stamp(g.timestamp)+(g.stale?" · STALE":" · source timestamp");
  const row=(k,v,ch,unit="",dp=2)=>{$("tape-"+k).textContent=v==null?"—":fmt(v,dp)+unit;setChange("tape-"+k+"-change",ch,k==="yield"?" bp":"%")};
  row("dxy",d.value,d.change_pct,"",3);row("yield",y.value,y.change_bp,"%",3);row("silver",s.value,s.change_pct,"",2);row("oil",o.value,o.change_pct,"",2);
@@ -44,6 +49,15 @@ function renderBrief(d){
  $("driver-list").innerHTML=roles.filter(x=>x[1]).map(x=>'<div class="driver-chip"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>').join("");
  $("briefing-meta").textContent="AI: "+(b.ai_status||"status unavailable")+" · Updated "+stamp(d.updated_at)+" · stale inputs are not treated as live";
  const p=d.positioning||{},mm=p.managed_money||p.cftc||p,etf=p.etf_flows||{},cb=p.central_bank||{};
+ const comex=p.comex||p.futures||{},china=p.china||p.shanghai||{},vault=p.comex_vaults||{};
+ $("flow-comex").textContent=mm.managed_money_net==null?"Not reported":Number(mm.managed_money_net).toLocaleString("en-US")+" net contracts";
+ $("flow-comex-meta").textContent=mm.report_date?"CFTC · "+mm.report_date+" · weekly":"CFTC managed-money positioning · weekly";
+ $("flow-china").textContent=china.premium_usd==null?(china.premium==null?"Not reported":String(china.premium)):"$"+fmt(china.premium_usd);
+ $("flow-china-meta").textContent=china.report_date||china.as_of||"Shanghai premium is a demand indicator, not a bank trade tape";
+ $("flow-central").textContent=cb.net_purchases_tonnes==null?"Not reported":fmt(cb.net_purchases_tonnes,0)+" tonnes net";
+ $("flow-central-meta").textContent=cb.stats_as_of||cb.report_date||"Official-sector reported data · lagged";
+ $("flow-etf").textContent=etf.net_flows_usd_bn==null?(etf.monthly_flow_usd_bn==null?"Not reported":fmt(etf.monthly_flow_usd_bn)+"bn USD"):fmt(etf.net_flows_usd_bn)+"bn USD";
+ $("flow-etf-meta").textContent=etf.period||etf.report_date||"ETF reported flows · periodic";
  $("cftc-net").textContent=mm.managed_money_net==null?"Unavailable":Number(mm.managed_money_net).toLocaleString("en-US")+" contracts";
  $("cftc-meta").textContent=mm.report_date?"As of "+mm.report_date+" · weekly lag":"CFTC date unavailable";
  $("etf-flows").textContent=etf.net_flows_usd_bn==null?(etf.monthly_flow_usd_bn==null?"Unavailable":fmt(etf.monthly_flow_usd_bn)+"bn USD"):fmt(etf.net_flows_usd_bn)+"bn USD";
