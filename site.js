@@ -57,7 +57,6 @@ function renderBrief(d){
  rows.push(card("GLOBAL · GOLD ETF FUNDS",etf.report||"Not reported",et==="down"?"SELLING · REPORTED OUTFLOWS":et==="up"?"BUYING · REPORTED INFLOWS":"REPORT ONLY",et,es||"No dated flow summary available.",[etf.published,etf.data_as_of].filter(Boolean).join(" · ")||"World Gold Council · weekly/monthly"));
  rows.push(card("BULLION BANKS · OTHER INSTITUTIONS","No public live tape","NOT VERIFIED","flat","No public source confirms named bullion-bank XAU orders in real time. No made-up buy/sell calls.","No verified public trade disclosure"));
  $("whale-list").innerHTML=rows.join("");
- $("source-health").innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
 }
 function renderOutlook(d){
  const short=d.horizon_outlook?.short_swing||d.horizon_outlook?.intraday||{};
