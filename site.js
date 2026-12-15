@@ -134,24 +134,4 @@ async function refresh(){
 
 refresh();
 setInterval(refresh,60000);
-// Stream XAU/USD ticks when the provider grants WebSocket access; REST refresh remains the fallback.
-let socket,retryDelay=3000;
-function connectGoldStream(){
- try{
-  socket=new WebSocket(API.replace(/^https:/,"wss:")+"/api/stream");
-  socket.addEventListener("open",()=>{retryDelay=3000;});
-  socket.addEventListener("message",event=>{
-   try{const tick=JSON.parse(event.data),price=Number(tick.price??tick.close??tick.value);if(!Number.isFinite(price)||price<=0)return;
-    $("gold-price").textContent="$"+fmt(price);
-    $("gold-time").textContent="Streaming quote · "+stamp(new Date().toISOString());
-    $("buyer-status").textContent=price>3710?"ABOVE $3,710 · HOLD / RETEST STILL NEEDED":"WAITING FOR BREAK ABOVE $3,710";
-    $("seller-status").textContent=price<3705?"BELOW $3,705 · HOLD / RETEST STILL NEEDED":"WAITING FOR BREAK BELOW $3,705";
-    $("buyer-status").classList.toggle("active",price>3710);$("seller-status").classList.toggle("active",price<3705);
-   }catch{}
-  });
-  socket.addEventListener("close",()=>{setTimeout(connectGoldStream,retryDelay);retryDelay=Math.min(30000,retryDelay*2)});
-  socket.addEventListener("error",()=>{try{socket.close()}catch{}});
- }catch{setTimeout(connectGoldStream,retryDelay)}
-}
-connectGoldStream();
 })();
