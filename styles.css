@@ -184,3 +184,9 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 .whale-row strong.up,.whale-status.up{color:#9bd18a}
 .whale-row strong.down,.whale-status.down{color:#ef8c80}
 @media(max-width:650px){.whale-list{grid-template-columns:1fr}}
+
+/* Institutional activity uses the same solid green/red panels as the two price gates. */
+#whale-list.scenario-split{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#whale-list .scenario-card{min-height:190px}
+#whale-list .scenario-card p small{display:block;margin-top:8px;color:#d0c0ad;font:10px/1.5 'DM Mono',monospace}
+@media(max-width:650px){#whale-list.scenario-split{grid-template-columns:1fr}}
