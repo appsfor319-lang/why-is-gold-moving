@@ -5,7 +5,7 @@
 <title>Gold Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=nightdesk-12"></head>
+<link rel="stylesheet" href="styles.css?v=nightdesk-13"></head>
 <body>
 <main class="desk">
  <section class="section present" id="present">
@@ -44,13 +44,14 @@
   <div class="flow-panel">
    <div class="eyebrow">WHAT THE BIG PLAYERS ARE DOING</div>
    <p class="flow-note">Each group is shown separately. Green means reported buying pressure; red means reported selling pressure. If a source is delayed or does not publish trades, it will say so — no guessed whale activity.</p>
-   <div class="whale-list" id="whale-list">
-    <article class="whale-row"><b>COMEX GOLD FUTURES · MANAGED MONEY</b><strong>Checking CFTC report…</strong><small>Weekly positioning, not live orders.</small></article>
-    <article class="whale-row"><b>CHINESE BANKS & SHANGHAI GOLD MARKET</b><strong>Not reported</strong><small>We need a dated bank disclosure or Shanghai premium data.</small></article>
-    <article class="whale-row"><b>CENTRAL BANKS</b><strong>Not reported</strong><small>Official purchases and sales are published with a delay.</small></article>
-    <article class="whale-row"><b>GOLD ETFs & LARGE FUND INVESTORS</b><strong>Checking latest report…</strong><small>Fund flows, not individual live orders.</small></article>
-    <article class="whale-row"><b>BULLION BANKS & OTHER INSTITUTIONS</b><strong>Not reported</strong><small>No verified public live buy/sell tape available.</small></article>
-   </div>
+   <div class="whale-list scenario-split" id="whale-list">
+    <article class="scenario-card buyers"><div class="scenario-kicker">COMEX · MANAGED MONEY</div><div class="scenario-price">CHECKING CFTC</div><h3>WAITING FOR REPORT</h3><p>Weekly hedge-fund and CTA positioning, not live orders.</p></article>
+    <article class="scenario-card sellers"><div class="scenario-kicker">COMEX · SWAP DEALERS</div><div class="scenario-price">CHECKING CFTC</div><h3>WAITING FOR REPORT</h3><p>Dealer positioning, reported weekly.</p></article>
+    <article class="scenario-card buyers"><div class="scenario-kicker">CHINA · PBOC CENTRAL BANK</div><div class="scenario-price">CHECKING REPORT</div><h3>OFFICIAL GOLD RESERVES</h3><p>Published reserve changes, not live orders.</p></article>
+    <article class="scenario-card sellers"><div class="scenario-kicker">CHINA · GOLD ETF INVESTORS</div><div class="scenario-price">CHECKING REPORT</div><h3>FUND FLOWS</h3><p>Published subscriptions and redemptions.</p></article>
+    <article class="scenario-card buyers"><div class="scenario-kicker">GLOBAL GOLD ETFs</div><div class="scenario-price">CHECKING REPORT</div><h3>INSTITUTIONAL FLOWS</h3><p>World Gold Council holdings and flows.</p></article>
+    <article class="scenario-card sellers"><div class="scenario-kicker">BULLION BANKS / OTHER FUNDS</div><div class="scenario-price">NO PUBLIC TAPE</div><h3>NOT VERIFIED</h3><p>Named trades appear only when a credible source confirms them.</p></article>
+   </div>>
   </div>
   <div class="future-watch">
    <div class="eyebrow">WHAT COULD MOVE GOLD NEXT?</div>
@@ -59,5 +60,5 @@
  </section>
 </main>
 <footer class="site-footer"><span>GOLD DESK · SOURCE-CHECKED MARKET CONTEXT</span><span>Delayed positioning is labelled; unverified whale trades are never guessed.</span></footer>
-<script src="site.js?v=nightdesk-12"></script>
+<script src="site.js?v=nightdesk-13"></script>
 </body></html>
