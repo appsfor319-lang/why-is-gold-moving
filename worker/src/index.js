@@ -638,6 +638,8 @@ async function terminalData(env){
       ? {...cot.data,etf_flows:wgc.data||null,central_bank:market.gold?.central_bank||null,china:china.data||null}
       : wgc.data
         ? {etf_flows:wgc.data,central_bank:market.gold?.central_bank||null,china:china.data||null}
+        : china.data
+        ? {china:china.data,central_bank:market.gold?.central_bank||null}
         : market.gold?.central_bank
           ? {central_bank:market.gold.central_bank}
           : null,
