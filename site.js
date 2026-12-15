@@ -109,7 +109,7 @@ function renderHeadlines(news,research){
 }
 async function renderEvent(d){
  const events=Array.isArray(d.calendar)?d.calendar:[];
- const ppi=events.filter(x=>/producer price|\bPPI\b/i.test(x.event||"")).sort((a,b)=>Date.parse(a.datetime||0)-Date.parse(b.datetime||0))[0];
+ const ppi=events.filter(x=>/producer price|\bPPI\b/i.test(x.event||"")).sort((a,b)=>Math.abs(Date.parse(a.datetime||0)-Date.now())-Math.abs(Date.parse(b.datetime||0)-Date.now()))[0];
  const now=Date.now();
  const fmtVal=v=>v===null||v===undefined||v===""?"—":String(v);
  if(ppi){
@@ -162,7 +162,7 @@ async function refresh(){
   const responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store",signal:AbortSignal.timeout(25000)})));
   if(!responses[0].ok)throw Error("Market feed HTTP "+responses[0].status);
   const market=await responses[0].json(),research=responses[1].ok?await responses[1].json():null;
-  lastMarket=market;renderMarket(market.market||{});renderBrief(market);updateMood(market.market||{},market.briefing||{},research||{});await renderEvent(market);
+  lastMarket=market;renderMarket(market.market||{});renderBrief(market);updateMood(market.market||{},market.briefing||{},research||{});await renderEvent(market);renderHeadlines(market.news||[],research||{});
   if(research)renderOutlook(research);
 
   $("updated").textContent="UPDATED "+stamp(market.updated_at);
