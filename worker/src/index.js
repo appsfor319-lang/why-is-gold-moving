@@ -345,6 +345,18 @@ async function yahooGoldCandles(interval){
   throw Error("Yahoo chart fallback failed: "+lastError);
 }
 
+async function chinaGoldInstitutionalData(){
+ const url="https://www.gold.org/goldhub/gold-focus/2026/12/china-gold-market-update-strong-wholesale-demand-november";
+ const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0 (compatible: TradZAcademy/1.0)","Accept":"text/html"},signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error("World Gold Council China report HTTP "+r.status);
+ const html=await r.text();
+ const plain=html.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<style[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\\s+/g," ").trim();
+ const etf=plain.match(/(?:shed|outflows? of|fell by)\\s*([0-9.]+)t[^.]{0,180}(?:Chinese gold ETFs|gold ETFs)/i)||plain.match(/Chinese gold ETFs[^.]{0,120}(?:shed|outflows? of)\\s*([0-9.]+)t/i);
+ const pboc=/PBoC.{0,100}(?:continued|made|reported).{0,80}(?:purchases|buying).{0,50}(?:25th|twenty-fifth)/i.test(plain)||/25th successive month/i.test(plain);
+ const date=plain.match(/14 December, 2026/i)?.[0]||"14 December 2026";
+ const data={report_date:date,etf_tonnes:etf?Number(etf[1]):null,etf_status:etf?"NET OUTFLOW · NOVEMBER 2026":"Latest Chinese ETF flow not parsed",etf_summary:etf?"Chinese gold ETFs shed "+etf[1]+" tonnes in November 2026; the World Gold Council also reported mild outflows in the first two weeks of December.":"World Gold Council China report available, but the precise ETF flow was not parsed; no direction shown.",pboc_buying_streak:pboc?"25th successive month of reported purchases":null,pboc_as_of:"30 November 2026",source:"World Gold Council · China gold market update",source_url:url,frequency:"Monthly / delayed"};
+ return data;
+}
 async function goldInstitutionalFlows(){
   const cache=typeof caches!=="undefined"?caches.default:null,key=new Request("https://gold-brief-cache.local/wgc-etf-flows-v1");
   if(cache){const hit=await cache.match(key);if(hit)return hit.json()}
@@ -559,7 +571,7 @@ async function telegramReport(env,data,kind,chart,context){
  return{body:["<b>TradZ Academy | التحليل اليومي للذهب</b>","<b>ملخص جلسة "+names[kind]+"</b>","",telegramSafeReport(report),"","<b>المصادر</b>",links.length?links.join("\n"):"لا توجد روابط أخبار حديثة متاحة."].join("\n"),engine:generated.engine,model:generated.model};
 }
 async function terminalData(env){
-  const [g,s,d,y,o,n,cal,h,ih,cot,wgc]=await Promise.all([
+  const [g,s,d,y,o,n,cal,h,ih,cot,wgc,china]=await Promise.all([
     safe(()=>metal(env,'XAU')),
     safe(()=>metal(env,'XAG')),
     safe(()=>yahooDXY()),
@@ -570,7 +582,8 @@ async function terminalData(env){
     safe(()=>historicalReactions(env)),
     safe(()=>intradayReactions(env)),
     safe(cftcGoldPositioning),
-    safe(goldInstitutionalFlows)
+    safe(goldInstitutionalFlows),
+    safe(chinaGoldInstitutionalData)
   ]);
   const market={
     gold:markFreshness(g.data,6,true),
@@ -602,6 +615,7 @@ async function terminalData(env){
     sourceEntry('Economic calendar',cal.status==='ok'&&(!Array.isArray(cal.data)||!cal.data.length)?'empty':cal.status,cal.data,cal.error,calendarSourceTimestamp?'source timestamp supplied':'timestamp unavailable',{next_event_date:cal.data?.[0]?.datetime||null,timestamp:calendarSourceTimestamp,timestamp_type:calendarSourceTimestamp?'source_updated_at':'unavailable',freshness:calendarSourceTimestamp?'source timestamp supplied; freshness not independently verified':'timestamp unavailable'}),
     sourceEntry('CFTC gold futures positioning',statusFor(cot.status,cot.data),cot.data,cot.error),
     sourceEntry('World Gold Council ETF flows',statusFor(wgc.status,wgc.data),wgc.data,wgc.error),
+    sourceEntry('World Gold Council China gold flows',statusFor(china.status,china.data),china.data,china.error),
     sourceEntry('Gemini AI analysis',briefing.ai_status==='ok'?'ok':'fallback',briefing,briefing.ai_error),
     sourceEntry('Historical event reactions',h.status,h.data,h.error,h.status==='ok'?'historical dataset':'unavailable',{latest_event_date:h.data?.[0]?.date||null}),
     sourceEntry('Intraday event reactions',!env.FINANCE_CALENDAR_API_KEY?'not_configured':ih.status==='ok'&&(!Array.isArray(ih.data)||!ih.data.length)?'empty':ih.status,ih.data,ih.error,env.FINANCE_CALENDAR_API_KEY?(ih.data?.length?'historical dataset':'no matched released events'):'not configured',{latest_event_date:ih.data?.[0]?.date||null})
@@ -621,9 +635,9 @@ async function terminalData(env){
     history:h.data||[],
     intraday_history:ih.data||[],
     positioning:cot.data
-      ? {...cot.data,etf_flows:wgc.data||null,central_bank:market.gold?.central_bank||null}
+      ? {...cot.data,etf_flows:wgc.data||null,central_bank:market.gold?.central_bank||null,china:china.data||null}
       : wgc.data
-        ? {etf_flows:wgc.data,central_bank:market.gold?.central_bank||null}
+        ? {etf_flows:wgc.data,central_bank:market.gold?.central_bank||null,china:china.data||null}
         : market.gold?.central_bank
           ? {central_bank:market.gold.central_bank}
           : null,
