@@ -51,7 +51,7 @@ function renderBrief(d){
  const p=d.positioning||{},mm=p.managed_money||p.cftc||p,etf=p.etf_flows||{},cb=p.central_bank||{};
  const comex=p.comex||p.futures||{},china=p.china||p.shanghai||{},vault=p.comex_vaults||{};
  $("flow-comex").textContent=mm.managed_money_net==null?"Not reported":Number(mm.managed_money_net).toLocaleString("en-US")+" net contracts";
- $("flow-comex-meta").textContent=mm.report_date?"CFTC · "+mm.report_date+" · weekly":"CFTC managed-money positioning · weekly";
+ $("flow-comex-meta").textContent=mm.report_date?"CFTC · "+mm.report_date+" · weekly"+(mm.weekly_net_change==null?"":" · weekly change "+(mm.weekly_net_change>0?"+":"")+Number(mm.weekly_net_change).toLocaleString("en-US")):"CFTC managed-money positioning · weekly";
  $("flow-china").textContent=china.premium_usd==null?(china.premium==null?"Not reported":String(china.premium)):"$"+fmt(china.premium_usd);
  $("flow-china-meta").textContent=china.report_date||china.as_of||"Shanghai premium is a demand indicator, not a bank trade tape";
  $("flow-central").textContent=cb.net_purchases_tonnes==null?"Not reported":fmt(cb.net_purchases_tonnes,0)+" tonnes net";
@@ -87,6 +87,11 @@ function renderOutlook(d){
  $("professional-copy").innerHTML=sources;
  $("professional-sources").innerHTML="";
 }
+function renderHeadlines(news,research){
+ const rows=(news||[]).filter(x=>x.title&&x.url).slice(0,5);
+ const pro=(research.professional_views||[]).filter(x=>x.source&&x.url).slice(0,3);
+ $("headline-list").innerHTML=rows.map(x=>'<article class="headline-row"><div><b>'+esc(x.title)+'</b><small>'+esc(x.source||"Publisher")+' · '+esc(x.published_at?stamp(x.published_at):"date unavailable")+'</small></div><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">READ ↗</a></article>').join("")+(pro.length?'<div class="eyebrow pro-ledger-label">PROFESSIONAL ANALYSIS</div>'+pro.map(x=>'<article class="headline-row"><div><b>'+esc(x.source)+'</b><small>'+esc(x.view||"")+'</small></div><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></article>').join(""):"")||'<p class="no-outlook">No verified recent gold-related headlines available.</p>';
+}
 async function renderEvent(d){
  const alertUrl=API+"/api/latest-independent-alert";
  try{
@@ -110,7 +115,7 @@ async function refresh(){
   const responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store",signal:AbortSignal.timeout(25000)})));
   if(!responses[0].ok)throw Error("Market feed HTTP "+responses[0].status);
   const market=await responses[0].json(),research=responses[1].ok?await responses[1].json():null;
-  lastMarket=market;renderMarket(market.market||{});renderBrief(market);updateMood(market.market||{},market.briefing||{},research||{});await renderEvent(market);
+  lastMarket=market;renderMarket(market.market||{});renderBrief(market);updateMood(market.market||{},market.briefing||{},research||{});renderHeadlines(market.news||[],research||{});await renderEvent(market);
   if(research)renderOutlook(research);
   $("connection").textContent=market.status==="ok"?"LIVE DATA":"PARTIAL DATA";
   $("updated").textContent="UPDATED "+stamp(market.updated_at);
