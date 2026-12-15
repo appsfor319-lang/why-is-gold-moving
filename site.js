@@ -127,7 +127,7 @@ async function connectLivePrice(){
   priceSocket.addEventListener("error",()=>{try{priceSocket?.close()}catch{}});
  }catch(e){console.warn("Live price stream unavailable",e);clearTimeout(socketRetry);socketRetry=setTimeout(connectLivePrice,10000)}
 }
-function refresh(){
+async function refresh(){
  if(busy)return;busy=true;$("updated").textContent="CONNECTING TO LIVE DATA";
  try{
   const urls=[API+"/api/terminal?ts="+Date.now(),"./research/where-gold-going-latest.json?ts="+Date.now()];
