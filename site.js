@@ -86,7 +86,7 @@ async function refresh(){
   const responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store",signal:AbortSignal.timeout(25000)})));
   if(!responses[0].ok)throw Error("Market feed HTTP "+responses[0].status);
   const market=await responses[0].json(),research=responses[1].ok?await responses[1].json():null;
-  lastMarket=market;renderMarket(market.market||{});renderBrief(market);await renderEvent(market);
+  lastMarket=market;renderMarket(market.market||{});renderBrief(market);updateMood(market.market||{},market.briefing||{},research||{});await renderEvent(market);
   if(research)renderOutlook(research);
   $("connection").textContent=market.status==="ok"?"LIVE DATA":"PARTIAL DATA";
   $("updated").textContent="UPDATED "+stamp(market.updated_at);
