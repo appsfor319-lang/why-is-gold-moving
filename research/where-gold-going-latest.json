@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T07:30:00Z",
-  "review_timestamp": "2026-12-15T07:30:00Z",
+  "updated_at": "2026-12-15T05:20:00Z",
+  "review_timestamp": "2026-12-15T05:20:00Z",
   "snapshot_label": "Tuesday 15 Dec 2026 · Reuters spot $3,695.95 at 03:12 GMT; PPI decision point ahead",
   "price_reference": {
     "instrument": "XAU/USD OTC spot reference; not OANDA executable quote",
@@ -8,7 +8,7 @@
     "currency": "USD/oz",
     "quote_source": "Reuters",
     "quote_time_utc": "2026-12-15T03:12:00Z",
-    "current_quote_status": "Reuters snapshot, not a live broker quote; compare with the live market tape before use."
+    "current_quote_status": "Reuters spot reference at 03:12 GMT; about 2h old at review, not OANDA executable bid/ask."
   },
   "bias": "Short term: event-sensitive / mixed-to-defensive until US PPI and price acceptance resolve. Medium term: recovery potential if rate pressure eases. Long term: institutional forecasts remain constructive but widely conditional.",
   "confidence": "Qualitative only. No calibrated probability. Analyst targets are forecasts, not guaranteed destinations.",
@@ -130,7 +130,7 @@
       "published": "2026-12-15"
     }
   ],
-  "review_status": "Reviewed 15 Dec 2026 07:30 UTC / 08:30 Algeria. Reuters 15 Dec; UOB 1H 2027 outlook; ING 9 Dec; WGC 10 Dec. Forecasts are conditional and horizons differ.",
+  "review_status": "Reviewed 15 Dec 2026 05:20 UTC / 06:20 Algeria. Reuters 15 Dec; UOB 1H 2027 outlook; ING 9 Dec; WGC 10 Dec. Reuters spot timestamp 03:12 GMT; about 2h old at review. Forecasts are conditional and horizons differ.",
   "limitations": [
     "Reuters spot is a timestamped reference, not OANDA executable bid/ask.",
     "$3,800 and $3,550 are conditional scenarios from a named strategist, not verified chart levels.",
