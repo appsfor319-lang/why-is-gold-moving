@@ -10,7 +10,7 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
  page.on("console",m=>{if(m.type()==="error")evidence.console_errors.push(m.text())});
  page.on("requestfailed",r=>evidence.failed_requests.push({url:r.url(),error:r.failure()?.errorText}));
  page.on("response",r=>{if(r.status()>=400)evidence.bad_responses.push({status:r.status(),url:r.url()})});
- let response,versionReady=false;for(let i=0;i<30;i++){try{const probe=await fetch(base+"?deploy_check="+Date.now(),{cache:"no-store"});const body=probe.ok?await probe.text():"";if(probe.ok&&body.includes("site.js?v=nightdesk-21")&&body.includes('id="present"')&&body.includes('id="destination"')&&body.includes('id="scenarios"')){versionReady=true;break;}}catch{}await new Promise(r=>setTimeout(r,5000));}check("CDN serves the current nightdesk build",versionReady,versionReady?"New nightdesk-21 build marker found":"Expected new HTML not found after 150 seconds");if(!versionReady)throw Error("Pages CDN did not serve the expected build");for(let i=0;i<8;i++){try{response=await page.goto(base+"?audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});if(response?.ok())break;}catch{}await page.waitForTimeout(3000);}
+ let response,versionReady=false;for(let i=0;i<30;i++){try{const probe=await fetch(base+"?deploy_check="+Date.now(),{cache:"no-store"});const body=probe.ok?await probe.text():"";if(probe.ok&&body.includes("site.js?v=nightdesk-22")&&body.includes('id="present"')&&body.includes('id="destination"')&&body.includes('id="scenarios"')){versionReady=true;break;}}catch{}await new Promise(r=>setTimeout(r,5000));}check("CDN serves the current nightdesk build",versionReady,versionReady?"New nightdesk-22 build marker found":"Expected new HTML not found after 150 seconds");if(!versionReady)throw Error("Pages CDN did not serve the expected build");for(let i=0;i<8;i++){try{response=await page.goto(base+"?audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});if(response?.ok())break;}catch{}await page.waitForTimeout(3000);}
  check("Public GitHub Pages responds",!!response&&response.ok(),response?"HTTP "+response.status():"No response");
  await page.waitForTimeout(8000);
  const snap=await page.evaluate(async()=>{
@@ -27,7 +27,7 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
  check("Exactly three main windows appear before supporting data",JSON.stringify(snap.sections)===JSON.stringify(["present","destination","scenarios","macro"]),JSON.stringify(snap.sections));
  check("No inserted pictures or stock/AI images",snap.images===0,snap.images+" img elements");
  check("No chart or unrelated dashboard sections",snap.legacySelectorsAbsent,"No legacy chart/extra panel selectors");
- check("Live market renderer is loaded",snap.scripts.some(x=>x.includes("site.js?v=nightdesk-21")),snap.scripts.join(" | "));
+ check("Live market renderer is loaded",snap.scripts.some(x=>x.includes("site.js?v=nightdesk-22")),snap.scripts.join(" | "));
  check("Research snapshot is published",snap.research.status===200&&snap.research.data?.professional_views?.length>=3,String(snap.research.status)+" · "+(snap.research.data?.professional_views?.length||0)+" analyst views");
  check("Daily research radar is published",snap.radar.status===200&&Array.isArray(snap.radar.data?.items),String(snap.radar.status));
  check("Two conditional price gates are present",snap.ids["buyer-status"]&&snap.ids["seller-status"],snap.ids["buyer-status"]+" / "+snap.ids["seller-status"]);
