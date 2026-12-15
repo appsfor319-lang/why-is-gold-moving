@@ -53,15 +53,25 @@ function renderBrief(d){
  $("source-health").innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
 }
 function renderOutlook(d){
- $("destination-bias").textContent=d.bias||"CONDITIONAL";
- $("destination-bottomline").textContent=d.bottom_line||"No current source-checked outlook is available.";
- const p=d.price_reference||{};
- $("destination-reference").textContent="Gold reference: "+(p.spot==null?"—":"$"+fmt(p.spot))+" · "+(p.quote_source||"source unavailable");
+ const short=d.horizon_outlook?.short_swing||d.horizon_outlook?.intraday||{};
+ const paths=d.paths||[];
+ const views=(d.professional_views||[]).filter(x=>/short term|event|intraday|1.?5 sessions/i.test((x.horizon||"")+" "+(x.source_type||"")));
+ const bias=String(short.bias||d.bias||"").toLowerCase();
+ const bullish=/bull|upside|recovery/.test(bias),bearish=/bear|downside/.test(bias);
+ const el=$("destination-bias");el.textContent=short.bias||"SHORT-TERM: WAIT FOR CONFIRMATION";
+ el.classList.remove("up","down","flat");el.classList.add(bullish?"up":bearish?"down":"flat");
+ const price=d.price_reference||{};
+ $("destination-reference").textContent="Gold reference: "+(price.spot==null?"—":"$"+fmt(price.spot))+" · "+(price.quote_source||"source unavailable");
  $("research-date").textContent="Reviewed: "+stamp(d.updated_at);
- const pros=d.professional_views||[];
- const summaries=pros.map(x=>x.source+": "+x.view).filter(Boolean);
- $("professional-copy").textContent=summaries.length?summaries.join("  "):"No dated professional views available. The site will not invent a consensus.";
- $("professional-sources").innerHTML=pros.map(x=>'<a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener noreferrer">'+esc(x.source||"Original research")+" · "+esc(x.published||"date unavailable")+' ↗</a>').join("");
+ const selected=paths.filter(x=>/bull|bear/i.test(x.name||""));
+ const pathHtml=selected.map(x=>{
+  const up=/bull/i.test(x.name||"");
+  return '<article class="short-path '+(up?"path-up":"path-down")+'"><div class="path-title">'+(up?"UPSIDE":"DOWNSIDE")+'</div><strong class="path-target">'+esc(x.target||"Target not stated")+'</strong><p>'+esc(x.reason||"No verified reason supplied.")+'</p><small>Trigger: '+esc(x.trigger||"Wait for confirmation.")+'</small></article>';
+ }).join("");
+ $("destination-bottomline").innerHTML='<div class="short-term-label">SHORT-TERM · NEXT 1–5 SESSIONS</div><div class="short-term-summary">'+esc(short.bias||"No verified short-term direction yet.")+'</div><div class="short-paths">'+(pathHtml||'<p class="no-outlook">No verified short-term price target is available yet. Waiting for a dated professional source.</p>')+'</div>';
+ const sources=views.length?views.map(x=>'<div class="pro-line"><b>'+esc(x.source)+'</b><span>'+esc((x.view||"").replace(/^.*?(?:conditional scenarios?:?\s*)/i,"").slice(0,220))+'</span><a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div>').join(""):'<p class="no-outlook">No dated professional short-term call is currently verified.</p>';
+ $("professional-copy").innerHTML=sources;
+ $("professional-sources").innerHTML="";
 }
 async function renderEvent(d){
  const alertUrl=API+"/api/latest-independent-alert";
