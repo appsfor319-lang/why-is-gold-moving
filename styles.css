@@ -203,3 +203,18 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 #present .briefing-main h2{color:#f2e7d9}
 #present .briefing-main>p{color:#d7cbbf;max-width:850px}
 #present .briefing-main .fineprint{color:#9d8f83}
+
+/* Institutional panels use the same unmistakable full-panel direction colours as the decision gates. */
+#whale-list .scenario-card.buyers{background:#245b35!important;border:0!important;color:#fff!important}
+#whale-list .scenario-card.sellers{background:#922f2b!important;border:0!important;color:#fff!important}
+#whale-list .scenario-card.buyers .scenario-kicker,
+#whale-list .scenario-card.sellers .scenario-kicker{color:#fff!important}
+#whale-list .scenario-card.buyers .scenario-price,
+#whale-list .scenario-card.sellers .scenario-price{color:#fff!important}
+#whale-list .scenario-card.buyers h3,
+#whale-list .scenario-card.sellers h3,
+#whale-list .scenario-card.buyers p,
+#whale-list .scenario-card.sellers p{color:#fff!important}
+#whale-list .scenario-card.buyers small,
+#whale-list .scenario-card.sellers small{color:#f3e9e6!important}
+#whale-list .scenario-card{min-height:0}
