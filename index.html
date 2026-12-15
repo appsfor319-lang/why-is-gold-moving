@@ -1,59 +1,45 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090707">
-<title>Why Is Gold Moving?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#090606"><meta name="description" content="Evidence-led gold market intelligence: live macro drivers, professional forecasts, positioning and conditional XAUUSD scenarios.">
+<title>Why Is Gold Moving? — Gold Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=bloodbound-3">
-</head>
+<link rel="stylesheet" href="styles.css?v=nightdesk-4"></head>
 <body>
-<header class="topbar">
- <a class="brand" href="./"><span class="brand-mark">Au</span><span>WHY IS GOLD MOVING?</span></a>
- <div class="top-actions"><span id="connection" class="connection">CONNECTING</span><span id="clock" class="clock">--:-- ALG</span><button id="refresh" class="button">Refresh</button></div>
-</header>
+<header class="topbar"><a class="brand" href="./"><span class="brand-symbol">Au</span><span>WHY IS GOLD MOVING?</span></a><div class="top-actions"><span id="connection" class="connection">CONNECTING</span><span id="clock" class="clock">--:-- ALG</span><button id="refresh" class="button">REFRESH</button></div></header>
 <main>
- <div class="masthead"><div class="masthead-kicker">GOLD INTELLIGENCE · MARKET STRUCTURE</div><div class="masthead-title">THE GOLD <span>CHRONICLE</span></div><div class="masthead-sub">THREE READS. ONE MARKET. NO NOISE.</div></div>
- <section class="panel why-panel" aria-labelledby="why-title">
-  <div class="panel-index">01 <i></i> THE PRESENT</div>
-  <div class="panel-layout">
-   <div class="panel-copy">
-    <p class="eyebrow">LIVE MARKET BRIEFING</p><h1 id="why-title">WHY IS GOLD<br> MOVING?</h1>
-    <div class="gold-quote"><strong id="gold-price">—</strong><span id="gold-change">Waiting for live quote</span></div>
-    <h2 id="story-headline">Reading the market…</h2>
-    <p id="story-copy" class="story-copy">The explanation will appear when the live market feed responds.</p>
-    <div id="driver-list" class="driver-list"></div>
-    <div class="updated-line"><span id="story-time">Awaiting first update</span><span id="quote-time"></span></div>
-   </div>
-   <div class="panel-art" aria-hidden="true"><div class="vault-ring"></div><div class="gold-bars"><i></i><i></i><i></i></div><div class="art-caption">AURUM<br><small>THE PRICE OF EVERYTHING</small></div></div>
+ <div class="masthead"><div class="masthead-kicker">THE INDEPENDENT GOLD DESK <i></i> XAU / USD</div><div class="masthead-title">WHY IS GOLD <span>MOVING?</span></div><div class="masthead-sub">LIVE MARKET EVIDENCE · INSTITUTIONAL OUTLOOK · CONDITIONAL PRICE PATHS</div></div>
+ <section class="section present" id="present"><div class="section-head"><div><div class="section-index">01 <i></i> THE PRESENT</div><h1>WHY IS GOLD MOVING?</h1><p class="section-deck">What is moving bullion now — and which inputs actually confirm it.</p></div><div class="live-stamp"><span class="pulse"></span><span id="updated">WAITING FOR LIVE DATA</span></div></div>
+  <div class="hero-quote"><div><span class="label">XAU / USD SPOT REFERENCE</span><strong id="gold-price">—</strong><span id="gold-change" class="change">—</span></div><div class="quote-meta"><span id="gold-source">Source pending</span><span id="gold-time">Timestamp pending</span></div></div>
+  <div class="tape" id="market-tape">
+   <article class="tape-item gold-tape"><span>GOLD · XAU/USD</span><b id="tape-gold">—</b><small id="tape-gold-change">—</small></article>
+   <article class="tape-item"><span>US DOLLAR · DXY</span><b id="tape-dxy">—</b><small id="tape-dxy-change">—</small></article>
+   <article class="tape-item"><span>US 10Y YIELD</span><b id="tape-yield">—</b><small id="tape-yield-change">—</small></article>
+   <article class="tape-item"><span>SILVER · XAG/USD</span><b id="tape-silver">—</b><small id="tape-silver-change">—</small></article>
+   <article class="tape-item"><span>WTI CRUDE</span><b id="tape-oil">—</b><small id="tape-oil-change">—</small></article>
   </div>
-  <svg class="rough-rule" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C80 15 118 24 190 17 S310 20 380 14 S510 23 600 14 S730 20 820 12 S960 19 1040 10 S1140 17 1200 8"/></svg>
+  <div class="briefing-grid"><article class="briefing-main"><div class="eyebrow">THE MARKET READ</div><h2 id="story-headline">Waiting for the market briefing…</h2><p id="story-copy">Live cross-market data and fresh reporting will be checked before a driver is assigned.</p><div id="driver-list" class="driver-list"></div><div class="fineprint" id="briefing-meta">No conclusion until source timestamps and market reaction are checked.</div></article>
+   <aside class="news-rail"><div class="rail-heading">THE GOLD NEWSWIRE <span>LIVE</span></div><div id="news-list" class="news-list"><p class="muted">Loading publisher headlines…</p></div><div class="rail-footer">Publisher links · timestamps retained · headlines are not proof of causation</div></aside>
+  </div>
+  <div class="data-ledger"><div class="ledger-head">DATA & POSITIONING LEDGER <span>THE USEFUL MACRO INPUTS</span></div><div class="ledger-grid">
+   <div><b>CFTC · COMEX</b><strong id="cftc-net">—</strong><small id="cftc-meta">Managed Money net position · weekly lag</small></div>
+   <div><b>GOLD ETF FLOWS</b><strong id="etf-flows">—</strong><small id="etf-meta">World Gold Council · monthly</small></div>
+   <div><b>CENTRAL BANKS</b><strong id="cb-data">—</strong><small id="cb-meta">Official-sector reserve data · periodic</small></div>
+   <div><b>ECONOMIC CALENDAR</b><strong id="next-event">—</strong><small id="event-meta">Next relevant event</small></div>
+  </div><div id="source-health" class="source-health"></div></div>
  </section>
- <section class="panel destination-panel" aria-labelledby="destination-title">
-  <div class="panel-index">02 <i></i> THE DESTINATION</div>
-  <div class="destination-head"><div><p class="eyebrow">LONG-TERM OUTLOOK · PROFESSIONAL EVIDENCE</p><h2 id="destination-title">WHERE IS GOLD GOING?</h2><p class="destination-intro">The next meaningful price zones — and the evidence that could pull price toward them.</p></div><div class="bias-stamp" id="destination-bias">RESEARCH LOADING</div></div>
-  <div id="destination-bottomline" class="destination-bottomline">Loading the latest source-checked outlook…</div>
-  <div class="destination-grid">
-   <article class="destination-feature"><span class="mini-label">LATEST RESEARCH REFERENCE</span><strong id="destination-reference">—</strong><small id="destination-updated">Checking timestamp…</small></article>
-   <article class="destination-feature"><span class="mini-label">MAJOR VERIFIED LEVEL</span><strong id="destination-major-level">—</strong><small id="destination-major-reason">Only levels supported by dated sources are shown.</small></article>
-  </div>
-  <div class="path-grid">
-   <article class="path-card bull"><div class="path-kicker">01 / BULLISH PATH</div><h3 id="bull-title">If buyers regain control</h3><strong id="bull-target">No verified upside target</strong><p id="bull-reason">A target will appear only when professional research or confirmed higher-timeframe structure supports it.</p><div id="bull-confirmation" class="path-confirmation"></div></article>
-   <article class="path-card bear"><div class="path-kicker">02 / BEARISH PATH</div><h3 id="bear-title">If sellers keep control</h3><strong id="bear-target">No verified downside target</strong><p id="bear-reason">A target will appear only when professional research or confirmed higher-timeframe structure supports it.</p><div id="bear-confirmation" class="path-confirmation"></div></article>
-  </div>
-  <div class="evidence-heading">WHY THESE LEVELS MATTER <span>PRO SOURCES · STRUCTURE · CONFIRMATION</span></div>
-  <div id="professional-views" class="professional-views"><p class="muted">Waiting for dated professional research…</p></div>
-  <div id="structure-note" class="structure-note">FVGs and order blocks are shown only when the research supplies a dated price zone and timeframe. No technical level is invented.</div>
+ <section class="section destination" id="destination"><div class="section-head"><div><div class="section-index">02 <i></i> THE DESTINATION</div><h2>WHERE IS GOLD GOING?</h2><p class="section-deck">Where price may need to travel next — and the professional evidence behind each path.</p></div><div class="bias-stamp" id="destination-bias">RESEARCH LOADING</div></div>
+  <div class="thesis" id="destination-bottomline">Loading source-checked outlook…</div>
+  <div class="forecast-band"><article><span class="label">CURRENT REFERENCE</span><strong id="destination-reference">—</strong><small id="destination-updated">—</small></article><article><span class="label">NEAREST MAJOR STRUCTURAL ZONE</span><strong id="destination-major-level">—</strong><small id="destination-major-reason">—</small></article><article><span class="label">RESEARCH REVIEWED</span><strong id="research-date">—</strong><small id="research-quality">—</small></article></div>
+  <div class="path-grid"><article class="path-card bull"><div class="path-kicker">IF THE BULLS REGAIN CONTROL</div><h3 id="bull-title">Bullish path</h3><strong id="bull-target">—</strong><p id="bull-reason">—</p><div id="bull-confirmation" class="path-confirmation"></div></article><article class="path-card bear"><div class="path-kicker">IF THE BEARS KEEP CONTROL</div><h3 id="bear-title">Bearish path</h3><strong id="bear-target">—</strong><p id="bear-reason">—</p><div id="bear-confirmation" class="path-confirmation"></div></article></div>
+  <div class="subhead">WHAT PROFESSIONALS ARE SAYING <span>DATED VIEWS · ORIGINAL SOURCES · DIFFERENT HORIZONS</span></div><div id="professional-views" class="professional-views"><p class="muted">Loading analyst research…</p></div>
+  <div class="subhead">TECHNICAL DESTINATIONS <span>ONLY PUBLISHED OR VERIFIED ZONES</span></div><div id="structure-list" class="structure-list"><p class="muted">No structure loaded.</p></div>
+  <div class="subhead">DAILY RESEARCH RADAR <span>AUTOMATIC PUBLISHER FEED MONITOR</span></div><div id="radar-list" class="radar-list"><p class="muted">Loading daily research radar…</p></div>
   <div class="source-footer"><span id="research-stamp">SOURCE REVIEW PENDING</span><div id="research-sources"></div></div>
-  <svg class="rough-rule" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C90 12 140 25 220 15 S360 20 450 12 S600 22 690 13 S830 20 920 11 S1080 21 1200 9"/></svg>
  </section>
- <section class="scenario-split" aria-label="Gold price decision scenarios">
-  <article class="scenario-card buyers"><div class="panel-index">03A <i></i> THE ADVANCE</div><p class="eyebrow">BULLISH DECISION</p><h2>IF BUYERS SURPASS</h2><div class="scenario-price">$3,710</div><h3>THE PATH TURNS UP</h3><p>Buyers must break above $3,710 and hold the level. A clean break puts the bullish scenario in control.</p><div class="scenario-status" id="buyer-status">WAITING FOR PRICE CONFIRMATION</div></article>
-  <article class="scenario-card sellers"><div class="panel-index">03B <i></i> THE DECLINE</div><p class="eyebrow">BEARISH DECISION</p><h2>IF SELLERS BREAK</h2><div class="scenario-price">$3,705</div><h3>THE PATH TURNS DOWN</h3><p>Sellers must push below $3,705 and hold beneath it. A clean break puts the bearish scenario in control.</p><div class="scenario-status" id="seller-status">WAITING FOR PRICE CONFIRMATION</div></article>
+ <section class="scenario-section" id="scenarios"><div class="section-head"><div><div class="section-index">03 <i></i> THE DECISION</div><h2>THE TWO PRICE GATES</h2><p class="section-deck">Two levels. Two opposite outcomes. A touch is not a breakout.</p></div><div class="gate-note">CONDITIONAL · WAIT FOR ACCEPTANCE</div></div>
+  <div class="scenario-split"><article class="scenario-card buyers"><div class="scenario-kicker">03A / THE ADVANCE</div><div class="scenario-word">BUYERS</div><div class="scenario-condition">IF BUYERS SURPASS</div><div class="scenario-price">$3,710</div><h3>THE PATH TURNS UP</h3><p>Buyers must break above $3,710 and hold above it. A wick or brief spike alone does not confirm the move.</p><div class="scenario-status" id="buyer-status">WAITING FOR PRICE CONFIRMATION</div></article><article class="scenario-card sellers"><div class="scenario-kicker">03B / THE DECLINE</div><div class="scenario-word">SELLERS</div><div class="scenario-condition">IF SELLERS BREAK</div><div class="scenario-price">$3,705</div><h3>THE PATH TURNS DOWN</h3><p>Sellers must break below $3,705 and hold beneath it. A wick or brief spike alone does not confirm the move.</p><div class="scenario-status" id="seller-status">WAITING FOR PRICE CONFIRMATION</div></article></div>
  </section>
- <footer class="site-footer"><span>WHY IS GOLD MOVING?</span><span>SCENARIOS ARE CONDITIONAL · NOT GUARANTEES</span><span>© 2026</span></footer>
-</main>
-<script src="site.js?v=bloodbound-3"></script>
-</body></html>
+ <footer class="site-footer"><span>WHY IS GOLD MOVING?</span><span>NO FABRICATED TARGETS · NO GUARANTEED FORECASTS</span><span>© 2026</span></footer>
+</main><script src="site.js?v=nightdesk-4"></script></body></html>
