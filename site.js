@@ -54,7 +54,7 @@ function renderBrief(d){
   ["BULLION BANKS · OTHER INSTITUTIONS","NO PUBLIC LIVE TRADE TAPE"]
  ];
  $("whale-list").innerHTML=unavailable.map((x,i)=>'<article class="scenario-card '+(i%2===0?"buyers":"sellers")+'"><div class="scenario-kicker">'+esc(x[0])+'</div><div class="scenario-price">'+esc(x[1])+'</div></article>').join("");
- $("source-health").innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
+ const health=$("source-health");if(health)health.innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
 }
 function renderOutlook(d){
  const short=d.horizon_outlook?.short_swing||d.horizon_outlook?.intraday||{};
