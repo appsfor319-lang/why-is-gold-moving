@@ -118,3 +118,22 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 .destination .pro-line a{font:9px 'DM Mono';color:#e2bd6b;text-decoration:none;white-space:nowrap}
 .destination .no-outlook{font:13px/1.7 Inter,Arial,sans-serif;color:#d5c6b9}
 @media(max-width:650px){.destination .short-paths{grid-template-columns:1fr}.destination .pro-line{grid-template-columns:1fr;gap:4px}.destination .path-target{font-size:34px}}
+
+/* Daily move indicator + focused macro/large-player panels. */
+#moving-word.up{color:#94ce83;text-shadow:0 0 20px #69bd6755}
+#moving-word.down{color:#ef8175;text-shadow:0 0 20px #e65c5555}
+#moving-word.flat{color:#d9b96d}
+.day-direction{display:inline-block;margin-left:10px;padding:4px 8px;border:1px solid #70582d;color:#e1c47e;font:9px 'DM Mono';letter-spacing:.1em;vertical-align:middle}
+.day-direction.up{color:#a6d995;border-color:#4c7545;background:#142116}
+.day-direction.down{color:#f09286;border-color:#803b34;background:#29100e}
+.day-direction.flat{color:#e1c47e;border-color:#70582d;background:#20190d}
+.macro-section .section-head h2{font-size:clamp(28px,4vw,42px)}
+.flow-panel{margin-top:14px;padding:15px 0 12px;border-top:1px solid #5a2a24;border-bottom:1px solid #5a2a24}
+.flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.flow-card{min-width:0;padding:13px 14px;border:1px solid #56302a;background:linear-gradient(130deg,#170c0a,#0d0808)}
+.flow-card span{display:block;color:#bda68e;font:9px 'DM Mono';letter-spacing:.1em}
+.flow-card b{display:block;margin:8px 0 4px;color:#e9d9c8;font:700 clamp(18px,2.2vw,25px)/1.1 'Barlow Condensed';overflow-wrap:anywhere}
+.flow-card small{display:block;color:#a18f80;font:9px/1.55 'DM Mono'}
+.flow-note{font:10px/1.65 Inter,Arial,sans-serif;color:#a99788;margin:10px 0 0}
+@media(max-width:720px){.flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.day-direction{margin:7px 0 0}}
