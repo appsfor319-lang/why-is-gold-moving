@@ -172,3 +172,15 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 .future-row span{font:9px 'DM Mono';color:#d6b878;text-align:right}
 .future-row small{grid-column:1/-1;font:10px Inter,Arial,sans-serif;color:#a99788}
 @media(max-width:650px){.whale-list{grid-template-columns:1fr}.future-row{grid-template-columns:1fr}.future-row span{text-align:left}}
+
+/* Nightdesk v7 — plain WHY explanation; clean news and distinct institution cards. */
+.briefing-main{background:transparent!important;border:0!important;padding:2px 0!important;box-shadow:none!important}
+.briefing-main .eyebrow,.briefing-main .fineprint,.briefing-main .driver-list{display:none!important}
+.briefing-main h2{font:700 clamp(25px,3vw,34px)/1.18 Inter,Arial,sans-serif!important;color:#eee3d8!important;margin:0 0 8px!important}
+.briefing-main>p{font:400 16px/1.9 Inter,Arial,sans-serif!important;color:#e4d9cf!important;max-width:84ch!important;margin:0!important}
+.event-readout{background:transparent!important;border-left:0!important;border-right:0!important;box-shadow:none!important}
+.whale-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.whale-row{background:linear-gradient(130deg,#17100b,#0c0908);border:1px solid #59452f}
+.whale-row strong.up,.whale-status.up{color:#9bd18a}
+.whale-row strong.down,.whale-status.down{color:#ef8c80}
+@media(max-width:650px){.whale-list{grid-template-columns:1fr}}
