@@ -231,3 +231,24 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 #whale-list .scenario-price{font-size:clamp(28px,5vw,42px)!important;line-height:1.05!important}
 #whale-list .scenario-card h3{font-size:clamp(18px,3vw,24px)!important}
 #whale-list .scenario-card p{display:none!important}
+
+/* Remove ornamental micro-copy; retain the actual prices, explanations and decisions. */
+.section-index,.section-deck,.live-stamp,.label,.quote-meta,.eyebrow,.fineprint,
+.bias-stamp,.outlook-meta,.short-term-label,.gate-note,.future-watch>.eyebrow,
+.event-readout>.eyebrow{display:none!important}
+#present{background:transparent!important;border:0!important;box-shadow:none!important;padding:18px 0!important}
+#present:after{display:none!important}
+#present .section-head{margin-bottom:8px}
+#present .hero-quote{background:transparent!important;border:0!important;padding:8px 0!important;margin:0 0 14px!important;justify-content:flex-start}
+#present .hero-quote>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+#gold-price{font-size:clamp(48px,9vw,76px)!important}
+#present .briefing-main{background:transparent!important;border:0!important;padding:8px 0!important}
+#present .briefing-main h2{font-size:clamp(27px,5vw,38px)!important}
+#present .briefing-main>p{font-size:clamp(16px,2vw,19px)!important;max-width:850px}
+#destination .section-head{margin-bottom:8px}
+#destination .thesis{font-size:clamp(16px,2vw,19px)!important}
+#destination .short-term-summary{font-size:clamp(26px,4vw,38px)!important}
+#whale-list .scenario-kicker{font:700 15px/1.35 Inter,Arial,sans-serif!important;letter-spacing:0!important;color:#fff!important}
+#whale-list .scenario-card{min-height:170px}
+#whale-list .scenario-price{font-size:clamp(28px,5vw,42px)!important}
+#whale-list .scenario-card h3{font-size:clamp(18px,3vw,24px)!important}
