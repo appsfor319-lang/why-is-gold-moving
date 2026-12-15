@@ -1,56 +1,47 @@
 const { chromium, devices } = require("playwright");
 const fs=require("node:fs"),path=require("node:path");
 const base=process.env.SITE_URL||"https://appsfor319-lang.github.io/why-is-gold-moving/";
+const api="https://why-is-gold-movingm.appsfor319.workers.dev/api/terminal";
 const out=path.resolve("audit-output");fs.mkdirSync(out,{recursive:true});
 const evidence={url:base,started_at:new Date().toISOString(),checks:[],page_errors:[],console_errors:[],failed_requests:[],bad_responses:[]};
-function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:detail||null});console.log((pass?"PASS ":"FAIL ")+name+(detail?" — "+detail:""));}
+function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:detail||null});console.log((pass?"PASS ":"FAIL ")+name+(detail?" — "+detail:""))}
 (async()=>{const browser=await chromium.launch({headless:true});try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
  page.on("pageerror",e=>evidence.page_errors.push(String(e.stack||e)));
  page.on("console",m=>{if(m.type()==="error")evidence.console_errors.push(m.text())});
  page.on("requestfailed",r=>evidence.failed_requests.push({url:r.url(),error:r.failure()?.errorText}));
  page.on("response",r=>{if(r.status()>=400)evidence.bad_responses.push({status:r.status(),url:r.url()})});
- let response,versionReady=false;for(let i=0;i<30;i++){try{const probe=await fetch(base+"?deploy_check="+Date.now(),{cache:"no-store"});const body=probe.ok?await probe.text():"";if(probe.ok&&body.includes("site.js?v=nightdesk-22")&&body.includes('id="present"')&&body.includes('id="destination"')&&body.includes('id="scenarios"')){versionReady=true;break;}}catch{}await new Promise(r=>setTimeout(r,5000));}check("CDN serves the current nightdesk build",versionReady,versionReady?"New nightdesk-22 build marker found":"Expected new HTML not found after 150 seconds");if(!versionReady)throw Error("Pages CDN did not serve the expected build");for(let i=0;i<8;i++){try{response=await page.goto(base+"?audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});if(response?.ok())break;}catch{}await page.waitForTimeout(3000);}
+ let response,html="",ready=false;
+ for(let i=0;i<30;i++){try{response=await page.goto(base+"?audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});if(response?.ok()){html=await page.content();if(html.includes("site.js?v=nightdesk-23")&&html.includes('id="headline-list"')){ready=true;break}}}catch{}await page.waitForTimeout(5000)}
+ check("CDN serves nightdesk-23 and News Area markup",ready,ready?"Current HTML and headline-list found":"Expected build not found after 150 seconds");
+ if(!ready)throw Error("Current Pages build or News Area markup not available");
  check("Public GitHub Pages responds",!!response&&response.ok(),response?"HTTP "+response.status():"No response");
- await page.waitForTimeout(8000);
+ await page.waitForTimeout(10000);
  const snap=await page.evaluate(async()=>{
-  const ids=["connection","gold-price","story-headline","story-copy","destination-bias","destination-bottomline","bull-target","bear-target","buyer-status","seller-status","professional-views","news-list","market-tape","source-health","radar-list"];
+  const ids=["updated","gold-price","event-headline","event-numbers","event-explanation","event-source","headline-list","upcoming-events","whale-list"];
   const txt=id=>document.getElementById(id)?.innerText?.trim()||"";
-  const get=async u=>{try{const r=await fetch(u+"?audit="+Date.now(),{cache:"no-store"});return{status:r.status,data:r.ok?await r.json():null}}catch(e){return{status:String(e)}}};
-  const [research,radar,terminal]=await Promise.all([get("./research/where-gold-going-latest.json"),get("./research/daily-research-radar.json"),get("https://why-is-gold-movingm.appsfor319.workers.dev/api/terminal")]);
-  const priceBox=document.querySelector("#present .hero-quote"),briefBox=document.querySelector("#present .briefing-main");
-  const priceStyle=priceBox?getComputedStyle(priceBox):null,briefStyle=briefBox?getComputedStyle(briefBox):null;
-  const whaleCards=[...document.querySelectorAll("#whale-list .scenario-card")].map(el=>({className:el.className,background:getComputedStyle(el).backgroundColor,text:el.innerText}));
-  return{whaleCards,priceBox:{background:priceStyle?.backgroundColor,border:priceStyle?.borderTopWidth},briefBox:{background:briefStyle?.backgroundColor,border:briefStyle?.borderTopWidth},terminal,title:document.title,h1:document.querySelector("h1")?.innerText||"",scripts:[...document.scripts].map(x=>x.src),images:document.images.length,marketTapeCount:document.querySelectorAll("#market-tape .tape-item").length,legacySelectorsAbsent:!document.querySelector("#xau-chart, #chart, #news-panel, #academy, #calendar-panel"),ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),sections:[...document.querySelectorAll("main section")].map(x=>x.id),research,radar,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
+  const r=await fetch("https://why-is-gold-movingm.appsfor319.workers.dev/api/terminal?audit="+Date.now(),{cache:"no-store"});
+  const terminal=r.ok?await r.json():null;
+  const headlineRows=[...document.querySelectorAll("#headline-list .headline-row")].map(x=>({text:x.innerText,href:x.querySelector("a")?.href}));
+  return{title:document.title,ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),headlineRows,terminalStatus:r.status,terminal,sections:[...document.querySelectorAll("main section")].map(x=>x.id),scripts:[...document.scripts].map(x=>x.src),images:document.images.length,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
  });
- evidence.snapshot=snap;
- check("Exactly three main windows appear before supporting data",JSON.stringify(snap.sections)===JSON.stringify(["present","destination","scenarios","macro"]),JSON.stringify(snap.sections));
- check("No inserted pictures or stock/AI images",snap.images===0,snap.images+" img elements");
- check("No chart or unrelated dashboard sections",snap.legacySelectorsAbsent,"No legacy chart/extra panel selectors");
- check("Live market renderer is loaded",snap.scripts.some(x=>x.includes("site.js?v=nightdesk-22")),snap.scripts.join(" | "));
- check("Research snapshot is published",snap.research.status===200&&snap.research.data?.professional_views?.length>=3,String(snap.research.status)+" · "+(snap.research.data?.professional_views?.length||0)+" analyst views");
- check("Daily research radar is published",snap.radar.status===200&&Array.isArray(snap.radar.data?.items),String(snap.radar.status));
- check("Two conditional price gates are present",snap.ids["buyer-status"]&&snap.ids["seller-status"],snap.ids["buyer-status"]+" / "+snap.ids["seller-status"]);
- check("Macro data tape is rendered",snap.marketTapeCount===4,snap.marketTapeCount+" cross-market inputs");
- const transparent=v=>!v||v==="transparent"||v==="rgba(0, 0, 0, 0)";
- check("Gold price and explanation have no black boxes",transparent(snap.priceBox?.background)&&transparent(snap.briefBox?.background)&&snap.priceBox?.border==="0px"&&snap.briefBox?.border==="0px",JSON.stringify({price:snap.priceBox,explanation:snap.briefBox}));
- check("Live worker API returns fresh market data",snap.terminal.status===200&&snap.terminal.data?.market?.gold?.value>0&&Date.now()-Date.parse(snap.terminal.data.updated_at)<10*60*1000,"HTTP "+snap.terminal.status+" · gold "+(snap.terminal.data?.market?.gold?.value||"missing")+" · updated "+(snap.terminal.data?.updated_at||"missing"));
- const p=snap.terminal.data?.positioning||{};
- check("Institutional positioning payload is present",!!(p.groups||p.china||p.etf_flows),"CFTC groups / China PBoC+ETF / global ETF flows");
- check("CFTC managed-money and swap-dealer groups are present",!!(p.groups?.managed_money&&p.groups?.swap_dealers),"Groups: "+Object.keys(p.groups||{}).join(", "));
- check("China PBoC / ETF source report is present",!!(p.china?.report_date&&p.china?.source_url),"China report: "+(p.china?.report_date||"missing"));
- check("Global gold ETF flow report is present",!!(p.etf_flows?.source_url&&(p.etf_flows?.report||p.etf_flows?.summary)),"Global ETF report: "+(p.etf_flows?.report||"missing"));
- check("Six institutional panels render from live data",snap.whaleCards.length===6,snap.whaleCards.map(x=>x.text.split("\\n")[0]).join(" | "));
- const directionalCards=snap.whaleCards.filter(x=>x.className.includes("buyers")||x.className.includes("sellers"));
- const colorsCorrect=directionalCards.every(x=>x.className.includes("buyers")?x.background==="rgb(36, 91, 53)":x.background==="rgb(146, 47, 43)");
- check("Institutional buy/sell panels have solid green/red backgrounds",directionalCards.length>=4&&colorsCorrect,directionalCards.map(x=>x.className.split(" ").at(-1)+":"+x.background).join(" | "));
- check("Worker source health is returned",Array.isArray(snap.terminal.data?.sources)&&snap.terminal.data.sources.length>=8,(snap.terminal.data?.sources||[]).length+" sources");
+ evidence.snapshot={...snap,terminal:snap.terminal?{status:snap.terminal.status,updated_at:snap.terminal.updated_at,news_count:snap.terminal.news?.length,calendar_count:snap.terminal.calendar?.length,top_news:snap.terminal.news?.slice(0,3)}:null};
+ check("News Area contains rendered publisher headlines",snap.headlineRows.length>0,snap.headlineRows.slice(0,3).map(x=>x.text.split("\n")[0]).join(" | "));
+ check("Every displayed headline has an original publisher link",snap.headlineRows.length>0&&snap.headlineRows.every(x=>/^https?:/.test(x.href||"")),snap.headlineRows.length+" headline links");
+ check("Worker returns current headline data",snap.terminalStatus===200&&Array.isArray(snap.terminal?.news)&&snap.terminal.news.length>0,"HTTP "+snap.terminalStatus+" · "+(snap.terminal?.news?.length||0)+" headlines");
+ check("Headlines have publisher, timestamp and URL",!!snap.terminal?.news?.length&&snap.terminal.news.every(x=>x.title&&x.source&&x.published_at&&x.url),"News payload fields validated");
+ check("News Area refresh function is active",snap.ids.updated.startsWith("UPDATED")&&snap.scripts.some(x=>x.includes("site.js?v=nightdesk-23")),snap.ids.updated);
+ check("PPI event panel is rendered",!!snap.ids["event-headline"]&&!!snap.ids["event-explanation"],snap.ids["event-headline"]);
+ check("Macro calendar is returned",Array.isArray(snap.terminal?.calendar),"Calendar rows: "+(snap.terminal?.calendar?.length||0));
+ check("Four main dashboard sections are present",JSON.stringify(snap.sections)===JSON.stringify(["present","destination","scenarios","macro"]),JSON.stringify(snap.sections));
+ check("No inserted pictures",snap.images===0,snap.images+" image elements");
  check("No browser JavaScript exceptions",evidence.page_errors.length===0,evidence.page_errors.slice(0,3).join(" | ")||"None");
  check("No browser console errors",evidence.console_errors.length===0,evidence.console_errors.slice(0,3).join(" | ")||"None");
  await page.screenshot({path:path.join(out,"desktop-full.png"),fullPage:true});
  await page.screenshot({path:path.join(out,"desktop-top.png"),fullPage:false});
- const mobile=await browser.newPage({...devices["iPhone 13"]});mobile.on("pageerror",e=>evidence.page_errors.push("MOBILE "+String(e)));
- await mobile.goto(base+"?mobile_audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});await mobile.waitForTimeout(5000);
+ const mobile=await browser.newPage({...devices["iPhone 13"]});
+ mobile.on("pageerror",e=>evidence.page_errors.push("MOBILE "+String(e)));
+ await mobile.goto(base+"?mobile_audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});await mobile.waitForTimeout(8000);
  evidence.mobile=await mobile.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,overflow:document.documentElement.scrollWidth>innerWidth+2}));
  await mobile.screenshot({path:path.join(out,"mobile-full.png"),fullPage:true});
  check("Mobile layout has no horizontal overflow",!evidence.mobile.overflow,JSON.stringify(evidence.mobile));
@@ -58,4 +49,4 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
  fs.writeFileSync(path.join(out,"audit-report.json"),JSON.stringify(evidence,null,2));
  fs.writeFileSync(path.join(out,"audit-report.txt"),"LIVE SITE AUDIT "+evidence.result+"\n"+evidence.checks.map(x=>(x.pass?"PASS ":"FAIL ")+x.name+" "+(x.detail||"")).join("\n")+"\n"+JSON.stringify(evidence.snapshot,null,2));
  if(evidence.result!=="PASS")process.exitCode=1;
-}finally{await browser.close();}})().catch(e=>{evidence.fatal_error=String(e.stack||e);evidence.result="ERROR";fs.writeFileSync(path.join(out,"audit-report.json"),JSON.stringify(evidence,null,2));console.error(e);process.exitCode=1;});
+}finally{await browser.close()}})().catch(e=>{evidence.fatal_error=String(e.stack||e);evidence.result="ERROR";fs.writeFileSync(path.join(out,"audit-report.json"),JSON.stringify(evidence,null,2));console.error(e);process.exitCode=1});
