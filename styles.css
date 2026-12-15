@@ -190,3 +190,9 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 #whale-list .scenario-card{min-height:190px}
 #whale-list .scenario-card p small{display:block;margin-top:8px;color:#d0c0ad;font:10px/1.5 'DM Mono',monospace}
 @media(max-width:650px){#whale-list.scenario-split{grid-template-columns:1fr}}
+
+/* Full solid institutional panels, matching the Buyers/Sellers decision cards. */
+#whale-list .scenario-card.buyers{background:#173b20!important;border:1px solid #397747!important;color:#fff!important}
+#whale-list .scenario-card.sellers{background:#54201e!important;border:1px solid #8d3932!important;color:#fff!important}
+#whale-list .scenario-card.buyers .scenario-kicker,#whale-list .scenario-card.buyers .scenario-price,#whale-list .scenario-card.buyers h3,#whale-list .scenario-card.buyers p{color:#f1fff0!important}
+#whale-list .scenario-card.sellers .scenario-kicker,#whale-list .scenario-card.sellers .scenario-price,#whale-list .scenario-card.sellers h3,#whale-list .scenario-card.sellers p{color:#fff0ed!important}
