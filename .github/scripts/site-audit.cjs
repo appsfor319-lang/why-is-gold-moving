@@ -20,7 +20,8 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
   const [research,radar,terminal]=await Promise.all([get("./research/where-gold-going-latest.json"),get("./research/daily-research-radar.json"),get("https://why-is-gold-movingm.appsfor319.workers.dev/api/terminal")]);
   const priceBox=document.querySelector("#present .hero-quote"),briefBox=document.querySelector("#present .briefing-main");
   const priceStyle=priceBox?getComputedStyle(priceBox):null,briefStyle=briefBox?getComputedStyle(briefBox):null;
-  return{priceBox:{background:priceStyle?.backgroundColor,border:priceStyle?.borderTopWidth},briefBox:{background:briefStyle?.backgroundColor,border:briefStyle?.borderTopWidth},terminal,title:document.title,h1:document.querySelector("h1")?.innerText||"",scripts:[...document.scripts].map(x=>x.src),images:document.images.length,marketTapeCount:document.querySelectorAll("#market-tape .tape-item").length,legacySelectorsAbsent:!document.querySelector("#xau-chart, #chart, #news-panel, #academy, #calendar-panel"),ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),sections:[...document.querySelectorAll("main section")].map(x=>x.id),research,radar,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
+  const whaleCards=[...document.querySelectorAll("#whale-list .scenario-card")].map(el=>({className:el.className,background:getComputedStyle(el).backgroundColor,text:el.innerText}));
+  return{whaleCards,priceBox:{background:priceStyle?.backgroundColor,border:priceStyle?.borderTopWidth},briefBox:{background:briefStyle?.backgroundColor,border:briefStyle?.borderTopWidth},terminal,title:document.title,h1:document.querySelector("h1")?.innerText||"",scripts:[...document.scripts].map(x=>x.src),images:document.images.length,marketTapeCount:document.querySelectorAll("#market-tape .tape-item").length,legacySelectorsAbsent:!document.querySelector("#xau-chart, #chart, #news-panel, #academy, #calendar-panel"),ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),sections:[...document.querySelectorAll("main section")].map(x=>x.id),research,radar,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
  });
  evidence.snapshot=snap;
  check("Exactly three main windows appear before supporting data",JSON.stringify(snap.sections)===JSON.stringify(["present","destination","scenarios","macro"]),JSON.stringify(snap.sections));
@@ -36,6 +37,13 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
  check("Live worker API returns fresh market data",snap.terminal.status===200&&snap.terminal.data?.market?.gold?.value>0&&Date.now()-Date.parse(snap.terminal.data.updated_at)<10*60*1000,"HTTP "+snap.terminal.status+" · gold "+(snap.terminal.data?.market?.gold?.value||"missing")+" · updated "+(snap.terminal.data?.updated_at||"missing"));
  const p=snap.terminal.data?.positioning||{};
  check("Institutional positioning payload is present",!!(p.groups||p.china||p.etf_flows),"CFTC groups / China PBoC+ETF / global ETF flows");
+ check("CFTC managed-money and swap-dealer groups are present",!!(p.groups?.managed_money&&p.groups?.swap_dealers),"Groups: "+Object.keys(p.groups||{}).join(", "));
+ check("China PBoC / ETF source report is present",!!(p.china?.report_date&&p.china?.source_url),"China report: "+(p.china?.report_date||"missing"));
+ check("Global gold ETF flow report is present",!!(p.etf_flows?.source_url&&(p.etf_flows?.report||p.etf_flows?.summary)),"Global ETF report: "+(p.etf_flows?.report||"missing"));
+ check("Six institutional panels render from live data",snap.whaleCards.length===6,snap.whaleCards.map(x=>x.text.split("\\n")[0]).join(" | "));
+ const directionalCards=snap.whaleCards.filter(x=>x.className.includes("buyers")||x.className.includes("sellers"));
+ const colorsCorrect=directionalCards.every(x=>x.className.includes("buyers")?x.background==="rgb(36, 91, 53)":x.background==="rgb(146, 47, 43)");
+ check("Institutional buy/sell panels have solid green/red backgrounds",directionalCards.length>=4&&colorsCorrect,directionalCards.map(x=>x.className.split(" ").at(-1)+":"+x.background).join(" | "));
  check("Worker source health is returned",Array.isArray(snap.terminal.data?.sources)&&snap.terminal.data.sources.length>=8,(snap.terminal.data?.sources||[]).length+" sources");
  check("No browser JavaScript exceptions",evidence.page_errors.length===0,evidence.page_errors.slice(0,3).join(" | ")||"None");
  await page.screenshot({path:path.join(out,"desktop-full.png"),fullPage:true});
