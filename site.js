@@ -45,26 +45,18 @@ function renderBrief(d){
  const b=d.briefing||{};
  $("story-headline").textContent=b.headline||"No verified single driver yet";
  $("story-copy").textContent=b.body||"The live feed has not returned a supported explanation. No cause will be guessed.";
- const p=d.positioning||{},mm=p.managed_money||p.cftc||p,etf=p.etf_flows||{},cb=p.central_bank||{};
- const direction=(value)=>value>0?["BUYING BIAS","up"]:value<0?["SELLING BIAS","down"]:["NO CLEAR CHANGE","flat"];
- const rows=[];
- const net=Number(mm.managed_money_net),weekly=Number(mm.weekly_net_change);
- const hasNet=mm.managed_money_net!==null&&mm.managed_money_net!==undefined&&Number.isFinite(net);
- const hasWeekly=mm.weekly_net_change!==null&&mm.weekly_net_change!==undefined&&Number.isFinite(weekly);
- let comexStatus=hasWeekly?direction(weekly):["POSITION DATA ONLY","flat"];
- if(mm.freshness==="stale"||Number(mm.age_days)>14)comexStatus=[comexStatus[0]+" · OLD REPORT",comexStatus[1]];
- rows.push({name:"CME GROUP / COMEX GOLD FUTURES · MANAGED MONEY",value:hasNet?net.toLocaleString("en-US")+" net long contracts":"Not reported",status:comexStatus[0],tone:comexStatus[1],meta:(mm.report_date?"Report "+mm.report_date+" · ":"")+"CFTC weekly report. Net change: "+(hasWeekly?(weekly>0?"+":"")+weekly.toLocaleString("en-US")+" contracts":"not reported")+". Positive weekly change = funds increased net longs; negative = reduced net longs. Not live orders. Source: CFTC."});
- const china=p.china||p.shanghai||{};
- const chinaVal=china.premium_usd!=null?"$"+fmt(china.premium_usd):china.premium!=null?String(china.premium):"Not reported";
- rows.push({name:"CHINA · BANKS & SHANGHAI GOLD MARKET",value:chinaVal,status:"NO VERIFIED BANK BUY/SELL DATA",tone:"flat",meta:china.report_date||china.as_of||"Shanghai premium data is not connected yet. A premium can indicate stronger local demand; it cannot prove a named Chinese bank bought or sold."});
- const cbVal=cb.net_purchases_tonnes!=null?fmt(cb.net_purchases_tonnes,0)+" tonnes net":"Not reported";
- const cbDir=cb.net_purchases_tonnes!=null?direction(Number(cb.net_purchases_tonnes)):["NO RECENT REPORT","flat"];
- rows.push({name:"CENTRAL BANKS · OFFICIAL SECTOR",value:cbVal,status:cbDir[0],tone:cbDir[1],meta:(cb.stats_as_of||cb.report_date||"No fresh official report returned.")+" · Published with a delay, not live orders."});
- const etfSummary=String(etf.summary||"");
- const etfFlow=/outflow|redemptions|net selling/i.test(etfSummary)?"SELLING BIAS":/inflow|net buying|added holdings/i.test(etfSummary)?"BUYING BIAS":"REPORT ONLY";
- rows.push({name:"GOLD ETFs · LARGE INVESTMENT FUNDS",value:etf.report||"Not reported",status:etfFlow,tone:etfFlow==="BUYING BIAS"?"up":etfFlow==="SELLING BIAS"?"down":"flat",meta:[etf.published?"Published "+etf.published:null,etf.data_as_of?"Data as of "+etf.data_as_of:null,etf.frequency||"Periodic fund report"].filter(Boolean).join(" · ")||"No dated ETF flow report available. ETF holdings/flows show fund demand, not a live order."});
- rows.push({name:"BULLION BANKS & OTHER INSTITUTIONS",value:"Not reported",status:"NO PUBLIC LIVE TRADE TAPE",tone:"flat",meta:"We will show a named institution only when a dated disclosure or credible source confirms its action or stated plan."});
- $("whale-list").innerHTML=rows.map(x=>'<article class="whale-row"><b>'+esc(x.name)+'</b><strong class="'+x.tone+'">'+esc(x.value)+'</strong><span class="whale-status '+x.tone+'">'+esc(x.status)+'</span><small>'+esc(x.meta)+'</small></article>').join("");
+ const p=d.positioning||{},mm=p.managed_money||p,groups=mm.groups||{},etf=p.etf_flows||{},cb=p.central_bank||{},china=p.china||{};
+ const card=(head,value,status,tone,copy,source)=>'<article class="scenario-card '+(tone==="up"?"buyers":tone==="down"?"sellers":"")+'"><div class="scenario-kicker">'+esc(head)+'</div><div class="scenario-price">'+esc(value)+'</div><h3>'+esc(status)+'</h3><p>'+esc(copy)+'<br><small>'+esc(source)+'</small></p></article>';
+ const groupCard=(key,title)=>{const x=groups[key]||{},delta=Number(x.weekly_net_change),has=x.weekly_net_change!==null&&x.weekly_net_change!==undefined&&Number.isFinite(delta),tone=has?(delta>0?"up":delta<0?"down":"flat"):"flat",word=has?(delta>0?"BUYING THIS WEEK":delta<0?"SELLING / CUTTING THIS WEEK":"NO WEEKLY CHANGE"):"NO VERIFIED WEEKLY CHANGE";return card(title,x.net==null?"Not reported":Number(x.net).toLocaleString("en-US")+" net contracts",word,tone,(has?"Weekly net-position change: "+(delta>0?"+":"")+delta.toLocaleString("en-US")+" contracts. ":"")+"This is positioning, not live execution.","CFTC · "+(mm.report_date||"report date unavailable"));};
+ const rows=[groupCard("managed_money","COMEX · MANAGED MONEY (HEDGE FUNDS / CTAs)"),groupCard("swap_dealers","COMEX · SWAP DEALERS (BANK INTERMEDIARIES)")];
+ const cbTone=Number(cb.net_purchases_tonnes)>0?"up":Number(cb.net_purchases_tonnes)<0?"down":"flat";
+ rows.push(card("CHINA · PBOC CENTRAL BANK",cb.net_purchases_tonnes!=null?fmt(cb.net_purchases_tonnes,1)+" tonnes net":"Not reported",cb.net_purchases_tonnes!=null?(cbTone==="up"?"BUYING · LATEST REPORTED DATA":cbTone==="down"?"NET SELLING · LATEST REPORT":"NO NET CHANGE"):"NO VERIFIED MONTHLY CHANGE",cbTone,"Official reserve disclosure; delayed, not a live order.",cb.stats_as_of||"World Gold Council / official reserve data"));
+ const ch=String(china.etf_summary||""),chTone=/outflow|shed|redemption/i.test(ch)?"down":/inflow|added|increase/i.test(ch)?"up":"flat";
+ rows.push(card("CHINA · GOLD ETF INVESTORS",china.etf_tonnes!=null?fmt(china.etf_tonnes,1)+" tonnes":china.etf_status||"Not reported",chTone==="down"?"SELLING · REPORTED OUTFLOWS":chTone==="up"?"BUYING · REPORTED INFLOWS":"NO VERIFIED DIRECTION",chTone,ch||"No dated Chinese ETF flow report connected.",china.report_date||"World Gold Council · monthly"));
+ const es=String(etf.summary||""),et=/outflow|redemptions|net selling/i.test(es)?"down":/inflow|net buying|added holdings/i.test(es)?"up":"flat";
+ rows.push(card("GLOBAL · GOLD ETF FUNDS",etf.report||"Not reported",et==="down"?"SELLING · REPORTED OUTFLOWS":et==="up"?"BUYING · REPORTED INFLOWS":"REPORT ONLY",et,es||"No dated flow summary available.",[etf.published,etf.data_as_of].filter(Boolean).join(" · ")||"World Gold Council · weekly/monthly"));
+ rows.push(card("BULLION BANKS · OTHER INSTITUTIONS","No public live tape","NOT VERIFIED","flat","No public source confirms named bullion-bank XAU orders in real time. No made-up buy/sell calls.","No verified public trade disclosure"));
+ $("whale-list").innerHTML=rows.join("");
  $("source-health").innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
 }
 function renderOutlook(d){
