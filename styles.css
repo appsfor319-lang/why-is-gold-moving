@@ -222,3 +222,12 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 /* The complete WHY IS GOLD MOVING window is text on the page, not a dark card. */
 #present{background:transparent!important;border:0!important;box-shadow:none!important;padding:clamp(8px,2vw,18px) 0!important}
 #present:after{display:none!important}
+
+/* Cleaner typography: remove decorative micro-labels and stale-data footnotes. */
+.eyebrow,.flow-note{display:none!important}
+.whales-title{font:800 clamp(42px,8vw,68px)/.95 'Barlow Condensed',Impact,sans-serif!important;letter-spacing:.015em;color:#f5e8d8;margin:0 0 14px!important}
+#whale-list .scenario-card{min-height:150px;padding:22px!important}
+#whale-list .scenario-kicker{font:600 12px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.02em!important;color:#fff!important}
+#whale-list .scenario-price{font-size:clamp(28px,5vw,42px)!important;line-height:1.05!important}
+#whale-list .scenario-card h3{font-size:clamp(18px,3vw,24px)!important}
+#whale-list .scenario-card p{display:none!important}
