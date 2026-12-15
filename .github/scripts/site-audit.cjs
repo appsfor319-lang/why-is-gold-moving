@@ -10,7 +10,7 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
  page.on("console",m=>{if(m.type()==="error")evidence.console_errors.push(m.text())});
  page.on("requestfailed",r=>evidence.failed_requests.push({url:r.url(),error:r.failure()?.errorText}));
  page.on("response",r=>{if(r.status()>=400)evidence.bad_responses.push({status:r.status(),url:r.url()})});
- let response;for(let i=0;i<18;i++){try{response=await page.goto(base+"?audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});if(response?.ok())break;}catch{}await page.waitForTimeout(5000);}
+ let response,versionReady=false;for(let i=0;i<30;i++){try{const probe=await fetch(base+"?deploy_check="+Date.now(),{cache:"no-store"});const body=probe.ok?await probe.text():"";if(probe.ok&&body.includes("site.js?v=nightdesk-4")&&body.includes('id="present"')&&body.includes('id="destination"')&&body.includes('id="scenarios"')){versionReady=true;break;}}catch{}await new Promise(r=>setTimeout(r,5000));}check("CDN serves the new nightdesk-4 build",versionReady,versionReady?"New three-section HTML marker found":"Expected new HTML not found after 150 seconds");if(!versionReady)throw Error("Pages CDN did not serve the expected build");for(let i=0;i<8;i++){try{response=await page.goto(base+"?audit="+Date.now(),{waitUntil:"domcontentloaded",timeout:30000});if(response?.ok())break;}catch{}await page.waitForTimeout(3000);}
  check("Public GitHub Pages responds",!!response&&response.ok(),response?"HTTP "+response.status():"No response");
  await page.waitForTimeout(8000);
  const snap=await page.evaluate(async()=>{
@@ -18,7 +18,7 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
   const txt=id=>document.getElementById(id)?.innerText?.trim()||"";
   const get=async u=>{try{const r=await fetch(u+"?audit="+Date.now(),{cache:"no-store"});return{status:r.status,data:r.ok?await r.json():null}}catch(e){return{status:String(e)}}};
   const [research,radar]=await Promise.all([get("./research/where-gold-going-latest.json"),get("./research/daily-research-radar.json")]);
-  return{title:document.title,h1:document.querySelector("h1")?.innerText||"",scripts:[...document.scripts].map(x=>x.src),images:document.images.length,legacySelectorsAbsent:!document.querySelector("#xau-chart, #chart, #news-panel, #academy, #calendar-panel"),ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),sections:[...document.querySelectorAll("main section")].map(x=>x.id),research,radar,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
+  return{title:document.title,h1:document.querySelector("h1")?.innerText||"",scripts:[...document.scripts].map(x=>x.src),images:document.images.length,marketTapeCount:document.querySelectorAll("#market-tape .tape-item").length,legacySelectorsAbsent:!document.querySelector("#xau-chart, #chart, #news-panel, #academy, #calendar-panel"),ids:Object.fromEntries(ids.map(x=>[x,txt(x)])),sections:[...document.querySelectorAll("main section")].map(x=>x.id),research,radar,mobile:{width:innerWidth,doc:document.documentElement.scrollWidth}};
  });
  evidence.snapshot=snap;
  check("Three requested sections exist in order",JSON.stringify(snap.sections.slice(0,3))===JSON.stringify(["present","destination","scenarios"]),JSON.stringify(snap.sections));
@@ -28,7 +28,7 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
  check("Research snapshot is published",snap.research.status===200&&snap.research.data?.professional_views?.length>=3,String(snap.research.status)+" · "+(snap.research.data?.professional_views?.length||0)+" analyst views");
  check("Daily research radar is published",snap.radar.status===200&&Array.isArray(snap.radar.data?.items),String(snap.radar.status));
  check("Two conditional price gates are present",snap.ids["buyer-status"]&&snap.ids["seller-status"],snap.ids["buyer-status"]+" / "+snap.ids["seller-status"]);
- check("Macro data tape is rendered",!!document.querySelector("#market-tape .tape-item")&&document.querySelectorAll("#market-tape .tape-item").length===5,"Five cross-market inputs");
+ check("Macro data tape is rendered",snap.marketTapeCount===5,snap.marketTapeCount+" cross-market inputs");
  check("No browser JavaScript exceptions",evidence.page_errors.length===0,evidence.page_errors.slice(0,3).join(" | ")||"None");
  await page.screenshot({path:path.join(out,"desktop-full.png"),fullPage:true});
  await page.screenshot({path:path.join(out,"desktop-top.png"),fullPage:false});
