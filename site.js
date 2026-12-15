@@ -1,6 +1,104 @@
-(()=>{const $=id=>document.getElementById(id),API="https://why-is-gold-movingm.appsfor319.workers.dev";const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),stamp=s=>s&&Number.isFinite(Date.parse(s))?new Date(s).toLocaleString("en-GB",{timeZone:"Africa/Algiers",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" ALG":"timestamp unavailable",age=s=>{let n=Date.parse(s);return Number.isFinite(n)?Math.max(0,Math.round((Date.now()-n)/60000)):null},fresh=x=>!!x&&!x.stale&&x.freshness!=="stale"&&age(x.timestamp)!=null&&age(x.timestamp)<=(x===undefined?0:360);function clock(){$("clock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Algiers",hour12:false})+" ALG"}clock();setInterval(clock,1000);
-function renderTape(m){const g=m.gold||{},d=m.dxy||{},y=m.yield||{},s=m.silver||{},o=m.oil||{};const row=(key,v,change,unit="",dp=2)=>{$("tape-"+key).textContent=v==null?"—":fmt(v,dp)+unit;$("tape-"+key+"-change").textContent=change||"Change unavailable"};row("gold",g.value,g.change_pct==null?"":(g.change_pct>0?"+":"")+fmt(g.change_pct)+"%", "",2);row("dxy",d.value,d.change_pct==null?"":(d.change_pct>0?"+":"")+fmt(d.change_pct)+"%","",3);row("yield",y.value,y.change_bp==null?"":(y.change_bp>0?"+":"")+fmt(y.change_bp,1)+" bp","%",3);row("silver",s.value,s.change_pct==null?"":(s.change_pct>0?"+":"")+fmt(s.change_pct)+"%","",2);row("oil",o.value,o.change_pct==null?"":(o.change_pct>0?"+":"")+fmt(o.change_pct)+"%","",2);$("gold-price").textContent=g.value==null?"—":"$"+fmt(g.value);$("gold-change").textContent=g.change_pct==null?"Change unavailable":(g.change_pct>0?"+":"")+fmt(g.change_pct)+"%";$("gold-source").textContent=g.source||"Source unavailable";$("gold-time").textContent=stamp(g.timestamp)+" · "+(g.stale?"STALE":"source timestamp");$("tape-gold-change").textContent=$("gold-change").textContent;$("tape-gold").textContent=g.value==null?"—":"$"+fmt(g.value);const v=Number(g.value);$("buyer-status").textContent=Number.isFinite(v)&&v>3710?"ABOVE $3,710 · WAIT FOR HOLD / RETEST":"WAITING FOR ACCEPTANCE ABOVE $3,710";$("seller-status").textContent=Number.isFinite(v)&&v<3705?"BELOW $3,705 · WAIT FOR HOLD / RETEST":"WAITING FOR ACCEPTANCE BELOW $3,705";}
-function renderBrief(d){const b=d.briefing||{};$("story-headline").textContent=b.headline||"No verified single driver";$("story-copy").textContent=b.body||"No market explanation was returned. Cross-market signals are not being guessed.";const ds=b.drivers||[];$("driver-list").innerHTML=ds.map(x=>'<div class="driver-chip"><b>'+esc(x.role||"MARKET INPUT")+'</b>'+esc(x.name||"")+(x.evidence?" · "+esc(x.evidence):"")+'</div>').join("");$("briefing-meta").textContent="Engine: "+(b.engine||"not specified")+" · AI: "+(b.ai_status||"status unavailable")+" · Data snapshot: "+stamp(d.updated_at);$("news-list").innerHTML=(d.news||[]).slice(0,7).map(x=>'<article class="news-item"><a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a><div class="news-meta">'+esc(x.source||"Publisher")+' · '+esc(stamp(x.published_at))+'</div></article>').join("")||'<p class="muted">No fresh headlines returned.</p>';const p=d.positioning||{},mm=p.managed_money||p.cftc||p,etf=p.etf_flows||{},cb=p.central_bank||{};$("cftc-net").textContent=mm.managed_money_net==null?"Unavailable":Number(mm.managed_money_net).toLocaleString("en-US")+" contracts";$("cftc-meta").textContent=mm.report_date?"As of "+mm.report_date+" · released "+(mm.release_date||"date unavailable"):"CFTC date unavailable";$("etf-flows").textContent=etf.net_flows_usd_bn==null?(etf.monthly_flow_usd_bn==null?"Unavailable":fmt(etf.monthly_flow_usd_bn)+"bn USD"):fmt(etf.net_flows_usd_bn)+"bn USD";$("etf-meta").textContent=etf.period||etf.report_date||"WGC monthly series";$("cb-data").textContent=cb.net_purchases_tonnes==null?"Latest total unavailable":fmt(cb.net_purchases_tonnes,0)+" tonnes";$("cb-meta").textContent=cb.stats_as_of||cb.report_date||"Official-sector data · lagged";const ev=(d.calendar||[]).find(x=>x.title||x.event||x.name);$("next-event").textContent=ev?(ev.title||ev.event||ev.name):"No event returned";$("event-meta").textContent=ev?stamp(ev.datetime||ev.release_at_utc||ev.date):"Calendar source unavailable";$("source-health").innerHTML=(d.sources||[]).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");}
-function renderResearch(d){const p=d.price_reference||{},levels=d.levels||[],paths=d.paths||[],pros=d.professional_views||[];$("destination-bias").textContent=d.bias||"MIXED / CONDITIONAL";$("destination-bottomline").textContent=d.bottom_line||"No current research summary."; $("destination-reference").textContent=p.spot==null?"—":"$"+fmt(p.spot);$("destination-updated").textContent=(p.quote_source||"Source pending")+" · "+stamp(p.quote_time_utc)+" · "+(p.current_quote_status||"Reference only");const major=levels.find(x=>/support|resistance|order block|fvg/i.test(x.label||""))||levels[0];$("destination-major-level").textContent=major?"$"+fmt(major.price):"No verified level";$("destination-major-reason").textContent=major?major.label+" · "+major.note:"No verified higher-timeframe zone supplied.";const long=d.horizon_outlook?.long_term;$("research-date").textContent=stamp(d.updated_at);$("research-quality").textContent=d.review_status||"Review status unavailable";const bull=paths.find(x=>/^bull/i.test(x.name))||paths.find(x=>/recovery|upside/i.test(x.name)),bear=paths.find(x=>/^bear/i.test(x.name))||paths.find(x=>/downside/i.test(x.name));function path(id,x,alt){$(id+"-title").textContent=x?.name||alt;$(id+"-target").textContent=x?.target||"No verified numerical target";$(id+"-reason").textContent=x?x.trigger+" "+(x.reason||""):"No verified path.";$(id+"-confirmation").textContent=x?"CONFIRMATION / INVALIDATION: "+(x.invalidation||"Not specified"):"Awaiting sourced confirmation."}path("bull",bull,"Bullish recovery scenario");path("bear",bear,"Bearish continuation scenario");$("professional-views").innerHTML=pros.map(x=>'<article class="pro-card"><div class="pro-meta">'+esc(x.horizon||"Horizon not stated")+' · '+esc(x.published||"Date unavailable")+'</div><h4>'+esc(x.source||"Professional source")+'</h4><p>'+esc(x.view||"No summary provided")+'</p><a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener noreferrer">READ ORIGINAL SOURCE ↗</a></article>').join("")||'<p class="muted">No verified professional opinions currently available.</p>';const tech=d.technical_structure||{};const structural=levels.map(x=>'<article class="structure-item"><b>'+esc(x.label)+'</b><strong>$'+fmt(x.price)+'</strong><p>'+esc(x.note||"Source note unavailable")+'</p></article>');if(tech.range||tech.trend||tech.liquidity)structural.push('<article class="structure-item"><b>STRUCTURE CHECK</b><strong>Higher timeframe</strong><p>'+esc([tech.trend,tech.range,tech.momentum,tech.liquidity].filter(Boolean).join(" "))+'</p></article>');$("structure-list").innerHTML=structural.join("")||'<p class="muted">No verified structural zones. FVGs and order blocks will not be fabricated.</p>';$("research-stamp").textContent="RESEARCH REVIEW · "+stamp(d.updated_at);$("research-sources").innerHTML=(d.sources||[]).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+" ↗</a>").join("");}
-function renderRadar(d){const rows=d.items||[];$("radar-list").innerHTML=rows.slice(0,12).map(x=>'<article class="radar-item"><strong>'+esc(x.title)+'</strong><small>'+esc(x.source||"Publisher")+" · "+esc(stamp(x.published_at))+'</small><a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener noreferrer">OPEN SOURCE ↗</a></article>').join("")||'<p class="muted">No new research headlines in the latest daily scan.</p>';}
-let busy=false;async function refresh(){if(busy)return;busy=true;$("connection").textContent="UPDATING";try{const urls=[API+"/api/terminal", "./research/where-gold-going-latest.json?v="+Date.now(),"./research/daily-research-radar.json?v="+Date.now()];const r=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store"})));if(!r[0].ok)throw Error("Live market API "+r[0].status);if(!r[1].ok)throw Error("Research snapshot "+r[1].status);const [m,desk,radar]=await Promise.all(r.map(x=>x.json()));renderTape(m.market||{});renderBrief(m);renderResearch(desk);renderRadar(radar);$("updated").textContent="UPDATED "+stamp(m.updated_at);$("connection").textContent=m.status==="ok"?"LIVE":"PARTIAL";}catch(e){$("connection").textContent="DATA DELAYED";console.error(e);$("updated").textContent="RETRYING · "+String(e.message).slice(0,50)}finally{busy=false}}$("refresh").addEventListener("click",refresh);refresh();setInterval(refresh,60000);})();
+(()=> {
+const $=id=>document.getElementById(id),API="https://why-is-gold-movingm.appsfor319.workers.dev";
+const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const stamp=s=>s&&Number.isFinite(Date.parse(s))?new Date(s).toLocaleString("en-GB",{timeZone:"Africa/Algiers",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false})+" ALG":"timestamp unavailable";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function direction(el,change){if(!el)return;el.classList.remove("up","down","flat");const n=Number(change);el.classList.add(Number.isFinite(n)&&n>0.005?"up":Number.isFinite(n)&&n<-.005?"down":"flat")}
+function setChange(id,change,suffix="%"){const el=$(id);if(!el)return;el.textContent=change==null?"Change unavailable":(change>0?"+":"")+fmt(change)+(suffix||"");direction(el,change)}
+function renderMarket(m){
+ const g=m.gold||{},d=m.dxy||{},y=m.yield||{},s=m.silver||{},o=m.oil||{};
+ $("gold-price").textContent=g.value==null?"—":"$"+fmt(g.value);
+ setChange("gold-change",g.change_pct,"%");$("gold-source").textContent=g.source||"Source unavailable";
+ $("gold-time").textContent=stamp(g.timestamp)+(g.stale?" · STALE":" · source timestamp");
+ const row=(k,v,ch,unit="",dp=2)=>{$("tape-"+k).textContent=v==null?"—":fmt(v,dp)+unit;setChange("tape-"+k+"-change",ch,k==="yield"?" bp":"%")};
+ row("dxy",d.value,d.change_pct,"",3);row("yield",y.value,y.change_bp,"%",3);row("silver",s.value,s.change_pct,"",2);row("oil",o.value,o.change_pct,"",2);
+ const price=Number(g.value);
+ $("buyer-status").textContent=Number.isFinite(price)&&price>3710?"ABOVE $3,710 · HOLD / RETEST STILL NEEDED":"WAITING FOR BREAK ABOVE $3,710";
+ $("seller-status").textContent=Number.isFinite(price)&&price<3705?"BELOW $3,705 · HOLD / RETEST STILL NEEDED":"WAITING FOR BREAK BELOW $3,705";
+ $("buyer-status").classList.toggle("active",Number.isFinite(price)&&price>3710);
+ $("seller-status").classList.toggle("active",Number.isFinite(price)&&price<3705);
+}
+function renderBrief(d){
+ const b=d.briefing||{};
+ $("story-headline").textContent=b.headline||"No verified single driver yet";
+ $("story-copy").textContent=b.body||"The live feed has not returned a supported explanation. No cause will be guessed.";
+ const factors=b.factors||{},roles=[["Dollar",factors.dxy],["US yields",factors.yield],["Silver",factors.silver],["Oil",factors.oil]];
+ $("driver-list").innerHTML=roles.filter(x=>x[1]).map(x=>'<div class="driver-chip"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>').join("");
+ $("briefing-meta").textContent="AI: "+(b.ai_status||"status unavailable")+" · Updated "+stamp(d.updated_at)+" · stale inputs are not treated as live";
+ const p=d.positioning||{},mm=p.managed_money||p.cftc||p,etf=p.etf_flows||{},cb=p.central_bank||{};
+ $("cftc-net").textContent=mm.managed_money_net==null?"Unavailable":Number(mm.managed_money_net).toLocaleString("en-US")+" contracts";
+ $("cftc-meta").textContent=mm.report_date?"As of "+mm.report_date+" · weekly lag":"CFTC date unavailable";
+ $("etf-flows").textContent=etf.net_flows_usd_bn==null?(etf.monthly_flow_usd_bn==null?"Unavailable":fmt(etf.monthly_flow_usd_bn)+"bn USD"):fmt(etf.net_flows_usd_bn)+"bn USD";
+ $("etf-meta").textContent=etf.period||etf.report_date||"WGC monthly series";
+ $("cb-data").textContent=cb.net_purchases_tonnes==null?"Unavailable":fmt(cb.net_purchases_tonnes,0)+" tonnes";
+ $("cb-meta").textContent=cb.stats_as_of||cb.report_date||"Official-sector data · lagged";
+ $("source-health").innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
+}
+function renderOutlook(d){
+ $("destination-bias").textContent=d.bias||"CONDITIONAL";
+ $("destination-bottomline").textContent=d.bottom_line||"No current source-checked outlook is available.";
+ const p=d.price_reference||{};
+ $("destination-reference").textContent="Gold reference: "+(p.spot==null?"—":"$"+fmt(p.spot))+" · "+(p.quote_source||"source unavailable");
+ $("research-date").textContent="Reviewed: "+stamp(d.updated_at);
+ const pros=d.professional_views||[];
+ const summaries=pros.map(x=>x.source+": "+x.view).filter(Boolean);
+ $("professional-copy").textContent=summaries.length?summaries.join("  "):"No dated professional views available. The site will not invent a consensus.";
+ $("professional-sources").innerHTML=pros.map(x=>'<a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener noreferrer">'+esc(x.source||"Original research")+" · "+esc(x.published||"date unavailable")+' ↗</a>').join("");
+}
+async function renderEvent(d){
+ const alertUrl=API+"/api/latest-independent-alert";
+ try{
+  const r=await fetch(alertUrl,{cache:"no-store"}),a=await r.json();
+  if(r.ok&&a.available&&a.explanation){
+   $("event-headline").textContent=a.source||"Independent market alert";
+   $("event-explanation").textContent=a.explanation;
+   $("event-source").innerHTML='<a href="'+esc(a.source_url)+'" target="_blank" rel="noopener noreferrer">Original publisher · '+esc(stamp(a.published_at))+' ↗</a>';
+   return;
+  }
+ }catch{}
+ const ev=(d.calendar||[]).find(x=>/CPI|PCE|payroll|employment|FOMC|Federal Reserve|GDP|producer price|retail sales/i.test(x.event||""));
+ if(ev){$("event-headline").textContent=ev.event+" · "+(ev.impact||"Scheduled event");$("event-explanation").textContent="Scheduled "+stamp(ev.datetime)+". This can move gold through US rate expectations, Treasury yields and the dollar. The actual impact depends on the result versus expectations and gold's price reaction.";$("event-source").innerHTML=ev.source_url?'<a href="'+esc(ev.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(ev.source||"Calendar source")+' ↗</a>':"";}
+ else{$("event-headline").textContent="No verified high-impact gold catalyst found";$("event-explanation").textContent="No current event or independent alert passed the relevance check. No generic headline is being presented as a gold catalyst.";$("event-source").textContent="";}
+}
+let busy=false,lastMarket=null;
+async function refresh(){
+ if(busy)return;busy=true;$("connection").textContent="UPDATING";
+ try{
+  const urls=[API+"/api/terminal?ts="+Date.now(),"./research/where-gold-going-latest.json?ts="+Date.now()];
+  const responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store",signal:AbortSignal.timeout(25000)})));
+  if(!responses[0].ok)throw Error("Market feed HTTP "+responses[0].status);
+  const market=await responses[0].json(),research=responses[1].ok?await responses[1].json():null;
+  lastMarket=market;renderMarket(market.market||{});renderBrief(market);await renderEvent(market);
+  if(research)renderOutlook(research);
+  $("connection").textContent=market.status==="ok"?"LIVE DATA":"PARTIAL DATA";
+  $("updated").textContent="UPDATED "+stamp(market.updated_at);
+  $("macro-updated").textContent="UPDATED "+stamp(market.updated_at);
+ }catch(e){
+  $("connection").textContent="RETRYING";$("updated").textContent="LIVE FEED RETRYING";
+  console.error("Gold desk refresh:",e);
+ }finally{busy=false}
+}
+$("refresh").addEventListener("click",refresh);
+refresh();
+setInterval(refresh,60000);
+// Stream XAU/USD ticks when the provider grants WebSocket access; REST refresh remains the fallback.
+let socket,retryDelay=3000;
+function connectGoldStream(){
+ try{
+  socket=new WebSocket(API.replace(/^https:/,"wss:")+"/api/stream");
+  socket.addEventListener("open",()=>{retryDelay=3000;});
+  socket.addEventListener("message",event=>{
+   try{const tick=JSON.parse(event.data),price=Number(tick.price??tick.close??tick.value);if(!Number.isFinite(price)||price<=0)return;
+    $("gold-price").textContent="$"+fmt(price);
+    $("gold-time").textContent="Streaming quote · "+stamp(new Date().toISOString());
+    $("buyer-status").textContent=price>3710?"ABOVE $3,710 · HOLD / RETEST STILL NEEDED":"WAITING FOR BREAK ABOVE $3,710";
+    $("seller-status").textContent=price<3705?"BELOW $3,705 · HOLD / RETEST STILL NEEDED":"WAITING FOR BREAK BELOW $3,705";
+    $("buyer-status").classList.toggle("active",price>3710);$("seller-status").classList.toggle("active",price<3705);
+   }catch{}
+  });
+  socket.addEventListener("close",()=>{setTimeout(connectGoldStream,retryDelay);retryDelay=Math.min(30000,retryDelay*2)});
+  socket.addEventListener("error",()=>{try{socket.close()}catch{}});
+ }catch{setTimeout(connectGoldStream,retryDelay)}
+}
+connectGoldStream();
+})();
