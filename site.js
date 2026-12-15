@@ -42,21 +42,16 @@ function renderMarket(m){
  $("seller-status").classList.toggle("active",Number.isFinite(price)&&price<3705);
 }
 function renderBrief(d){
- const b=d.briefing||{};
- $("story-headline").textContent=b.headline||"No verified single driver yet";
- $("story-copy").textContent=b.body||"The live feed has not returned a supported explanation. No cause will be guessed.";
- const p=d.positioning||{},mm=p.managed_money||p,groups=mm.groups||{},etf=p.etf_flows||{},cb=p.central_bank||{},china=p.china||{};
- const card=(head,value,status,tone,copy,source)=>'<article class="scenario-card '+(tone==="up"?"buyers":tone==="down"?"sellers":"")+'"><div class="scenario-kicker">'+esc(head)+'</div><div class="scenario-price">'+esc(value)+'</div><h3>'+esc(status)+'</h3><p>'+esc(copy)+'<br><small>'+esc(source)+'</small></p></article>';
- const groupCard=(key,title)=>{const x=groups[key]||{},delta=Number(x.weekly_net_change),has=x.weekly_net_change!==null&&x.weekly_net_change!==undefined&&Number.isFinite(delta),tone=has?(delta>0?"up":delta<0?"down":"flat"):"flat",word=has?(delta>0?"BUYING THIS WEEK":delta<0?"SELLING / CUTTING THIS WEEK":"NO WEEKLY CHANGE"):"NO VERIFIED WEEKLY CHANGE";return card(title,x.net==null?"Not reported":Number(x.net).toLocaleString("en-US")+" net contracts",word,tone,(has?"Weekly net-position change: "+(delta>0?"+":"")+delta.toLocaleString("en-US")+" contracts. ":"")+"This is positioning, not live execution.","CFTC · "+(mm.report_date||"report date unavailable"));};
- const rows=[groupCard("managed_money","COMEX · MANAGED MONEY (HEDGE FUNDS / CTAs)"),groupCard("swap_dealers","COMEX · SWAP DEALERS (BANK INTERMEDIARIES)")];
- const cbTone=Number(cb.net_purchases_tonnes)>0?"up":Number(cb.net_purchases_tonnes)<0?"down":"flat";
- rows.push(card("CHINA · PBOC CENTRAL BANK",china.pboc_buying_streak|| (cb.net_purchases_tonnes!=null?fmt(cb.net_purchases_tonnes,1)+" tonnes net":"Not reported"),china.pboc_buying_streak?"BUYING · 25TH SUCCESSIVE MONTH":(cb.net_purchases_tonnes!=null?(cbTone==="up"?"BUYING · LATEST REPORTED DATA":cbTone==="down"?"NET SELLING · LATEST REPORT":"NO NET CHANGE"):"NO VERIFIED MONTHLY CHANGE"),china.pboc_buying_streak?"up":cbTone,"Official reserve disclosure; delayed, not a live order.",china.pboc_as_of||cb.stats_as_of||"World Gold Council / official reserve data"));
- const ch=String(china.etf_summary||""),chTone=/outflow|shed|redemption/i.test(ch)?"down":/inflow|added|increase/i.test(ch)?"up":"flat";
- rows.push(card("CHINA · GOLD ETF INVESTORS",china.etf_tonnes!=null?fmt(china.etf_tonnes,1)+" tonnes":china.etf_status||"Not reported",chTone==="down"?"SELLING · REPORTED OUTFLOWS":chTone==="up"?"BUYING · REPORTED INFLOWS":"NO VERIFIED DIRECTION",chTone,ch||"No dated Chinese ETF flow report connected.",china.report_date||"World Gold Council · monthly"));
- const es=String(etf.summary||""),et=/outflow|redemptions|net selling/i.test(es)?"down":/inflow|net buying|added holdings/i.test(es)?"up":"flat";
- rows.push(card("GLOBAL · GOLD ETF FUNDS",etf.report||"Not reported",et==="down"?"SELLING · REPORTED OUTFLOWS":et==="up"?"BUYING · REPORTED INFLOWS":"REPORT ONLY",et,es||"No dated flow summary available.",[etf.published,etf.data_as_of].filter(Boolean).join(" · ")||"World Gold Council · weekly/monthly"));
- rows.push(card("BULLION BANKS · OTHER INSTITUTIONS","No public live tape","NOT VERIFIED","flat","No public source confirms named bullion-bank XAU orders in real time. No made-up buy/sell calls.","No verified public trade disclosure"));
- $("whale-list").innerHTML=rows.join("");
+ const p=d.positioning||{};
+ const unavailable=[
+  ["COMEX · MANAGED MONEY","NO LIVE PUBLIC DATA"],
+  ["COMEX · SWAP DEALERS","NO LIVE PUBLIC DATA"],
+  ["CHINA · PBOC CENTRAL BANK","NO LIVE INTRADAY DISCLOSURE"],
+  ["CHINA · GOLD ETF INVESTORS","NO LIVE INTRADAY FLOW"],
+  ["GLOBAL GOLD ETF FUNDS","NO LIVE INTRADAY FLOW"],
+  ["BULLION BANKS · OTHER INSTITUTIONS","NO PUBLIC LIVE TRADE TAPE"]
+ ];
+ $("whale-list").innerHTML=unavailable.map((x,i)=>'<article class="scenario-card '+(i%2===0?"buyers":"sellers")+'"><div class="scenario-kicker">'+esc(x[0])+'</div><div class="scenario-price">'+esc(x[1])+'</div><h3>NOT PUBLISHED LIVE</h3></article>').join("");
 }
 function renderOutlook(d){
  const short=d.horizon_outlook?.short_swing||d.horizon_outlook?.intraday||{};
