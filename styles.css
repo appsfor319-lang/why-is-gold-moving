@@ -68,3 +68,30 @@ body{background:radial-gradient(ellipse at 50% -18%,#351412 0,transparent 46%),r
  .outlook-meta{flex-direction:column}
  .macro-bottom .button{margin-left:0}
 }
+
+/* Nightdesk v6 — ambient directional atmosphere; gold stays readable. */
+body{--mood:#d8b96d;--mood-rgb:216,185,109;position:relative;isolation:isolate;transition:background-color .8s ease}
+body::before{content:"";position:fixed;z-index:-1;inset:-35%;pointer-events:none;opacity:.0;background:radial-gradient(ellipse at 50% 48%,rgba(var(--mood-rgb),.16),transparent 48%);filter:blur(38px);transform:translate3d(-12%,0,0);transition:opacity .9s ease;animation:goldMoodDrift 13s ease-in-out infinite alternate}
+body.mood-up{--mood:#8fca78;--mood-rgb:88,170,91}
+body.mood-down{--mood:#ef786c;--mood-rgb:190,49,43}
+body.mood-uncertain{--mood:#d8b96d;--mood-rgb:216,185,109}
+body.mood-up::before,body.mood-down::before,body.mood-uncertain::before{opacity:1}
+@keyframes goldMoodDrift{0%{transform:translate3d(-13%,-3%,0) scale(.94)}50%{transform:translate3d(8%,4%,0) scale(1.08)}100%{transform:translate3d(15%,-2%,0) scale(.98)}}
+.section,.scenario-section,.macro-section{position:relative;transition:border-color .8s ease,box-shadow .8s ease}
+body.mood-up .section,body.mood-up .scenario-section{border-color:#42613b}
+body.mood-down .section,body.mood-down .scenario-section{border-color:#7b302b}
+body.mood-uncertain .section,body.mood-uncertain .scenario-section{border-color:#725a2b}
+body.mood-up .section-index,body.mood-up .section-head h1,body.mood-up .section-head h2{ text-shadow:0 0 22px rgba(108,190,91,.2)}
+body.mood-down .section-index,body.mood-down .section-head h1,body.mood-down .section-head h2{text-shadow:0 0 22px rgba(230,75,65,.24)}
+body.mood-up .section-index{color:#a5d795}
+body.mood-down .section-index{color:#f18b80}
+body.mood-uncertain .section-index{color:#e2c47b}
+body.mood-up .section,body.mood-up .scenario-section{box-shadow:0 18px 42px #0008,0 0 28px rgba(75,155,68,.07)}
+body.mood-down .section,body.mood-down .scenario-section{box-shadow:0 18px 42px #0008,0 0 30px rgba(190,49,43,.09)}
+body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 18px 42px #0008,0 0 24px rgba(216,185,109,.06)}
+/* The two explanatory paragraphs are the main reading material: larger and calmer. */
+.briefing-main h2{font-size:clamp(27px,3.2vw,35px);line-height:1.14}
+.briefing-main>p{font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.95;color:#e0d5ca;max-width:78ch}
+.destination .thesis{font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.95;color:#e6dbd0;max-width:82ch}
+.professional-summary>p{font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.9;color:#ded2c7}
+@media(max-width:600px){.briefing-main>p,.destination .thesis{font-size:15px;line-height:1.85}.professional-summary>p{font-size:14px;line-height:1.8}}
