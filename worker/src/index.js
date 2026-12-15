@@ -350,8 +350,8 @@ async function chinaGoldInstitutionalData(){
  const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0 (compatible: TradZAcademy/1.0)","Accept":"text/html"},signal:AbortSignal.timeout(12000)});
  if(!r.ok)throw Error("World Gold Council China report HTTP "+r.status);
  const html=await r.text();
- const plain=html.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<style[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\\s+/g," ").trim();
- const etf=plain.match(/(?:shed|outflows? of|fell by)\\s*([0-9.]+)t[^.]{0,180}(?:Chinese gold ETFs|gold ETFs)/i)||plain.match(/Chinese gold ETFs[^.]{0,120}(?:shed|outflows? of)\\s*([0-9.]+)t/i);
+ const plain=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\s+/g," ").trim();
+ const etf=plain.match(/(?:shed|outflows? of|fell by)\s*([0-9.]+)t[^.]{0,180}(?:Chinese gold ETFs|gold ETFs)/i)||plain.match(/Chinese gold ETFs[^.]{0,120}(?:shed|outflows? of)\s*([0-9.]+)t/i);
  const pboc=/PBoC.{0,100}(?:continued|made|reported).{0,80}(?:purchases|buying).{0,50}(?:25th|twenty-fifth)/i.test(plain)||/25th successive month/i.test(plain);
  const date=plain.match(/14 December, 2026/i)?.[0]||"14 December 2026";
  const data={report_date:date,etf_tonnes:etf?Number(etf[1]):null,etf_status:etf?"NET OUTFLOW · NOVEMBER 2026":"Latest Chinese ETF flow not parsed",etf_summary:etf?"Chinese gold ETFs shed "+etf[1]+" tonnes in November 2026; the World Gold Council also reported mild outflows in the first two weeks of December.":"World Gold Council China report available, but the precise ETF flow was not parsed; no direction shown.",pboc_buying_streak:pboc?"25th successive month of reported purchases":null,pboc_as_of:"30 November 2026",source:"World Gold Council · China gold market update",source_url:url,frequency:"Monthly / delayed"};
