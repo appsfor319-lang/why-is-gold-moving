@@ -46,6 +46,7 @@ function check(name,pass,detail){evidence.checks.push({name,pass:!!pass,detail:d
  check("Institutional buy/sell panels have solid green/red backgrounds",directionalCards.length>=4&&colorsCorrect,directionalCards.map(x=>x.className.split(" ").at(-1)+":"+x.background).join(" | "));
  check("Worker source health is returned",Array.isArray(snap.terminal.data?.sources)&&snap.terminal.data.sources.length>=8,(snap.terminal.data?.sources||[]).length+" sources");
  check("No browser JavaScript exceptions",evidence.page_errors.length===0,evidence.page_errors.slice(0,3).join(" | ")||"None");
+ check("No browser console errors",evidence.console_errors.length===0,evidence.console_errors.slice(0,3).join(" | ")||"None");
  await page.screenshot({path:path.join(out,"desktop-full.png"),fullPage:true});
  await page.screenshot({path:path.join(out,"desktop-top.png"),fullPage:false});
  const mobile=await browser.newPage({...devices["iPhone 13"]});mobile.on("pageerror",e=>evidence.page_errors.push("MOBILE "+String(e)));
