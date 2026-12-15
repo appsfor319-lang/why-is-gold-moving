@@ -146,3 +146,29 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 .headline-row a{font:9px 'DM Mono';color:#dfbd72;text-decoration:none;white-space:nowrap}
 .pro-ledger-label{margin:16px 0 4px}
 @media(max-width:520px){.headline-row{grid-template-columns:1fr;gap:5px}.headline-row a{justify-self:start}}
+
+/* Plain explanation first: no black card around the WHY explanation. */
+.briefing-main{background:transparent!important;border:0!important;padding:4px 0!important;box-shadow:none!important}
+.briefing-main .eyebrow,.briefing-main .fineprint,.briefing-main .driver-list{display:none!important}
+.briefing-main h2{margin:0 0 9px!important}
+.briefing-main>p{max-width:82ch!important;margin:0!important;font-size:16px!important;line-height:1.95!important;color:#e4d9cf!important}
+.event-readout{margin:14px 0 4px;padding:8px 0 16px;border-top:1px solid #583029;border-bottom:1px solid #583029;background:transparent}
+.event-readout h3{font:700 clamp(25px,3vw,34px)/1.1 'Barlow Condensed';margin:8px 0;color:#f0e4d7}
+.event-readout p{max-width:86ch;font:15px/1.9 Inter,Arial,sans-serif;color:#e0d4c8;margin:6px 0}
+.event-readout small{display:block;margin-top:8px;color:#c3a879;font:10px 'DM Mono'}
+.event-numbers{margin-top:8px;color:#d8c7b5;font:11px 'DM Mono'}
+.whale-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.whale-row{min-width:0;padding:13px 14px;border:1px solid #59432c;background:linear-gradient(120deg,#19130d,#0d0a08)}
+.whale-row b{display:block;color:#d8c6a8;font:10px 'DM Mono';letter-spacing:.06em}
+.whale-row strong{display:block;margin:8px 0 3px;font:700 22px 'Barlow Condensed';color:#e8dfd2;overflow-wrap:anywhere}
+.whale-row strong.up,.whale-status.up{color:#9bd18a}
+.whale-row strong.down,.whale-status.down{color:#ef8c80}
+.whale-status{display:block;font:9px 'DM Mono';margin:2px 0 6px;color:#d9bd79}
+.whale-row small{display:block;color:#ad9b8b;font:10px/1.6 Inter,Arial,sans-serif}
+.future-watch{margin-top:18px;padding-top:14px;border-top:1px solid #50302a}
+.future-watch>#upcoming-events{margin-top:7px}
+.future-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-bottom:1px solid #30201c}
+.future-row b{font:600 13px Inter,Arial,sans-serif;color:#e8dacc}
+.future-row span{font:9px 'DM Mono';color:#d6b878;text-align:right}
+.future-row small{grid-column:1/-1;font:10px Inter,Arial,sans-serif;color:#a99788}
+@media(max-width:650px){.whale-list{grid-template-columns:1fr}.future-row{grid-template-columns:1fr}.future-row span{text-align:left}}
