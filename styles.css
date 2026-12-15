@@ -218,3 +218,7 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 #whale-list .scenario-card.buyers small,
 #whale-list .scenario-card.sellers small{color:#f3e9e6!important}
 #whale-list .scenario-card{min-height:0}
+
+/* The complete WHY IS GOLD MOVING window is text on the page, not a dark card. */
+#present{background:transparent!important;border:0!important;box-shadow:none!important;padding:clamp(8px,2vw,18px) 0!important}
+#present:after{display:none!important}
