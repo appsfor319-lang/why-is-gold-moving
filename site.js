@@ -45,25 +45,26 @@ function renderBrief(d){
  const b=d.briefing||{};
  $("story-headline").textContent=b.headline||"No verified single driver yet";
  $("story-copy").textContent=b.body||"The live feed has not returned a supported explanation. No cause will be guessed.";
- const factors=b.factors||{},roles=[["Dollar",factors.dxy],["US yields",factors.yield],["Silver",factors.silver],["Oil",factors.oil]];
- $("driver-list").innerHTML=roles.filter(x=>x[1]).map(x=>'<div class="driver-chip"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>').join("");
- $("briefing-meta").textContent="AI: "+(b.ai_status||"status unavailable")+" · Updated "+stamp(d.updated_at)+" · stale inputs are not treated as live";
  const p=d.positioning||{},mm=p.managed_money||p.cftc||p,etf=p.etf_flows||{},cb=p.central_bank||{};
- const comex=p.comex||p.futures||{},china=p.china||p.shanghai||{},vault=p.comex_vaults||{};
- $("flow-comex").textContent=mm.managed_money_net==null?"Not reported":Number(mm.managed_money_net).toLocaleString("en-US")+" net contracts";
- $("flow-comex-meta").textContent=mm.report_date?"CFTC · "+mm.report_date+" · weekly"+(mm.weekly_net_change==null?"":" · weekly change "+(mm.weekly_net_change>0?"+":"")+Number(mm.weekly_net_change).toLocaleString("en-US")):"CFTC managed-money positioning · weekly";
- $("flow-china").textContent=china.premium_usd==null?(china.premium==null?"Not reported":String(china.premium)):"$"+fmt(china.premium_usd);
- $("flow-china-meta").textContent=china.report_date||china.as_of||"Shanghai premium is a demand indicator, not a bank trade tape";
- $("flow-central").textContent=cb.net_purchases_tonnes==null?"Not reported":fmt(cb.net_purchases_tonnes,0)+" tonnes net";
- $("flow-central-meta").textContent=cb.stats_as_of||cb.report_date||"Official-sector reported data · lagged";
- $("flow-etf").textContent=etf.net_flows_usd_bn==null?(etf.monthly_flow_usd_bn==null?"Not reported":fmt(etf.monthly_flow_usd_bn)+"bn USD"):fmt(etf.net_flows_usd_bn)+"bn USD";
- $("flow-etf-meta").textContent=etf.period||etf.report_date||"ETF reported flows · periodic";
- $("cftc-net").textContent=mm.managed_money_net==null?"Unavailable":Number(mm.managed_money_net).toLocaleString("en-US")+" contracts";
- $("cftc-meta").textContent=mm.report_date?"As of "+mm.report_date+" · weekly lag":"CFTC date unavailable";
- $("etf-flows").textContent=etf.net_flows_usd_bn==null?(etf.monthly_flow_usd_bn==null?"Unavailable":fmt(etf.monthly_flow_usd_bn)+"bn USD"):fmt(etf.net_flows_usd_bn)+"bn USD";
- $("etf-meta").textContent=etf.period||etf.report_date||"WGC monthly series";
- $("cb-data").textContent=cb.net_purchases_tonnes==null?"Unavailable":fmt(cb.net_purchases_tonnes,0)+" tonnes";
- $("cb-meta").textContent=cb.stats_as_of||cb.report_date||"Official-sector data · lagged";
+ const direction=(value)=>value>0?["BUYING BIAS","up"]:value<0?["SELLING BIAS","down"]:["NO CLEAR CHANGE","flat"];
+ const rows=[];
+ const net=Number(mm.managed_money_net),weekly=Number(mm.weekly_net_change);
+ const hasNet=mm.managed_money_net!==null&&mm.managed_money_net!==undefined&&Number.isFinite(net);
+ const hasWeekly=mm.weekly_net_change!==null&&mm.weekly_net_change!==undefined&&Number.isFinite(weekly);
+ let comexStatus=hasWeekly?direction(weekly):["POSITION DATA ONLY","flat"];
+ if(mm.freshness==="stale"||Number(mm.age_days)>14)comexStatus=[comexStatus[0]+" · OLD REPORT",comexStatus[1]];
+ rows.push({name:"COMEX GOLD FUTURES · CFTC MANAGED MONEY",value:hasNet?net.toLocaleString("en-US")+" net contracts": "Not reported",status:comexStatus[0],tone:comexStatus[1],meta:(mm.report_date?"Report "+mm.report_date+" · ":"")+"weekly CFTC positioning"+(hasWeekly?" · change "+(weekly>0?"+":"")+weekly.toLocaleString("en-US")+" contracts":"")+"; not live orders."});
+ const china=p.china||p.shanghai||{};
+ const chinaVal=china.premium_usd!=null?"$"+fmt(china.premium_usd):china.premium!=null?String(china.premium):"Not reported";
+ rows.push({name:"CHINESE BANKS & SHANGHAI GOLD MARKET",value:chinaVal,status:"NO VERIFIED BANK TRADES",tone:"flat",meta:china.report_date||china.as_of||"Shanghai premium can show local demand; it does not identify which bank bought or sold."});
+ const cbVal=cb.net_purchases_tonnes!=null?fmt(cb.net_purchases_tonnes,0)+" tonnes net":"Not reported";
+ const cbDir=cb.net_purchases_tonnes!=null?direction(Number(cb.net_purchases_tonnes)):["NO RECENT REPORT","flat"];
+ rows.push({name:"CENTRAL BANKS",value:cbVal,status:cbDir[0],tone:cbDir[1],meta:cb.stats_as_of||cb.report_date||"Official-sector data is delayed; no live central-bank order tape."});
+ const etfSummary=String(etf.summary||"");
+ const etfFlow=/outflow|redemptions|net selling/i.test(etfSummary)?"SELLING BIAS":/inflow|net buying|added holdings/i.test(etfSummary)?"BUYING BIAS":"REPORT ONLY";
+ rows.push({name:"GOLD ETFs & LARGE FUND INVESTORS",value:etf.report||"Not reported",status:etfFlow,tone:etfFlow==="BUYING BIAS"?"up":etfFlow==="SELLING BIAS"?"down":"flat",meta:[etf.published?"Published "+etf.published:null,etf.data_as_of?"Data as of "+etf.data_as_of:null,etf.frequency||"Periodic fund report"].filter(Boolean).join(" · ")||"No dated ETF flow report available."});
+ rows.push({name:"BULLION BANKS & OTHER INSTITUTIONS",value:"Not reported",status:"NO PUBLIC LIVE TRADE TAPE",tone:"flat",meta:"We will show a named institution only when a dated disclosure or credible source confirms its action or stated plan."});
+ $("whale-list").innerHTML=rows.map(x=>'<article class="whale-row"><b>'+esc(x.name)+'</b><strong class="'+x.tone+'">'+esc(x.value)+'</strong><span class="whale-status '+x.tone+'">'+esc(x.status)+'</span><small>'+esc(x.meta)+'</small></article>').join("");
  $("source-health").innerHTML=(d.sources||[]).filter(x=>/Gold spot|DXY|US 10Y|WTI|Silver/.test(x.name)).map(x=>'<span class="health-chip '+(x.status==="ok"?"ok":x.status==="stale"?"stale":"")+'">'+esc(x.name)+": "+esc(x.freshness||x.status)+'</span>').join("");
 }
 function renderOutlook(d){
@@ -93,19 +94,33 @@ function renderHeadlines(news,research){
  $("headline-list").innerHTML=rows.map(x=>'<article class="headline-row"><div><b>'+esc(x.title)+'</b><small>'+esc(x.source||"Publisher")+' · '+esc(x.published_at?stamp(x.published_at):"date unavailable")+'</small></div><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">READ ↗</a></article>').join("")+(pro.length?'<div class="eyebrow pro-ledger-label">PROFESSIONAL ANALYSIS</div>'+pro.map(x=>'<article class="headline-row"><div><b>'+esc(x.source)+'</b><small>'+esc(x.view||"")+'</small></div><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></article>').join(""):"")||'<p class="no-outlook">No verified recent gold-related headlines available.</p>';
 }
 async function renderEvent(d){
- const alertUrl=API+"/api/latest-independent-alert";
- try{
-  const r=await fetch(alertUrl,{cache:"no-store"}),a=await r.json();
-  if(r.ok&&a.available&&a.explanation){
-   $("event-headline").textContent=a.source||"Independent market alert";
-   $("event-explanation").textContent=a.explanation;
-   $("event-source").innerHTML='<a href="'+esc(a.source_url)+'" target="_blank" rel="noopener noreferrer">Original publisher · '+esc(stamp(a.published_at))+' ↗</a>';
-   return;
+ const events=Array.isArray(d.calendar)?d.calendar:[];
+ const ppi=events.filter(x=>/producer price|\bPPI\b/i.test(x.event||"")).sort((a,b)=>Date.parse(a.datetime||0)-Date.parse(b.datetime||0))[0];
+ const now=Date.now();
+ const fmtVal=v=>v===null||v===undefined||v===""?"—":String(v);
+ if(ppi){
+  $("event-headline").textContent="US PPI — INFLATION RATE";
+  const released=ppi.actual!==null&&ppi.actual!==undefined&&ppi.actual!=="";
+  const details="Actual: "+fmtVal(ppi.actual)+" · Forecast: "+fmtVal(ppi.forecast)+" · Previous: "+fmtVal(ppi.previous);
+  $("event-numbers").textContent=details;
+  if(!released){
+   $("event-explanation").textContent="We are waiting for the November producer-price inflation report. Compare the actual number with the forecast: a lower-than-expected result may ease rate and yield pressure and help gold; a higher result may support the dollar and yields and weigh on gold. We will judge it by the reaction in gold, DXY and US yields.";
+  }else{
+   const g=d.market?.gold||{},dx=d.market?.dxy||{},y=d.market?.yield||{};
+   const goldMove=g.change_pct==null?"gold's daily move is unavailable":("gold is "+(Number(g.change_pct)>0?"up ":Number(g.change_pct)<0?"down ":"flat ")+Math.abs(Number(g.change_pct)).toFixed(2)+"% on the day");
+   const dollar=dx.change_pct==null?"DXY reaction unavailable":("DXY "+(Number(dx.change_pct)>0?"up ":Number(dx.change_pct)<0?"down ":"flat ")+Math.abs(Number(dx.change_pct)).toFixed(2)+"%");
+   const yields=y.change_pct==null?"US yield reaction unavailable":("US 10-year yield "+(Number(y.change_pct)>0?"higher":Number(y.change_pct)<0?"lower":"little changed"));
+   $("event-explanation").textContent="The report is out. Actual PPI: "+fmtVal(ppi.actual)+" versus "+fmtVal(ppi.forecast)+" forecast; previous: "+fmtVal(ppi.previous)+". Current market check: "+goldMove+", "+dollar+", and "+yields+". This is the market's current daily response, not proof that PPI alone caused the move.";
   }
- }catch{}
- const ev=(d.calendar||[]).find(x=>/CPI|PCE|payroll|employment|FOMC|Federal Reserve|GDP|producer price|retail sales/i.test(x.event||""));
- if(ev){$("event-headline").textContent=ev.event+" · "+(ev.impact||"Scheduled event");$("event-explanation").textContent="Scheduled "+stamp(ev.datetime)+". This can move gold through US rate expectations, Treasury yields and the dollar. The actual impact depends on the result versus expectations and gold's price reaction.";$("event-source").innerHTML=ev.source_url?'<a href="'+esc(ev.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(ev.source||"Calendar source")+' ↗</a>':"";}
- else{$("event-headline").textContent="No verified high-impact gold catalyst found";$("event-explanation").textContent="No current event or independent alert passed the relevance check. No generic headline is being presented as a gold catalyst.";$("event-source").textContent="";}
+  $("event-source").innerHTML=ppi.source_url?'<a href="'+esc(ppi.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(ppi.source||"Economic calendar source")+' ↗</a>':"";
+ }else{
+  $("event-headline").textContent="US PPI — INFLATION RATE";
+  $("event-numbers").textContent="Forecast / actual not returned by the connected calendar.";
+  $("event-explanation").textContent="We are waiting for verified PPI numbers. Softer inflation can help gold if the dollar and yields ease; hotter inflation can pressure gold if they rise. No result will be guessed.";
+  $("event-source").textContent="";
+ }
+ const future=events.filter(x=>x.datetime&&Date.parse(x.datetime)>now&&/CPI|PCE|payroll|employment|FOMC|Federal Reserve|GDP|producer price|PPI|retail sales|jobless|claims|PMI|inflation/i.test(x.event||"")).sort((a,b)=>Date.parse(a.datetime)-Date.parse(b.datetime)).slice(0,6);
+ $("upcoming-events").innerHTML=future.length?future.map(x=>'<article class="future-row"><b>'+esc(x.event)+'</b><span>'+esc(stamp(x.datetime))+' · '+esc(x.impact||"US release")+'</span><small>Forecast: '+esc(fmtVal(x.forecast))+' · Previous: '+esc(fmtVal(x.previous))+'</small></article>').join(""):'<p>No verified upcoming high-impact US release is available in the connected calendar.</p>';
 }
 let busy=false,lastMarket=null;
 async function refresh(){
