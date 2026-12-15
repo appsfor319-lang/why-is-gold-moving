@@ -196,3 +196,10 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 #whale-list .scenario-card.sellers{background:#54201e!important;border:1px solid #8d3932!important;color:#fff!important}
 #whale-list .scenario-card.buyers .scenario-kicker,#whale-list .scenario-card.buyers .scenario-price,#whale-list .scenario-card.buyers h3,#whale-list .scenario-card.buyers p{color:#f1fff0!important}
 #whale-list .scenario-card.sellers .scenario-kicker,#whale-list .scenario-card.sellers .scenario-price,#whale-list .scenario-card.sellers h3,#whale-list .scenario-card.sellers p{color:#fff0ed!important}
+
+/* Remove the black cards from the main gold explanation: price and market read sit directly on the page. */
+#present .hero-quote{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 18px!important;margin:0 0 12px!important}
+#present .briefing-main{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 0!important}
+#present .briefing-main h2{color:#f2e7d9}
+#present .briefing-main>p{color:#d7cbbf;max-width:850px}
+#present .briefing-main .fineprint{color:#9d8f83}
