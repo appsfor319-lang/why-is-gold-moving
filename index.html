@@ -5,7 +5,7 @@
 <title>Gold Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=nightdesk-10"></head>
+<link rel="stylesheet" href="styles.css?v=nightdesk-11"></head>
 <body>
 <main class="desk">
  <section class="section present" id="present">
@@ -34,7 +34,27 @@
    <article class="tape-item"><span>SILVER · XAG/USD</span><b id="tape-silver">—</b><small id="tape-silver-change">—</small></article>
    <article class="tape-item"><span>WTI CRUDE</span><b id="tape-oil">—</b><small id="tape-oil-change">—</small></article>
   </div>
-  <div class="macro-explain"><article><div class="eyebrow">IMPORTANT EVENT / GOLD IMPACT</div><h3 id="event-headline">Checking for a market-moving event…</h3><p id="event-explanation">Only events with a credible route into the dollar, yields, inflation or safe-haven demand will appear here.</p><small id="event-source"></small></article><article><div class="eyebrow">POSITIONING & FLOWS</div><div class="position-row"><b>CFTC managed money</b><strong id="cftc-net">—</strong><small id="cftc-meta">Weekly data</small></div><div class="position-row"><b>Gold ETF flows</b><strong id="etf-flows">—</strong><small id="etf-meta">WGC data</small></div><div class="position-row"><b>Central banks</b><strong id="cb-data">—</strong><small id="cb-meta">Official-sector data</small></div></article></div>
-  <div class="flow-panel"><div class="eyebrow">LARGE PLAYERS · VERIFIED FLOWS & POSITIONING</div><div class="flow-grid"><article class="flow-card"><span>COMEX FUTURES</span><b id="flow-comex">—</b><small id="flow-comex-meta">CFTC positioning · weekly</small></article><article class="flow-card"><span>CHINESE GOLD DEMAND</span><b id="flow-china">—</b><small id="flow-china-meta">Shanghai premium / official data</small></article><article class="flow-card"><span>CENTRAL BANKS</span><b id="flow-central">—</b><small id="flow-central-meta">Reported purchases / sales</small></article><article class="flow-card"><span>GOLD ETF INVESTORS</span><b id="flow-etf">—</b><small id="flow-etf-meta">Reported fund flows</small></article></div><p class="flow-note">These are reported positioning, inventory or flow measures — not a live list of individual whale orders. Each figure keeps its source date and reporting delay.</p></div><div class="news-ledger" id="news-ledger"><div class="eyebrow">LATEST VERIFIED GOLD-RELATED HEADLINES</div><div id="headline-list"></div></div><div class="macro-bottom"><span id="connection">CONNECTING</span><span id="source-health"></span><button id="refresh" class="button" type="button">REFRESH DATA</button></div>
- </section>
-</main><script src="site.js?v=nightdesk-10"></script></body></html>
+  <div class="event-readout">
+   <div class="eyebrow">TODAY'S NEWS</div>
+   <h3 id="event-headline">US PPI — INFLATION RATE</h3>
+   <p id="event-explanation">Waiting for the November producer-price inflation report. Before release, we compare the actual number with the forecast. Softer inflation can ease pressure on gold if the dollar and yields fall; hotter inflation can pressure gold if they rise.</p>
+   <div class="event-numbers" id="event-numbers">Forecast and previous reading loading…</div>
+   <small id="event-source"></small>
+  </div>
+  <div class="flow-panel">
+   <div class="eyebrow">WHAT THE BIG PLAYERS ARE DOING</div>
+   <p class="flow-note">Each group is shown separately. Green means reported buying pressure; red means reported selling pressure. If a source is delayed or does not publish trades, it will say so — no guessed whale activity.</p>
+   <div class="whale-list" id="whale-list">
+    <article class="whale-row"><b>COMEX GOLD FUTURES · MANAGED MONEY</b><strong>Checking CFTC report…</strong><small>Weekly positioning, not live orders.</small></article>
+    <article class="whale-row"><b>CHINESE BANKS & SHANGHAI GOLD MARKET</b><strong>Not reported</strong><small>We need a dated bank disclosure or Shanghai premium data.</small></article>
+    <article class="whale-row"><b>CENTRAL BANKS</b><strong>Not reported</strong><small>Official purchases and sales are published with a delay.</small></article>
+    <article class="whale-row"><b>GOLD ETFs & LARGE FUND INVESTORS</b><strong>Checking latest report…</strong><small>Fund flows, not individual live orders.</small></article>
+    <article class="whale-row"><b>BULLION BANKS & OTHER INSTITUTIONS</b><strong>Not reported</strong><small>No verified public live buy/sell tape available.</small></article>
+   </div>
+  </div>
+  <div class="future-watch">
+   <div class="eyebrow">WHAT COULD MOVE GOLD NEXT?</div>
+   <div id="upcoming-events"><p>Loading the next important US releases…</p></div>
+  </div>
+  <div class="news-ledger" id="news-ledger"><div class="eyebrow">TODAY'S GOLD NEWS & PROFESSIONAL VIEWS</div><div id="headline-list"></div></div>
+>
