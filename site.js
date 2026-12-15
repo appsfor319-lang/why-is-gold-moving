@@ -60,14 +60,6 @@ function renderBrief(d){
   const change=n(swaps.weekly_net_change);
   add("COMEX · SWAP DEALERS","NET "+(swaps.net>=0?"LONG ":"SHORT ")+Math.abs(swaps.net).toLocaleString("en-US"),change===null?"LATEST COT POSITION":(change<0?"NET SHORT INCREASED "+Math.abs(change).toLocaleString("en-US"):change>0?"NET SHORT REDUCED "+change.toLocaleString("en-US"):"NO NET CHANGE"),change<0?"sellers":change>0?"buyers":"neutral","CFTC · "+reportDate);
  }
- if(other&&n(other.net)!==null){
-  const change=n(other.weekly_net_change);
-  add("COMEX · OTHER REPORTABLES","NET "+(other.net>=0?"LONG ":"SHORT ")+Math.abs(other.net).toLocaleString("en-US"),change===null?"LATEST COT POSITION":(change>0?"ADDED "+signed(change):change<0?"CUT "+signed(change):"NO NET CHANGE"),change>0?"buyers":change<0?"sellers":"neutral","CFTC · "+reportDate);
- }
- if(producers&&n(producers.net)!==null){
-  const change=n(producers.weekly_net_change);
-  add("COMEX · PRODUCERS / MERCHANTS","NET "+(producers.net>=0?"LONG ":"SHORT ")+Math.abs(producers.net).toLocaleString("en-US"),change===null?"LATEST COT POSITION":(change>0?"NET LONG INCREASED "+change.toLocaleString("en-US"):change<0?"NET LONG REDUCED "+Math.abs(change).toLocaleString("en-US"):"NO NET CHANGE"),change>0?"buyers":change<0?"sellers":"neutral","CFTC · "+reportDate);
- }
  if(china.pboc_buying_streak){
   add("CHINA · PBOC CENTRAL BANK",china.pboc_buying_streak.toUpperCase(),"REPORTED THROUGH "+String(china.pboc_as_of||china.report_date||"LATEST MONTH").toUpperCase(),"buyers","WORLD GOLD COUNCIL · MONTHLY");
  }
@@ -82,6 +74,7 @@ function renderBrief(d){
   const key=textSummary.match(/.{0,90}(?:outflows?|inflows?|shed|added|rose|fell|declin\\w*).{0,130}/i)?.[0]||textSummary.slice(0,210);
   add("GLOBAL GOLD ETF FUNDS",key.trim(),String(etf.data_as_of||etf.report||"LATEST WGC REPORT").toUpperCase(),direction,"WORLD GOLD COUNCIL");
  }
+ add("BULLION BANKS · OTHER INSTITUTIONS","NO PUBLIC LIVE TRADE TAPE","INDIVIDUAL BANK ORDERS ARE NOT DISCLOSED","neutral","NO VERIFIED INTRADAY SOURCE");
  if(!cards.length){
   add("INSTITUTIONAL POSITIONING","DATA UNAVAILABLE","WAITING FOR VERIFIED SOURCE","neutral","");
  }
