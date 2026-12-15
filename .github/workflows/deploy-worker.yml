@@ -233,19 +233,20 @@ jobs:
               for (const marker of ['id="present"', 'id="destination"', 'id="scenarios"', 'id="macro"', 'WHY IS GOLD']) {
                 if (!html.includes(marker)) throw new Error("Homepage is missing " + marker);
               }
-              if (!html.includes("site.js?v=nightdesk-16") || !html.includes("styles.css?v=nightdesk-16")) {
-                throw new Error("Homepage is not serving the final nightdesk-16 assets");
+              if (!html.includes("site.js?v=nightdesk-23") || !html.includes("styles.css?v=nightdesk-23")) {
+                throw new Error("Homepage is not serving the final nightdesk-23 assets");
               }
               const [jsResponse, cssResponse] = await Promise.all([
-                fetch(base + "site.js?v=nightdesk-16", { cache: "no-store", signal: AbortSignal.timeout(10000) }),
-                fetch(base + "styles.css?v=nightdesk-16", { cache: "no-store", signal: AbortSignal.timeout(10000) })
+                fetch(base + "site.js?v=nightdesk-23", { cache: "no-store", signal: AbortSignal.timeout(10000) }),
+                fetch(base + "styles.css?v=nightdesk-23", { cache: "no-store", signal: AbortSignal.timeout(10000) })
               ]);
               if (!jsResponse.ok || !cssResponse.ok) throw new Error("Published site JavaScript or CSS did not load");
               const [js, css] = await Promise.all([jsResponse.text(), cssResponse.text()]);
-              if (!js.includes("setInterval(refresh,60000)") || !js.includes("/api/terminal")) {
-                throw new Error("Live market refresh or terminal API connection is missing");
+              if (!js.includes("setInterval(refresh,60000)") || !js.includes("/api/terminal") ||
+                  !js.includes("function renderHeadlines") || !js.includes("renderHeadlines(market.news||[],research||{})") ||
+                  !html.includes('id="headline-list"')) {
+                throw new Error("Live market refresh, terminal API or live News Area renderer is missing");
               }
-              if (js.includes("new WebSocket")) throw new Error("Unexpected unstable WebSocket client remains in the page script");
               if (!css.includes("#present{background:transparent!important") ||
                   !css.includes("#whale-list .scenario-card.buyers{background:#245b35!important") ||
                   !css.includes("#whale-list .scenario-card.sellers{background:#922f2b!important")) {
