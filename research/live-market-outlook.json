@@ -1,8 +1,8 @@
 {
   "source": "Automated multi-source market snapshot",
   "snapshot_type": "live_heuristic",
-  "snapshot_date": "2026-12-18",
-  "updated_at": "2026-12-18T23:37:39.085Z",
+  "snapshot_date": "2026-12-19",
+  "updated_at": "2026-12-19T02:45:07.876Z",
   "live": true,
   "engine": "XAUS gold spot + cross-market Yahoo data + headline keyword heuristic",
   "caveat": "Automated quote snapshot, not calibrated prediction or verified analyst consensus. Each market input includes its own timestamp and freshness; stale or timestamp-unverified inputs are excluded from the heuristic. Headline links are Google News RSS redirects, not verified original article URLs; publisher labels are feed attribution. Check timestamps and broker price before decisions.",
@@ -12,10 +12,11 @@
       "Gold",
       "DXY",
       "Silver",
-      "US 10Y nominal yield",
       "WTI oil"
     ],
-    "stale_inputs": [],
+    "stale_inputs": [
+      "US 10Y nominal yield (as of 2026-12-18T19:20:00.000Z)"
+    ],
     "headline_window_hours": 48,
     "headline_link_limitation": "Google News RSS redirect links; original article URLs are not verified in this snapshot."
   },
@@ -84,14 +85,14 @@
       "detail": "5-day 0.85%"
     },
     {
-      "bias": "negative",
+      "bias": "unknown",
       "title": "US 10Y nominal yield",
-      "detail": "5-day move 0.11 points"
+      "detail": "Excluded: stale or timestamp-unverified nominal yield"
     },
     {
       "bias": "positive",
       "title": "Headline tone",
-      "detail": "5 positive / 2 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
+      "detail": "5 positive / 4 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
     }
   ],
   "analyst_consensus": {
@@ -107,8 +108,8 @@
       "high_5d": 3748.2,
       "low_5d": 3632.7,
       "source": "XAUS spot API",
-      "as_of": "2026-12-18T23:36:59.431Z",
-      "age_seconds": 40,
+      "as_of": "2026-12-19T02:44:53.028Z",
+      "age_seconds": 15,
       "freshness": "fresh"
     },
     "dxy": {
@@ -116,7 +117,7 @@
       "change_5d_pct": 0.8546607554805741,
       "source": "Yahoo Finance",
       "as_of": "2026-12-18T21:59:58.000Z",
-      "age_seconds": 5861,
+      "age_seconds": 17110,
       "freshness": "fresh"
     },
     "silver": {
@@ -124,32 +125,64 @@
       "change_5d_pct": -0.5307477722290788,
       "source": "Yahoo Finance",
       "as_of": "2026-12-18T21:59:56.000Z",
-      "age_seconds": 5863,
+      "age_seconds": 17112,
       "freshness": "fresh"
     },
     "us10y": {
       "value": 4.979000091552734,
-      "change_5d_points": 0.10599994659423828,
+      "change_5d_points": null,
       "source": "Yahoo Finance",
       "as_of": "2026-12-18T19:20:00.000Z",
-      "age_seconds": 15459,
-      "freshness": "fresh"
+      "age_seconds": 26708,
+      "freshness": "stale"
     },
     "oil": {
       "price": 81.05000305175781,
       "change_5d_pct": 4.057008199860568,
       "source": "Yahoo Finance",
       "as_of": "2026-12-18T21:59:53.000Z",
-      "age_seconds": 5866,
+      "age_seconds": 17115,
       "freshness": "fresh"
     },
     "real_yield_10y": null,
     "headline_sentiment": {
       "positive": 5,
-      "negative": 2,
-      "net": 3
+      "negative": 4,
+      "net": 1
     },
     "headlines": [
+      {
+        "title": "Gold (XAU/USD) Price Forecast: Support Holds as Bullish Reversal Signals Emerge - FXEmpire",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNTJWNGZTWld1ZlZBZnY5X1h0dkktUV9aU1BRZTVtR0hJWFh0QmYzdXlwNDUzOGx5aGp6bG1JSUZBY1ItazdSQ2dGQ3JzQmlzY3BXRnhBQThsSlpOb0JfakVQb0ZDVHZkeDY3XzV2LVZJaldYa25tWDBReU04VjFRR195Nmg0cE5YUHptMmZoNDQwSjd1cFpfT3JsQm82Wng3d2dZWUUwOVRQbTNYYkRvX3JpZk9JcGNlUllxZXMwV0VWUUlHQ2c?oc=5",
+        "published_at": "Sat, 19 Dec 2026 02:12:05 GMT",
+        "source": "FXEmpire",
+        "publisher_home": "https://www.fxempire.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Price Forecast: Will 22-Carat Gold Fall to â‚¹90,000 Per Sovereign? US Interest Rates and China's Buying Strategy Under Focus,Gold Rate Today Chennai, Gold Price Forecast 2026, 22 Carat Gold Rate, Gold Price Fall, Gold Rate Prediction, Gold Price 9 - LiveChennai",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE40M2NpdlNFQU81REZqUHAtWjN1R2Q2cmkzM0VBbi0xbFItVjh5dEp5WTluMzVQQWdVMHNoSDBSSUFnVkF4ZG9pamUzT2ZWMWZvT3lVNVBGVXBoRkNiZWd6OXNvQ0hWbFR1enNTYnRYTlRVVkQ1UzNn?oc=5",
+        "published_at": "Sat, 19 Dec 2026 01:29:55 GMT",
+        "source": "LiveChennai",
+        "publisher_home": "https://www.livechennai.com",
+        "summary": ""
+      },
+      {
+        "title": "3 key factors I am watching for a turnaround in gold and silver prices - The Financial Express",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNG1tMzZFRnZnUnBodU4zNUVReTQycDhpb2hGdXNreFg4QmVSeGs3NXU3TzhzZ0szc2tLMTFPLWNvUm50UDRwX3pYMVZ3WURkNXlSUFdzdXhjeTd6NDc5SWVJQUg3VmpkdTBuT3FRQWctQko3dUFaTGNPM19md3JxbzRTTS1DWEdpRXM3b2szaDR2Vmo2ekIxWlN5dnYyY3p2cHRRbV81RmYxMEFXbjF6ZXBhUUNrOHZMbTRiQ3Jyb2ZmS0t6aWdUMF9B0gHQAUFVX3lxTFBvRTZ5MWE5MXVNN005MmFLU1Z6MWpMWnlrc19rcTV0NHVNUVdSYXpEQUxoR2pwWXdjZmk0b0FiQ2hOdFdqOEJJREdXU284ZEVzRGZJa2ZSc1NjZFEwZ3JpZVNpOXBLNVptZWU1OF9nY1ZOWXRPNWE2QmpTUGs5QUtLODBFOENiVVdQamhBRjU1d2VJV2MtN1dWLWZveXFrYzVNeGVBcXg1MVczSkNVQXVtbVUwc05nTUNIcXBLNUJNNHFhc0ZOVUJEbURJSDhZSlg?oc=5",
+        "published_at": "Sat, 19 Dec 2026 00:36:00 GMT",
+        "source": "The Financial Express",
+        "publisher_home": "https://www.financialexpress.com",
+        "summary": ""
+      },
+      {
+        "title": "Spot gold falls 1% on Dec 18 as dollar and bond yields rise - Nation Thailand",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9YeWljclN4U2REMHBDTHkxR1RoaWtuazNpMGZpVGJYRjRmWFVmb1pXUUQtVWdaRklIVEJsZU81aERrajNZcnQ1dnF0TW91T0JnS2dnbFVTdnZadThJQ09SUzdqR19IN0ptZGstZXJZRExGcTRpRnc?oc=5",
+        "published_at": "Sat, 19 Dec 2026 00:02:00 GMT",
+        "source": "Nation Thailand",
+        "publisher_home": "https://www.nationthailand.com",
+        "summary": ""
+      },
       {
         "title": "Gold price heads for second weekly loss on hawkish Fed signals - Mining.com.au",
         "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE03VjNiV25TUDBPa3h3cXpiQ05LQnVYaHd2RW9GZV9FVl8yZUNxOWgxOUw5TTNMZC1iZUJqNl9hLTVLQ1g3ZlkxVGFFLWtkb2Q5eENZSl9jSzRGeC1Vd09qMGZOS1E?oc=5",
@@ -159,11 +192,19 @@
         "summary": ""
       },
       {
-        "title": "Gold (XAU/USD) Price Forecast: Support Holds as Bullish Reversal Signals Emerge - FXEmpire",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNTJWNGZTWld1ZlZBZnY5X1h0dkktUV9aU1BRZTVtR0hJWFh0QmYzdXlwNDUzOGx5aGp6bG1JSUZBY1ItazdSQ2dGQ3JzQmlzY3BXRnhBQThsSlpOb0JfakVQb0ZDVHZkeDY3XzV2LVZJaldYa25tWDBReU04VjFRR195Nmg0cE5YUHptMmZoNDQwSjd1cFpfT3JsQm82Wng3d2dZWUUwOVRQbTNYYkRvX3JpZk9JcGNlUllxZXMwV0VWUUlHQ2c?oc=5",
-        "published_at": "Fri, 18 Dec 2026 22:23:35 GMT",
-        "source": "FXEmpire",
-        "publisher_home": "https://www.fxempire.com",
+        "title": "Gold Forecast: Gold Loses $3500 as Tariff Fears and Inflation Revive Rate Concerns - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOODB3cUpwRmVIYWhGRUhCbVdhejZGaXF3MHB4OHpSNEdsU24yeGxLSWNzdDAyNDZrak5UdkxBOXVDM3QxVkcySzk4WmpvU2lpekRLT3RFT2VFRXA3d1FwMWRsTU1OWURJS29BVTV2STFsaW90LTU1LWpfRzBqVXk1dVdjY1FodUdkeVIyY0g4eTd1empYRlVzeEl1UEMzLXZRWENTWlYyb2paa0dMN0JsX0tkY0hoNU9pR25VNGlBbUlGQ0Nsa2c?oc=5",
+        "published_at": "Fri, 18 Dec 2026 22:34:23 GMT",
+        "source": "Forex.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Wall Street stampedes to the sidelines ahead of the holidays; Main Street perfectly balanced with PCE on deck - Kitco",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM0FhS0V4cG5KdnBVMUxtVUtIaTFIbUg0YzE3LV9pVHdOMWttZnpuUm0tSHRDY05mR1c0bVZHMnROT3VRNGU1SHhka0xBYTR1Zl9SVGhsSWdoZjBKTGtRdnU1MnduM1FqN3YzSUk2SWViTERoWHF5azRNbks5djRVZ3pQR1d5ZUVMRTZsenhhYU1wRlBvb3J4NFhPSVVObnFfX3pEM0hOR3NsNkM3WFNlc2hOSTM?oc=5",
+        "published_at": "Fri, 18 Dec 2026 22:32:58 GMT",
+        "source": "Kitco",
+        "publisher_home": "https://www.kitco.com",
         "summary": ""
       },
       {
@@ -191,6 +232,14 @@
         "summary": ""
       },
       {
+        "title": "Gold Price Drops 30%: Is This the Right Time to Invest in Gold? - LiveChennai",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mcWVOc0JsbWlUSjdZWElCUHNoYmFaLXVWRFd2SDgxemc5Z2xtMG11b21ITlNHRFVQWFoyakR1Z3RGNG9Pa1Vqd3pndW9rMjNISlQ3dnhzLUNxWWQ3ZFltRFdld1lqUVdUVXRiOU5GWDRKLWpiSWl0eGhQdw?oc=5",
+        "published_at": "Fri, 18 Dec 2026 21:20:17 GMT",
+        "source": "LiveChennai",
+        "publisher_home": "https://www.livechennai.com",
+        "summary": ""
+      },
+      {
         "title": "Gold Price Today on December 18, 2026 - USA Today",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOYm5sbi15Y1VhT3ppZmlXaVFaMkx1WnhRS1lmWEoycV9sZGdtQVE2bWRnZkFzNUcyLWF2N19DWTJrQjliWXJFTkJmRHU0dGNhQ3NyQndBRkVFSHNRcXJTREZwZm5TNWJyRHliN3R0ZTVscWczTUNhT2ZVZXhydnBHOGUxLVpNeE5JVHQxVHMzQnp2T3NKcVlFWWM2dF9yVmFobm1v?oc=5",
         "published_at": "Fri, 18 Dec 2026 21:04:00 GMT",
@@ -215,14 +264,6 @@
         "summary": ""
       },
       {
-        "title": "Why Are Gold Prices Falling? Market Experts Explain the Key Reasons Behind the Decline - LiveChennai",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBDdTROMVVsWXVzNXFKenlNUFRFZUFoSWdEUGJvWTg3TEpyMmtfWTlsNE04cGJaWkZhZVBzWTNuLVhfdDlMLTdkS2lfS05ob0p3bUF3RnFkdHlNTkpNYmNMSTVvRjJVTEEwek8tQ19qYWphUQ?oc=5",
-        "published_at": "Fri, 18 Dec 2026 20:21:13 GMT",
-        "source": "LiveChennai",
-        "publisher_home": "https://www.livechennai.com",
-        "summary": ""
-      },
-      {
         "title": "Gold forecast: Fed decision and CPI could expose limits to dollar strength - Forex.com",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQSU9kUl9SNmxORktfTnhRcDAwWmVRekhOT3ZaWFhHVmtXSC1QVzBZMFdBSDhqLU9fSkZXYjFMRFB2REJqMHE4X1drcXNyWWZPMTVEWkhpUXdTT1RPeUFzX3oxQzE1RERhUnAxQWtDb3lkR2xsWmw1RVhUVXBwWjE0Rm9QWVVhc0puZ09pVVluT2cteC16TTRQa25HTXFpRnpaN1lVc18xblJ2Qkh6aVhaNzhzTld3N0ZZUHNXWA?oc=5",
         "published_at": "Fri, 18 Dec 2026 20:02:07 GMT",
@@ -231,19 +272,19 @@
         "summary": ""
       },
       {
+        "title": "Gold Price Bounces Off Session Lows to Trade at About $3,655 - FXDailyReport.Com",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxON0JSWnR5X1ZoVS1pY0ZQMDVYVkIzbEU2LUlWeWM5R0h2NVp5M2NfdHVRdG5tRFJ5WDZheldEZkQ2V3JOaHFGUTRSVzY0anhUbndWZTVnZGxJNVRzV1lneWFFTV9sa1pZejg2UWdYaUQwT0ZjQ3NWRkVERktERUsxVEdtcmZ1TFlwYm5BUm13?oc=5",
+        "published_at": "Fri, 18 Dec 2026 19:30:18 GMT",
+        "source": "FXDailyReport.Com",
+        "publisher_home": "https://fxdailyreport.com",
+        "summary": ""
+      },
+      {
         "title": "Gold Analysis: Is XAU/USD Losing Momentum? - Forex.com",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQc29VSjRMRGFMYkYxTmtvOG9iem5EU0lyOXBqT3NCUlhwYnlycmdqVVFVWUFubWl1UjdPOEhwRkd4WTZ6eGRsRDVaZldJdmVCS3FxVVJVS1VVY3VaMC1ZaDNNai13dS1HOUlqWXF6QU42SDhCNjZOWllpUmhtM0dURExlOXJ5VGF0aUlxemZIZzQ?oc=5",
         "published_at": "Fri, 18 Dec 2026 19:27:46 GMT",
         "source": "Forex.com",
         "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Bounces Off Session Lows to Trade at About $3,655 - FXDailyReport.Com",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxON0JSWnR5X1ZoVS1pY0ZQMDVYVkIzbEU2LUlWeWM5R0h2NVp5M2NfdHVRdG5tRFJ5WDZheldEZkQ2V3JOaHFGUTRSVzY0anhUbndWZTVnZGxJNVRzV1lneWFFTV9sa1pZejg2UWdYaUQwT0ZjQ3NWRkVERktERUsxVEdtcmZ1TFlwYm5BUm13?oc=5",
-        "published_at": "Fri, 18 Dec 2026 19:20:45 GMT",
-        "source": "FXDailyReport.Com",
-        "publisher_home": "https://fxdailyreport.com",
         "summary": ""
       },
       {
@@ -268,46 +309,6 @@
         "published_at": "Fri, 18 Dec 2026 17:15:27 GMT",
         "source": "TradingNEWS",
         "publisher_home": "https://www.tradingnews.com",
-        "summary": ""
-      },
-      {
-        "title": "Federal Reserve stance keeps gold subdued, as stronger US Dollar challenges safe-haven channels - Traders Union",
-        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa19WNFo3a2EwLWh3UEJ0NzBfLVpqX1NGMmh1MUw2djcxWnFDV3RlR2lhblNJTVdJQzFPOTlZakJHV2txbG5QQTE5N0hCMzBYeEdYNnJVb0RuOFVYYzZ5YzR3X2dvVVU4MDBoV25ncUkwejFfblV6MGQtZVIyWVNKWVNkZzU1dnRMZXJxaHh1dw?oc=5",
-        "published_at": "Fri, 18 Dec 2026 17:07:38 GMT",
-        "source": "Traders Union",
-        "publisher_home": "https://tradersunion.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold 2027 outlook: can XAU/USD regain its shine? - Forex Factory",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOYUdJcnM3Slo0c3B5R01pcXRpcUdHYUl5QTNMd0VXTm10UHhrbF9QVEU1UldVb1g0S1NWdlpremNSRUtRNEZtcGJLaWM1Rk9PNmhMOG9oSWx2TzZsQ3lEZ3RuUVluMHJ1by04WjZpMG5aVU14SExpOXcyek56dzZXQWVKdEZHTDlVNjlsaDd0VUbSAZYBQVVfeXFMUFo0V2dzRGR0MnQzRTRKU2VVaWJRTHJBNU51VXhUWkEtb0dMTjZKTGgyeTZVQ2E1alF5R1RxblNHMlZBRnhnMEl1dkpUMU1OaEtSSkpVd08zUFJ1VUN0YzVCMXhfTmdPSTliMUtOTnZ5QVRXX293RW1fekVvU05xRVBHb2lTckVGc2djRDR0Z1ZyS2V4bkJ3?oc=5",
-        "published_at": "Fri, 18 Dec 2026 16:46:00 GMT",
-        "source": "Forex Factory",
-        "publisher_home": "https://www.forexfactory.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Forecast: Gold Loses $3500 as Tariff Fears and Inflation Revive Rate Concerns - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVFdBVkloTkx2NDlieklpZzZJSGs2c0lWZHo1Unl1cDZGUE1SRTlkMEh3RmJ4T2lFX3Via29nOFFZUUpTNW03YjJlaTN5Q1NnVkg4SUlMUklhVnFyaUo3QWM0dWlVTmpTdjhrSlhwYmZUOEdBNm1pSFQtdENqd21iSlE5andPdGpGR2RYMW1xQXlOM0xHTVlMeC1uR0NVWHloQktfMVZuUWlMbGljR1pycVZyNnJFUHE1V0ZGOVgwQ01RQQ?oc=5",
-        "published_at": "Fri, 18 Dec 2026 16:42:48 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold forecast: XAU/USD steadies as the dollar rally runs out of steam - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbzFIOGwyb0JnaGJ3VzFnb284SThKMkhOQk1NV0IyeC1NVmtkVTltVEx1bldrTmJuakxhb3l6VU5lT2MzdnJNRkl5eGN5Q2t4QkFmX1AwX3RxUmlHSFphdzVoM0VkWEhTV0ozMDRkaVBvdWxkYTREMm5rWDdkbU1YUURmSzdZeFlQUlFoUlloTmxYdFkwMWJpNFRrZkxvdWpiUVFFLUxCZlZLZUlKYTFReTJ5VTNJZw?oc=5",
-        "published_at": "Fri, 18 Dec 2026 16:42:35 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Prediction: Will Gold Continue to Rise in September 2026? - LiveChennai",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBkSkRPUEl5alRNZmlSRUFrcGdCN2o5UVR6TDBWb0l4V1hnZkc3TjF2WDFNMEJvS1JsTjNFVElVSEN0Tm9VMWhPV3A1NGFGMzlTUlp0MHlZWGhJcGNBenRreXp2MXJ6Rmk5SUlNTFJaWllrZWtBZXZ4dVNR?oc=5",
-        "published_at": "Fri, 18 Dec 2026 16:25:06 GMT",
-        "source": "LiveChennai",
-        "publisher_home": "https://www.livechennai.com",
         "summary": ""
       }
     ]
