@@ -2,7 +2,7 @@
   "source": "Automated multi-source market snapshot",
   "snapshot_type": "live_heuristic",
   "snapshot_date": "2026-12-20",
-  "updated_at": "2026-12-20T05:49:39.283Z",
+  "updated_at": "2026-12-20T11:17:53.643Z",
   "live": true,
   "engine": "XAUS gold spot + cross-market Yahoo data + headline keyword heuristic",
   "caveat": "Automated quote snapshot, not calibrated prediction or verified analyst consensus. Each market input includes its own timestamp and freshness; stale or timestamp-unverified inputs are excluded from the heuristic. Headline links are Google News RSS redirects, not verified original article URLs; publisher labels are feed attribution. Check timestamps and broker price before decisions.",
@@ -12,10 +12,10 @@
       "Gold"
     ],
     "stale_inputs": [
-      "DXY (timestamp unavailable)",
-      "Silver (timestamp unavailable)",
-      "US 10Y nominal yield (timestamp unavailable)",
-      "WTI oil (timestamp unavailable)"
+      "DXY (as of 2026-12-18T21:59:58.000Z)",
+      "Silver (as of 2026-12-18T21:59:56.000Z)",
+      "US 10Y nominal yield (as of 2026-12-18T19:20:00.000Z)",
+      "WTI oil (as of 2026-12-18T21:59:53.000Z)"
     ],
     "headline_window_hours": 48,
     "headline_link_limitation": "Google News RSS redirect links; original article URLs are not verified in this snapshot."
@@ -92,7 +92,7 @@
     {
       "bias": "mixed",
       "title": "Headline tone",
-      "detail": "3 positive / 3 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
+      "detail": "1 positive / 1 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
     }
   ],
   "analyst_consensus": {
@@ -108,21 +108,153 @@
       "high_5d": 3748.2,
       "low_5d": 3632.7,
       "source": "XAUS spot API",
-      "as_of": "2026-12-20T05:49:33.020Z",
-      "age_seconds": 6,
+      "as_of": "2026-12-20T11:17:29.573Z",
+      "age_seconds": 24,
       "freshness": "fresh"
     },
-    "dxy": null,
-    "silver": null,
-    "us10y": null,
-    "oil": null,
+    "dxy": {
+      "price": 106.44100189208984,
+      "change_5d_pct": null,
+      "source": "Yahoo Finance",
+      "as_of": "2026-12-18T21:59:58.000Z",
+      "age_seconds": 134276,
+      "freshness": "stale"
+    },
+    "silver": {
+      "price": 43.138999938964844,
+      "change_5d_pct": null,
+      "source": "Yahoo Finance",
+      "as_of": "2026-12-18T21:59:56.000Z",
+      "age_seconds": 134278,
+      "freshness": "stale"
+    },
+    "us10y": {
+      "value": 4.979000091552734,
+      "change_5d_points": null,
+      "source": "Yahoo Finance",
+      "as_of": "2026-12-18T19:20:00.000Z",
+      "age_seconds": 143874,
+      "freshness": "stale"
+    },
+    "oil": {
+      "price": 80.69000244140625,
+      "change_5d_pct": null,
+      "source": "Yahoo Finance",
+      "as_of": "2026-12-18T21:59:53.000Z",
+      "age_seconds": 134281,
+      "freshness": "stale"
+    },
     "real_yield_10y": null,
     "headline_sentiment": {
-      "positive": 3,
-      "negative": 3,
+      "positive": 1,
+      "negative": 1,
       "net": 0
     },
     "headlines": [
+      {
+        "title": "From the Worst Year in 13 Years to Potential Rebound: What Analysts Forecast for Gold - Incrypted",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYmd0Y09PdWpsZTBzZHRiNy1fcHNERV9BeVA3Zzhsc045bGtfTFR2ZTJNTU5WWkRWYzRXZVl0UTRPYmxRajZkVlkwbXFVYko1RldNaXk3WU91ZDJMalJ6VUtOUHpCc05mNXN5SXZ6Q1BBZG5UV2lDUE80a25xaVNBZGpvTUNZemtfM000ZHZfdjNHYWlRWE9WdlJyd05Bb3paSjVVTWxOMXh5ZE54TWc?oc=5",
+        "published_at": "Sun, 20 Dec 2026 09:41:29 GMT",
+        "source": "Incrypted",
+        "publisher_home": "https://incrypted.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMFRFUGpnenJIYThPQlgyYndUTlNyaGtTUW5JVmc1elFGVzZmQ3UwU2FONkVKZnJqSUNKOTNOc2YwUDY0OFVBTV9PenZRNFZpYlF4NEcwbmVYQXJWWEhqWVJhUm1WWERuNGZoOE8tU1V1a0lvTWxadm94Zm5TU0VQYlBDSWNQYTZUSzk2LXdWR3REYmhua3FfOTVjN3E?oc=5",
+        "published_at": "Sun, 20 Dec 2026 09:25:28 GMT",
+        "source": "Forex.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Rate Today: Gold and Silver See Sharp Correction in 2026, What Could Prices Look Like in 2027? - theopenpress.in",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBrbXUxRld1cHdUdV9QZXdhUDZ2UkNwbWJvNzgxVlJXemUzQlJnQnEwTjdqeXEwUlFaVzRVT1pQYUNCX21MbGZMU2xnaW1wdzBibGRTeEN0TFRBX1FlWU9rZ1lLQzdjU05aQ242WW53X0xvSHh6UEVFR3ZGNHQwdEk?oc=5",
+        "published_at": "Sun, 20 Dec 2026 09:10:00 GMT",
+        "source": "theopenpress.in",
+        "publisher_home": "https://theopenpress.in",
+        "summary": ""
+      },
+      {
+        "title": "Gold price forecast: Yellow metal rates log 2nd weekly fall | What investors can expect in New Year 2027? Experts views - Livemint",
+        "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOR3NJbnVBVGUtSk1YMXo3QWJISjdwRlJYOExLOGRIQUtSMnduWnc1RV92WmVHdWV1X056Mjl3TTFyeTVmYTZHZGNYdUE0UXNJRTBDZWIweXhSbWIwTE9hb09hWHJQYXlzQUVyLV9sbkx6NEFJbmdYN25EaGJGY0pzUkNIY21wUVNlQUdlbXRwUHNHLTRkXy1od3B2OGk4SC1IRWszUWFzeDJiWnpIVl92X0xZR2JyVkJHSXRBeE1Pc2JBaXp2SDBuQk81MzhmdFdWUURkSkFNRDhGWkdDSG8wU05wVlBqQ3FKWE5xR3BnLVIyY1RmS3VZclVqSUR5U0JDWHRCMFFnd1Z6ZUXSAZACQVVfeXFMUENtQ1I5Q1plaWpLU3dIcVcwaU00aExyT0Q2YVdBYWJnMGc3MVQ5Qzdtb2t0SXZYWlNMRnJNa3hqcVdPckp1OUtlM0ZFT1VrcHhXUFpLTDc1VGU0M18zcGNDZ2tDRDV2SWJBZE52MlE5ODB3X3cyTngxYkNJbElSZzNrS1F4NkJiZ1hKSVJYa19INmRiVzVMbHc5MFFVUXlYNFJiN1VJWnMxSnpTMGFWU3VrcFZPUkU0WnhiekQ4c1hTb0dmYUlqUXFHSWp5dlc1MzJBWUZuYW5SVFZnWks2dDl3cTFQMm9CLTMteDQ2VjJEeHZPaGVRa2o0cU8zaEw1LVc5MkwzSUtjS3dtUlpick8?oc=5",
+        "published_at": "Sun, 20 Dec 2026 08:25:47 GMT",
+        "source": "Livemint",
+        "publisher_home": "https://www.livemint.com",
+        "summary": ""
+      },
+      {
+        "title": "Bitcoin forecast: quantum computing fears drag BTC to $50,000 - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVnJYNGxIelpwNEdTZ3ZoaDdBU1BmeTJaMGN4Qm1UT1Bqd2lFYXNhVE1wdnN2dmJ4dXM4Qk9OQ0Z5ODcydkwtc2NvVUVvcXhydzVJUDdSVmV3aVF2eDl2ai1fMTc0SGc4QWRZend5amZfQ1FHRGE0anFFb3ZXTzhrSzRhZFJwaTlDSkFHTEd3N1ozTDg5MzlYR3FVbXdiUmlLU013TE13?oc=5",
+        "published_at": "Sun, 20 Dec 2026 08:24:04 GMT",
+        "source": "Forex.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold forecast: XAU/USD under pressure as dollar hits 2026 high on weak global data - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObUFRdXFlNW9uNFlPYmx5YmZPal9tbHFobTJWT0VScndpZW5MLUVoWGp2Q3pHRHFDSS04SzFaTWFyT2FhaWRDZ2F1a3hVQktjV1hTU1p4bGdXalBQVU5pbFF0eG5MS2pzV2Y0a1VaU0pZeFFTd2w5ZThaM2FxZ2ZhUWtPcWgxM24xM0RBSFdZVl95RTg3MXJ4V1JIWmpTZGZJSWozMjlXalAzaUNBQk56MEV5YWdMd3VVdXZVWkxVTC1CLVBiUDZV?oc=5",
+        "published_at": "Sun, 20 Dec 2026 08:18:51 GMT",
+        "source": "Forex.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Forecast: Dollar Strength Challenges XAU/USD Once Again - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ3kyTDloUUNVM0FWRGtmcjZtZE55WHZUcW8tb1J6REJkcGZMVWpoMV9rSjBMcF9mOG02bWlGLWFmX3lPVUxldzZHMUN1b2d5TkVtaVpJbjBqT3pjR0hUTGs0S29fa2drTjdwNVJsWE92XzJfRHpIX0J0dGU3bzBsX1RmM1FzXzBiOEl1T2F4RXI3R3FsVE03LVkyME5CUnppMjlwZ2ZncUtDdw?oc=5",
+        "published_at": "Sun, 20 Dec 2026 07:40:02 GMT",
+        "source": "Forex.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Stock market outlook for upcoming week Dec 21-25: US inflation data to FII flows - 5 factors to dictate Sensex, Nifty - Livemint",
+        "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOempJWkMyVWNuaGdROE8tQ093V1RwcXlVTHZpanFydnNmNUJrc04zYzlMMVEyYjlCOEhycWttcjRpdkF2SkRyUlVQak9VNjFhcVZLcWhaVTVvUnE1bXdHdGZyM0RfQmR6TlpTdzk1ZjhuTHZhTFVEaEE3ekRHU19BN3k1SUhCVlZIcUYwRkNiYnRzNmktekl5endMLTZzT1ZUNVZVcUdweHR0TFJXY0QtWjNvN3laTDFBdUJNOUhuTGYzd2I2OEc5cF9jek5Xd1dQbUdMWXZ4YTdTM2duT3VJbkw5RnpTX2pZSmg5YURWanBtel9ZY2x6T3lZNGpUMW9rdjZUc1hmMWFub3RUZnlnX9IBlgJBVV95cUxPVnVHVGZzY09LcHdKQkJzaC1zaWNhd25ydUc2SFhjZTZBNlhhbm9VNTZMVDdIQk1vU2lKUE5ZRDU0TGNmRWpQNy1RMTktNy1hT3lrRUs2VjhmdzVvdDZ6VGxqSVBxbk9YaDhTcEhtQUExV0sxR0JrYjVqM0VLTUxDRUpETjQ1SmpONENGWXpsbjVPMTZxTExGSFZUWF9LMVlhYW8tcUtoTkxJWi1Ga1RueXl2ejlhZ3VFZERPTmszNzFXSnBpb2U4YmdDbnlSbEY2SDE5ZlEzZC0zaTA0N3NucTktejdIWnY5QjlmbURXcTR0N1VFd0hwQUxpdF9sVGRoN2VkbzNQYkFsTkRqVG95aTg3ZGtMUQ?oc=5",
+        "published_at": "Sun, 20 Dec 2026 07:38:37 GMT",
+        "source": "Livemint",
+        "publisher_home": "https://www.livemint.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold's Rebound Fizzles as Dollar Firms, With Official-Sector Sales and Quiet Asian Demand Adding to - AD HOC NEWS",
+        "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQMmJlLVRMRGw0QVRhZ0lCd255dkZCbXlKeWpCRHRtZmhOUzVyRDNnQ3lHVl92c2ktU05sRzNvQTFvY2ZZWDE4TURvOWh6LTN3cWRrSWtnb2lvSlduc0VBeE1LWGt2eXAwaklld2xaTVl4WkgzdnExa0ZWVEhneThUbEtxNUhDenJuZFBpRGVyR0cyY3BQV3A0a3VyaGotTEFocW1kN2hiNFhrT2plM0w3MV9rYXYwbUF5emdwRGhVa0g3MXFkNllsT0NiSzJJNzUwZnhVTjJnc3V5T2FOUE9sVU5tTS1TazN3cFpIQTM4WklxTzlTaWhHdXVYT0U3NGs?oc=5",
+        "published_at": "Sun, 20 Dec 2026 07:12:04 GMT",
+        "source": "AD HOC NEWS",
+        "publisher_home": "https://www.ad-hoc-news.de",
+        "summary": ""
+      },
+      {
+        "title": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control? - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPdjNHR2pZMmZTUVBYQkpSc1lLTEJ1LUNfb0ZLb21WQVd4Z3VvekEtX2FfM01xOE1CV21CazQ0RDFudzNPUDg1ZXJaUklteEpQRnhrQzZtc01DSmdSd1VuNjAxekRfc3ZmdXlIdG1BYW5KQmRrSkl3aTladng5U0tPWDFCS19DX0dYTnQ5Wkt2cmNrTEExSDl2aEQzeV9rWE1DSHRvUEZXUE5McktvTDZYUDJmTmNPNFdVRXIzcHpZOVRzdlJNbTl4MDNxVnlScjJaTnlyVzRfZy0?oc=5",
+        "published_at": "Sun, 20 Dec 2026 07:07:26 GMT",
+        "source": "Forex.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Price Today $3,657: Only 3 of 13 Analysts See Gains - FinanceFeeds",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVXY3M3lYdjNYS1E4SFRXZHppd3hmR2JBZ251VzNnSlB2aUh3bDQyRmtTOXBvV1BuLXFISnBHajl0QU1aSjFIeGpWM3B2YzZnR2ZrbE1kVXBRX2NZZ3JZYkNlazRBTEE1Vi1mYkttTXp1Tl9Xemp2bjVFMUNoMEpCbm10azlCUmtiWDRfeldfZXFydXFqSmtkSGQzRVQ5b0lURWFBcmNCUktGblctV2YyR3FRM0x1Y1U?oc=5",
+        "published_at": "Sun, 20 Dec 2026 06:56:44 GMT",
+        "source": "FinanceFeeds",
+        "publisher_home": "https://financefeeds.com",
+        "summary": ""
+      },
+      {
+        "title": "GBP/USD, DAX Forecast: Two trades to watch - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVUd4VlVYWF96ZmdlWkNTSGVjUWVDd3Y1MDVOR2h1V0tTMlNjYXJ4TzVETEw2RXBQaXdDYmJiUDVZTGY2U3lHVHV3blEyRkJYTzhuYll2ekYyemlMNEZTOVdhSVBVSklVMVpWMUVpVXJFSVF4aTB0Sy0yNmZlRW1OTHNOMlFSQW5NbWg0djA3TzZFeEhiUndjdXh3?oc=5",
+        "published_at": "Sun, 20 Dec 2026 06:22:54 GMT",
+        "source": "Forex.com",
+        "publisher_home": "https://www.forex.com",
+        "summary": ""
+      },
+      {
+        "title": "Google Trends: ‘Gold rate today’ tops 2026 searches, but returns disappoint investors - The Financial Express",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONkdZTDFBc0NhcjZETjlzNUJKcTdvWTFQZkd3QTBqYUdJZ0xSTkRtNUJiY0hPcE9qVXZjRlZPeUJHTjBhX2lXcDJMT25JX19lZWR2QzcyVndfNkdLVmU2SFdRMjN2NEtQT3RnNkVoaEotclB2dXFwV1pGOWg2WWctc29TeF8xY3IxZGIxQmMwN3NxcVlpMGxiTUdTMnAzRmFSZzl6ai1nOEwtRzVQLUVwTkxxREw5MWdiQmw3MGdEWWVabDdnclhQUHlBZnk3RVVmYjY1atIB2wFBVV95cUxPYkFmMlEtTHRzaU5jbG1EaWNId3lFbG9kRmpaU2d5Q2tCMkd3ZHJMZ2ZBeUpTN01sbVd4ZTZJOTRCWG5LYVAzVk8xMU1ydDFLcTFNUDJwdWU5LWJ4WTRhelRHYkV6c1gweFBYOHpLbFQ5V1c3VmJKWjllU2tCdHByUnlKTHdVSWU3bkt5MmdXM2pnNllkaVlwdEM4TnBydXp0WjFzZnA0elBWQzVlYmp0S0F5YzNkOTZOdm1fSHlGamc2TGVpZktqYnFBV25tMndqRFNEeDFYdEhObnM?oc=5",
+        "published_at": "Sun, 20 Dec 2026 05:41:00 GMT",
+        "source": "The Financial Express",
+        "publisher_home": "https://www.financialexpress.com",
+        "summary": ""
+      },
       {
         "title": "Tokenized Gold Holders Increase Holdings by 52% Despite Sharp Gold Price Decline - Hokanews",
         "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1qWGR4NkV4bmdiOHRROXk2ZkJqWU80Q1ZHMWFUVU5YUnZEZV8zUVpMTTFVWTF3TmdhN0FhTzdjMFJ0NEJob3ZqUnQtTFJyTjg5UzJlZWVoUmpCZV9nbjlKTHJwMlE0ZU90SmFuSHRaUjMwQlFvQ3BaNQ?oc=5",
@@ -132,153 +264,49 @@
         "summary": ""
       },
       {
-        "title": "GBP/USD, DAX Forecast: Two trades to watch - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVUd4VlVYWF96ZmdlWkNTSGVjUWVDd3Y1MDVOR2h1V0tTMlNjYXJ4TzVETEw2RXBQaXdDYmJiUDVZTGY2U3lHVHV3blEyRkJYTzhuYll2ekYyemlMNEZTOVdhSVBVSklVMVpWMUVpVXJFSVF4aTB0Sy0yNmZlRW1OTHNOMlFSQW5NbWg0djA3TzZFeEhiUndjdXh3?oc=5",
-        "published_at": "Sun, 20 Dec 2026 04:25:29 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
+        "title": "Gold prices next week: Investors cautious, recovery expectations weaken. - Vietnam.vn",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNT3pLZDRjRllqd3BCbVhpc2RwcjNVcl9maWlKZjk3ZXhtS0VYMnZfRExHaWN3ZTI3VjIwQmY1WHpUNUxub3hwS2J5aEtzTjNXVUowNVRSbXJDQTEyeHJ6bzNZTERkNjBCS1FxdzhNMlF2SW41dUx6SVFCZ1JzbEhzNFM0TXc5WmVCWDBuT2VaMEFIUEdfTXc?oc=5",
+        "published_at": "Sun, 20 Dec 2026 05:13:54 GMT",
+        "source": "Vietnam.vn",
+        "publisher_home": "https://www.vietnam.vn",
         "summary": ""
       },
       {
-        "title": "Gold forecast: Fed decision and CPI could expose limits to dollar strength - www.stonex.com",
-        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONGlZV3l5T0hwTjBURlFJdXJ6aTlWLUsxUWk5TlBaZzBlZDl0Vl9DdFNTNy03elItUnZ6U3BoOEEwSU9fTENKMGdiRjFoR203TlhMSzBfSlRIT2FvRHBXR3kxNG9sZ1Q0Q1k2SE5zNVJTT2Q2UVV3SlRYbC0yR19qOEI1UXFGSkxxSUtYNVlqUWVvOXpXWDVmbDFZLXBzWmFYWWVqeFRrUTl4eS1nbHAyZWZfSTlRRTk3SjNGcjRR?oc=5",
-        "published_at": "Sun, 20 Dec 2026 03:05:15 GMT",
-        "source": "www.stonex.com",
-        "publisher_home": "https://www.stonex.com",
+        "title": "Gold price update today, December 20th: Gold loses support level at $3,700, Wall Street sees massive pullback, gold's resilience faces new challenge. - Vietnam.vn",
+        "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNWWc1SnpHY3oyNmQyT1JUMEFFTzJFV1hDVDJ1QnNXTEs5QzFOMDYwbGJlMGliempZWnFyVXcwOURsQXM2OTVYbFVncGMydGlXUlgyN1MwcXB3X1Y5RUUzY3ZueUtoWlJUeHdJdFo5RU44OFJCdEVnY1R6RzdKM0tMMUd2NFQ2SW1vOUtGUzREa2t1eVRUSWdvOFkxMEEzS1RScHpOdFRESXV1WW9RUVhoQkpqaXZGRjdJWm85SHRGMzNVby1yOW9MUFRvNWhnWGpkTUx6RXNtZU5sWlFqdk5MSGkweVJ2eGtoYi0xcFRR?oc=5",
+        "published_at": "Sun, 20 Dec 2026 04:55:36 GMT",
+        "source": "Vietnam.vn",
+        "publisher_home": "https://www.vietnam.vn",
         "summary": ""
       },
       {
-        "title": "US inflation test and West Asia tensions to drive commodities in Christmas-shortened week - Moneycontrol.com",
-        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOTmlWUE1XVzE4blAtNFE3LUZiaE4yRFhja1paeTIwb0hDTGJXZXEzem01TWlIVnFCN2F1R2FlMkxOQnMzdzhxWlJKaTNlenk3MXQ1aDBrc1R3cjBBREQ1aUNoaW1JYk0wck1rLXVhaVBJY0I1YjRUU0F3elpYVVh3bTkwOW1MWFFWWTUyeGdDb3Vycm8wQVhLY0JxWmVBVEdhYVo0akZFeW5FSjZaZkE4dEJqeUtzQUEtTTUxay1oSUJhU1JaTzBNSGlraVpPRWU1dVc3c3hlMl8wVWI0ZDlFY2JYcnJUWjBUMXE0VjdzNNIB9AFBVV95cUxQcTFPRjMzV3kwa1lwWWNwUEtaQlFkbXM3QXpoOW45RFlJMm0zUV83TllPdnk0ZHFhUW1fb2dFcmtoWElOamJJZEZzUXlydUVXbzdVVEhzRDRjOW1rX3BybEpxb000LXR4SVdpemJUMjVjZXlLcXRsNDhFMFdEQjBzay04ZkpweHlvbGJFZzhsRDlzY0hIcTdaRVRtMXdicUxrS2NqT05keDA4VE11SnFKTE9fYTB3S3ZnVEZ3RHRnRHdVaXlEWWh5QXBrZ2h1dDhjYVZGbDkxT3I5VVdHaWN5a0lKdUlNRXduZWMyZ1praEVJM3Vz?oc=5",
-        "published_at": "Sun, 20 Dec 2026 01:42:09 GMT",
-        "source": "Moneycontrol.com",
-        "publisher_home": "https://www.moneycontrol.com",
+        "title": "Week ahead: US inflation, Crude oil prices, NIFTY50 weekly expiry and FIIs activity among key market triggers to watch - Upstox",
+        "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQX0hnTG9kMnBZcWp1R0lVR1RsWVVLUlprd19OMWdtelR5OXFpVmE1SkNVWFlZaHpETlhYeWczLVRpSHUzRGNsdUdhbjBxNkxIb0VIcjZnN3U1M3otWVFueldDQ2w5WE5tQnpZSzZGQ1hCZERzQzFfUE9kSEJoaHVzZkg5UEhsUWh1M0lhb2FnUDFWNDFUU2gwYmxyR2FQSnRkNFZub0dQX1Z2dTlEVWs1SUNNb25JaExpU2k4SFUwS1hWekpFYk83UXRzVTNTU0p4TktWWHZLZ0RxVDRzMWVfU1pWcVVYN3hOVmpyVkNlVVVOTVpjQlN5cFFkOUdvN2RSNnBUQ1RiUTg?oc=5",
+        "published_at": "Sun, 20 Dec 2026 04:33:02 GMT",
+        "source": "Upstox",
+        "publisher_home": "https://upstox.com",
         "summary": ""
       },
       {
-        "title": "US Fed Raises Interest Rates: What It Means for Gold Prices and Global Markets - LiveChennai",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1YbFphS1E1UC1mVmFHb2ZCTzVGVExuTW5NWkpZUjdEYzJzNmR6endRbmZnRGNpeWlLUTFsbk5rNDVEY09ta1NPX2haWkc4aTY1X05teVp6dkhYM2VFQ0FWS2pQU0VJQTI3ZTFUcGUxUEFKUQ?oc=5",
-        "published_at": "Sun, 20 Dec 2026 01:27:42 GMT",
-        "source": "LiveChennai",
-        "publisher_home": "https://www.livechennai.com",
+        "title": "Gold prices next week: Pressure from the US dollar and a series of US economic data. - Vietnam.vn",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZFhoRUdyUklONDg4SFFpSVBNQ1VmMnJjb3pRcHhKWEFMVnlFVFhQVW1PVWdRcnNnN1A1OW1Id2tQazRQS0JRbkhicUVxWkxPRnBRUkVlYkZmbXNNdDFZVFVFLVdITFgxLXQtZFdkT2RCYy1LdjYtUWNzS0xSbjJXby1UZURHTVo0UEVlcWJiYnU1V1E?oc=5",
+        "published_at": "Sun, 20 Dec 2026 04:27:26 GMT",
+        "source": "Vietnam.vn",
+        "publisher_home": "https://www.vietnam.vn",
         "summary": ""
       },
       {
-        "title": "Gold Analysis: Is XAU/USD Losing Momentum? - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQc29VSjRMRGFMYkYxTmtvOG9iem5EU0lyOXBqT3NCUlhwYnlycmdqVVFVWUFubWl1UjdPOEhwRkd4WTZ6eGRsRDVaZldJdmVCS3FxVVJVS1VVY3VaMC1ZaDNNai13dS1HOUlqWXF6QU42SDhCNjZOWllpUmhtM0dURExlOXJ5VGF0aUlxemZIZzQ?oc=5",
-        "published_at": "Sun, 20 Dec 2026 00:23:51 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTlNxZkt6TGhtbUQ3WElNUzBVX3NhRTZtbGVHQWxzb3p0YWdmcTd2elItMnRzVlZuc3ZFX05GMzJXOWJjSVZvbkoxZ3lhamZLTVdPeXFzLTFaTkJCSnNGLXNFaUNtcVVtVWNVdHN6NURqU1M0MWtPS2YwM3ZabTREQUpMRFktdWRpSEtHRXNFc19nSTlsTVZvbUkzdnBLUDJlRVcyaUlBc1VZRzVCTE1Wc1RaSmpVaFNQeWFyNWpmUmdLUQ?oc=5",
-        "published_at": "Sat, 19 Dec 2026 22:56:06 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "EUR/USD Meltdown Hits 7 Weeks, 14 of past 15 as Bid Disappears - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNThtVXRjdVJXME1QZmZXNy1wRjVNSTMxelZXRmt1WXMzYWFTQ3BGOTBfWURrY3JEWFFvVGFtcjEzemdwSFd1SFRjTllZTjVTNnFPME95X05ObXgzZEZuMXJJbWNKQjF6ZmZtZDg5STBqSzhyS1d3ZjNBN2JEWFVMMnIxa2FzR19iSGtxM2dYYjQydF9xU0ZOVzg1U0xlU3IwdGFjRUw5SElpMWZG?oc=5",
-        "published_at": "Sat, 19 Dec 2026 22:56:06 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Forecast: Will 22-Carat Gold Fall to â‚¹90,000 Per Sovereign? US Interest Rates and China's Buying Strategy Under Focus,Gold Rate Today Chennai, Gold Price Forecast 2026, 22 Carat Gold Rate, Gold Price Fall, Gold Rate Prediction, Gold Price 9 - LiveChennai",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBGYVMwRVBpTVN5SHVIMTNnNllWZVFNZEU4Z1I3dFlUSmNlV3FSTmpYSTZGRkloM0hlV3ZzLU43bWlwcUktNldUZmRGc2psTmlFYzBvVXJGdlpLeC13cDNHT1ZMVUFiaXB1N3ZBVmIzVzVBV19lS3oxWmlR?oc=5",
-        "published_at": "Sat, 19 Dec 2026 22:32:03 GMT",
-        "source": "LiveChennai",
-        "publisher_home": "https://www.livechennai.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Tries to Turn the Corner but Bottoming Still To be Confirmed - www.stonex.com",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTXZmZVkxdEUxU3owdXpCM3A5alRGSGZqWDB3T1Y2TUJxUW1GbmVQWS1JVlJEenRoVzN3OVFjc1h3MmxpeW84clBHYTJYdF85ZjI2TTR2bDRPcTdfVkdOb0dYVzRLZGtZNlFKaENESC1VMTBQWTNLMzEzTXBrMlBKTlU0bVNNTGpRdFJLVm9RVUwycmRpRFB1dVVPZ3pYZm5TSW1nZkx5UXdTSlFfcUNYQm10UQ?oc=5",
-        "published_at": "Sat, 19 Dec 2026 22:05:57 GMT",
-        "source": "www.stonex.com",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "Crude oil forecast: WTI threatens trend break amid 2027 surplus fears | Technical Tuesday - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMXZSbVRiU3dad2V2WFVDNjZDR3Yxak82ZnlGMnNmNmJuN2l0dnNLYWhGOURoVFhRT0JXYmpTYVhwY0VYNXdDU3piSTdBV29tU0dzcC1xZThuNU9veF9UQnB3UVFJcm5odGVmVXF3NWlaTGR1VXJtU0xpVzRkcEhjb2FnWEVJNW15UlRTeHB1X1NJcVJGZlE3Z2gtNXZWVDhpZ0hGLWxlNTFtY1Bxel9GdHB3dW5hRlNYTUpJTmlORTlEOV9IWXZNTW53?oc=5",
-        "published_at": "Sat, 19 Dec 2026 22:00:00 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Forecast: Dollar Strength Challenges XAU/USD Once Again - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ3kyTDloUUNVM0FWRGtmcjZtZE55WHZUcW8tb1J6REJkcGZMVWpoMV9rSjBMcF9mOG02bWlGLWFmX3lPVUxldzZHMUN1b2d5TkVtaVpJbjBqT3pjR0hUTGs0S29fa2drTjdwNVJsWE92XzJfRHpIX0J0dGU3bzBsX1RmM1FzXzBiOEl1T2F4RXI3R3FsVE03LVkyME5CUnppMjlwZ2ZncUtDdw?oc=5",
-        "published_at": "Sat, 19 Dec 2026 21:02:02 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Today: Gold Ends Week Near $3,658 as Fed Hike Bets Threaten Christmas Recovery - FinanceFeeds",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdG1qYVJUbkR0bWVMNmp5STEySHFaLUJTcFpJTzN1WkVMQVN6S2YwMXFoY2h0SVVTN0NEd3BMWElkaHU0dk9Iek5GZTdzcnBiNlZlNHVlTDR6MVdNdEFDOGxtMmlnaDF3U2YzWm1saGJzZFp5cVVuVklxVnpOdnU3LXFmclB4XzdlZExKcnBoenI3M0Jkem5RRHkwOTkxelRWU0Z1M0s0TWh6a0JEd2xKR3V3?oc=5",
-        "published_at": "Sat, 19 Dec 2026 20:54:08 GMT",
-        "source": "FinanceFeeds",
-        "publisher_home": "https://financefeeds.com",
+        "title": "Opposite scenario shapes gold prices next week - Laodong.vn",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPYVJmUGVXdmlHOEhzejc3TVpQSFZobHNjc0FlZHE5NTJjLV9PUDF4V3JrbkZVMUdHRlYzOWN4aTlSUVExdGppc2psZmh6ckFPdWV4QzFuT1A1RXJDNC1XaFNGSTNtODBHNHRGVzNqSDlNLV9udlQ5RENhNFB4cTBuUUxMOWFqVEM2dUFVWU9uZHp4UC14UFFtQlVxdVNNek0?oc=5",
+        "published_at": "Sun, 20 Dec 2026 04:18:30 GMT",
+        "source": "Laodong.vn",
+        "publisher_home": "https://news.laodong.vn",
         "summary": ""
       },
       {
         "title": "Gold Price Drops 30%: Is This the Right Time to Invest in Gold? - LiveChennai",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBLcWZlME9XMWVMUDZpQVl3dmxGME9DOGRZMUpUQXBrSjktQ1picTR4TzFQVEp3UHlrVlNWUjRyRzVHR2Y5LWZGRU5zNzctNGY3VUxjY3Nvcko4T1FlOVJTRE5zWE5ZQW1fTEkxeENFc3RzNUE?oc=5",
-        "published_at": "Sat, 19 Dec 2026 20:42:57 GMT",
-        "source": "LiveChennai",
-        "publisher_home": "https://www.livechennai.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Bulls Seize on Warsh Remarks as Dollar Dumps - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVjVpNU5LNTlLNUtNX2txLU9QYm1CUTN2dWZEdnVXTlR1VzhkYVRDS0Q0dWx5YUxrd3JyVjZKUEZwOVZ3eWxNMl9XcC05Ymp4cnM0cUZrOHNCZUZDNURwMWh0cTg2a1FCN1psVXNDT3hudy1yVW44blMzNlhGeE9wWWRhT3hoTU42a3lCU1liaGxyNHk4MURLdA?oc=5",
-        "published_at": "Sat, 19 Dec 2026 20:37:41 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold outlook: XAU/USD struggles to find support as dollar extends rally - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQVdvOFRHUDhZd19hMDhDUjZnT1JGbDNobnFlQzI5N3h5cnpOMEw3U1k0TnVBZEdxaEtIWENCaU5ZRGJpd3hkM1p1TEZoVnVHNFZNZ0xITTNjd0Nlalk1WnRQNnRhMFVZZUlfTDlZbUNRWGRJMnN6V2luZDRCV1c0bktibHhpcUg3N2tQbnZiZU9GeTQzRi1MbmFOODktU1lkVGY3eDFxa2c1UF8yZTVBa01fQnRMamNi?oc=5",
-        "published_at": "Sat, 19 Dec 2026 18:06:50 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Prices Fall Below â‚¹1 Lakh: Will US Fed Interest Rate Decision Trigger a Further Decline? - LiveChennai",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE92Tl9fNjB5RTB3TnRFNUFXVEJLSmRLS3prMFQyQnd5SU5MSFJnRTlINjBnbUlNaTBPLU1tbW5rZXREbGp2blFXWE5QV0ZDM0V0cWc4djlPcGJHN2g1QXFQU2llclVxMjQzVjdwS0REZ0RGZHkwZFFnai1B?oc=5",
-        "published_at": "Sat, 19 Dec 2026 18:03:08 GMT",
-        "source": "LiveChennai",
-        "publisher_home": "https://www.livechennai.com",
-        "summary": ""
-      },
-      {
-        "title": "Shibariumscan Faces Another Cloudflare Outage as SHIB Forms Hourly Golden Cross - Hokanews",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPUHNveWphbDFnOUhpVzk0VVlKa2NPSFBXQ09jLUdXT0tsdFFmWFZsaXFfajFjSFNiLV80UzdqUTBfRE9NdmVkWEZCZjJRWXAxelVSc3BQUDVEWUcyMmdKTmNGUHJsN0FJY1JYcDd0WEoya3k4SGdWbG1MR3dwTjBhcklB?oc=5",
-        "published_at": "Sat, 19 Dec 2026 17:47:00 GMT",
-        "source": "Hokanews",
-        "publisher_home": "https://www.hokanews.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk - www.stonex.com",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOE1TR3RrakpFNzF0Zlc5NU1MT0hrc3cwOVpwdHN1Tk1QYXNzcEtnd0xrdF9qTi1hLXpEWEVPQURsbmpOaEljQnRJSWNtVnM4WFBfZGRIR2t5VzNjaHJzaDFzM3JFQXVrQkhvVV9YeW5oREc1dVoxcjNpRzNZcmh0bmVRSURlM0E1TWpxcmhCcERpY2dJalpBQjZGeFIzc0NjNDc0MjFZQU5iNkE3T0hvSmJqRE4?oc=5",
-        "published_at": "Sat, 19 Dec 2026 17:23:16 GMT",
-        "source": "www.stonex.com",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "How US Federal Reserve Interest Rate Decisions Affect Gold Prices in Tamil Nadu - LiveChennai",
-        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBDVm5fVHhWdS1haW5peWR1b2lycFZjLVFTeHd0Q0JqWGtudHZ0bk12MlIzcHpPWjNhcEZERERJRm1jTTVWeUdEZ2dieTI2V3BzMjFCUW5EMlhzQlZ5T00yalZubElfNVdJckl0M0FMMTdWaERvek0wVDQxaw?oc=5",
-        "published_at": "Sat, 19 Dec 2026 16:34:01 GMT",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ueEo2TFRvbE14d0s1eDJadXRNWTJIdDk2TlpKbVRJZnpVU2VjTWRPZzFHU2ZVNWNWb1kyaGpuSVlzcnBlTXJzRHc5TlIzZlBDY1hXcmhVc2V0Ml8zSUZoMlE4Z3J4aUJaMGZ6UFUwRmR2Tmc?oc=5",
+        "published_at": "Sun, 20 Dec 2026 04:00:39 GMT",
         "source": "LiveChennai",
         "publisher_home": "https://www.livechennai.com",
         "summary": ""
@@ -302,10 +330,5 @@
       "url": "https://news.google.com/"
     }
   ],
-  "errors": [
-    "dxy quote failed (optional)",
-    "silver quote failed (optional)",
-    "us10y quote failed (optional)",
-    "oil quote failed (optional)"
-  ]
+  "errors": []
 }
