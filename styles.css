@@ -252,3 +252,21 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 #whale-list .scenario-card{min-height:170px}
 #whale-list .scenario-price{font-size:clamp(28px,5vw,42px)!important}
 #whale-list .scenario-card h3{font-size:clamp(18px,3vw,24px)!important}
+
+/* OANDA market-hours header — placed first, above the live gold briefing. */
+.market-hours{position:relative;margin:0 0 24px;padding:clamp(18px,3vw,27px);background:linear-gradient(112deg,#190b0a 0%,#0d0808 58%,#1b0b09 100%);border:1px solid #76502b;box-shadow:0 16px 38px #0008;overflow:hidden}
+.market-hours:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 72%,#d7ad5010 72.1%,transparent 72.4%)}
+.market-hours>*{position:relative;z-index:1}
+.market-hours-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:13px}
+.market-hours-kicker{font:9px 'DM Mono';letter-spacing:.14em;color:#e06b5b}
+.market-hours-head h2{font:800 clamp(30px,4.5vw,46px)/.98 'Barlow Condensed';letter-spacing:.01em;color:#eee5d8;margin:6px 0 0}
+.market-hours-tag{padding:8px 10px;border:1px solid #79502c;color:#d7ad50;font:9px 'DM Mono';letter-spacing:.08em;white-space:nowrap}
+.market-hours-main{display:grid;grid-template-columns:minmax(220px,.75fr) 1.25fr;gap:20px;align-items:center;padding:14px 0;border-top:1px solid #43201b;border-bottom:1px solid #43201b}
+.market-hours-times span,.market-hours-times small{display:block;color:#aa9582;font:9px 'DM Mono';letter-spacing:.1em}
+.market-hours-times strong{display:block;color:#f1d9a0;font:800 clamp(34px,5vw,53px)/1.1 'Barlow Condensed';margin:5px 0}
+.market-hours-main p{margin:0;color:#d4c6b9;font:13px/1.8 Inter,Arial,sans-serif;max-width:650px}
+.market-hours-links{display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:13px}
+.market-hours-links a{color:#e2bd6b;text-decoration:none;font:9px 'DM Mono';letter-spacing:.06em}
+.market-hours-links a:hover{color:#fff0c4;text-decoration:underline}
+.market-hours-foot{margin-top:10px;color:#8f7d70;font:8px 'DM Mono';letter-spacing:.035em}
+@media(max-width:650px){.market-hours{padding:17px 14px}.market-hours-head{flex-direction:column}.market-hours-main{grid-template-columns:1fr;gap:10px}.market-hours-times strong{font-size:42px}.market-hours-links{flex-direction:column;gap:11px}}
