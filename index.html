@@ -5,7 +5,7 @@
 <title>Gold Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=nightdesk-23"></head>
+<link rel="stylesheet" href="styles.css?v=nightdesk-24"></head>
 <body>
 <main class="desk">
  <section class="market-hours" id="market-hours" aria-labelledby="market-hours-title">
@@ -22,6 +22,36 @@
    <a href="https://www.oanda.com/uk-en/trading/holiday-trading-hours/" target="_blank" rel="noopener noreferrer">HOLIDAY HOURS &amp; EXCEPTIONS ↗</a>
   </div>
   <div class="market-hours-foot">Schedule shown in New York local time · OANDA hours may vary by entity, platform and holiday.</div>
+ </section>
+ <section class="holiday-calendar" id="holiday-calendar" aria-labelledby="holiday-title">
+  <div class="holiday-head">
+   <div><div class="holiday-kicker">2027 · GOLD MARKET PLANNING</div><h2 id="holiday-title">HOLIDAY CALENDAR</h2><p>Dates when the London gold benchmark has no auction. These are warning dates for gold liquidity — they do NOT automatically mean OANDA XAUUSD is closed.</p></div>
+   <div class="holiday-year">2027<br><small>GOLD</small></div>
+  </div>
+  <div class="holiday-table-wrap">
+   <table class="holiday-table">
+    <thead><tr><th>DATE</th><th>DAY</th><th>HOLIDAY</th><th>GOLD BENCHMARK</th></tr></thead>
+    <tbody>
+     <tr><td>01 JAN</td><td>FRI</td><td>New Year's Day</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>26 MAR</td><td>FRI</td><td>Good Friday</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>29 MAR</td><td>MON</td><td>Easter Monday</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>03 MAY</td><td>MON</td><td>Early May Bank Holiday</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>31 MAY</td><td>MON</td><td>Spring Bank Holiday</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>30 AUG</td><td>MON</td><td>Summer Bank Holiday</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>24 DEC</td><td>FRI</td><td>Christmas Eve</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>27 DEC</td><td>MON</td><td>Christmas Day (substitute)</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>28 DEC</td><td>TUE</td><td>Boxing Day (substitute)</td><td><span class="holiday-status closed">NO AUCTION</span></td></tr>
+     <tr><td>31 DEC</td><td>FRI</td><td>New Year's Eve</td><td><span class="holiday-status partial">AM ONLY · PM CANCELLED</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="holiday-note"><strong>IMPORTANT:</strong> LBMA auction holidays are a benchmark calendar, not an OANDA CFD closure notice. OANDA may keep XAUUSD open, shorten its session, or close it independently. Check the broker notice before every holiday.</div>
+  <div class="holiday-links">
+   <a href="https://status.ice.com/publicdocs/Gold_Holiday_Calendar_2027.pdf" target="_blank" rel="noopener noreferrer">OFFICIAL 2027 LBMA / ICE GOLD CALENDAR ↗</a>
+   <a href="https://www.oanda.com/uk-en/trading/holiday-trading-hours/" target="_blank" rel="noopener noreferrer">OANDA HOLIDAY TRADING HOURS ↗</a>
+   <a href="https://www.oanda.com/uk-en/trading/hours-of-operation/" target="_blank" rel="noopener noreferrer">OANDA NORMAL TRADING HOURS ↗</a>
+  </div>
+  <div class="holiday-foot">Sources: ICE / LBMA 2027 Gold Price Holiday Calendar · OANDA holiday notices. Verify OANDA's dated schedule for the exact XAUUSD session.</div>
  </section>
  <section class="section present" id="present">
   <div class="section-head"><div><div class="section-index">01 <i></i> THE PRESENT</div><h1>WHY IS GOLD <span id="moving-word">MOVING?</span></h1></div><div class="live-stamp"><span class="pulse"></span><span id="updated">CONNECTING TO LIVE DATA</span></div></div>
