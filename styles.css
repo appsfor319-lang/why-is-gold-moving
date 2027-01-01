@@ -270,3 +270,31 @@ body.mood-uncertain .section,body.mood-uncertain .scenario-section{box-shadow:0 
 .market-hours-links a:hover{color:#fff0c4;text-decoration:underline}
 .market-hours-foot{margin-top:10px;color:#8f7d70;font:8px 'DM Mono';letter-spacing:.035em}
 @media(max-width:650px){.market-hours{padding:17px 14px}.market-hours-head{flex-direction:column}.market-hours-main{grid-template-columns:1fr;gap:10px}.market-hours-times strong{font-size:42px}.market-hours-links{flex-direction:column;gap:11px}}
+
+/* 2027 gold holiday calendar — positioned directly under the OANDA session header. */
+.holiday-calendar{position:relative;margin:0 0 25px;padding:clamp(18px,3vw,27px);background:linear-gradient(115deg,#150b0a 0%,#0c0808 62%,#180b09 100%);border:1px solid #51211e;box-shadow:0 16px 38px #0008;overflow:hidden}
+.holiday-calendar:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 76%,#a8322e12 76.1%,transparent 76.4%)}
+.holiday-calendar>*{position:relative;z-index:1}
+.holiday-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:16px}
+.holiday-kicker{font:9px 'DM Mono';letter-spacing:.14em;color:#e06b5b}
+.holiday-head h2{font:800 clamp(32px,4.5vw,48px)/.98 'Barlow Condensed';color:#eee5d8;margin:6px 0}
+.holiday-head p{max-width:760px;margin:6px 0 0;color:#c7b8aa;font:13px/1.75 Inter,Arial,sans-serif}
+.holiday-year{font:800 40px/.85 'Barlow Condensed';color:#d7ad50;text-align:right}
+.holiday-year small{font:9px 'DM Mono';letter-spacing:.16em}
+.holiday-table-wrap{overflow-x:auto;border-top:1px solid #51211e;border-bottom:1px solid #51211e}
+.holiday-table{width:100%;border-collapse:collapse;min-width:520px;text-align:left}
+.holiday-table th{padding:11px 10px;color:#c4a66c;font:9px 'DM Mono';letter-spacing:.1em;border-bottom:1px solid #4a211c}
+.holiday-table td{padding:10px;color:#e2d6ca;font:12px Inter,Arial,sans-serif;border-bottom:1px solid #281714}
+.holiday-table tbody tr:last-child td{border-bottom:0}
+.holiday-table td:first-child{font:600 11px 'DM Mono';color:#e8c879;white-space:nowrap}
+.holiday-table td:nth-child(2){font:9px 'DM Mono';color:#a99584}
+.holiday-status{display:inline-block;padding:5px 7px;font:8px 'DM Mono';letter-spacing:.05em;white-space:nowrap}
+.holiday-status.closed{color:#f19a8f;border:1px solid #71332c;background:#230d0c}
+.holiday-status.partial{color:#e5c77f;border:1px solid #70562c;background:#20190c}
+.holiday-note{margin:14px 0 0;padding:11px 13px;border-left:2px solid #d7ad50;background:#171109;color:#d5c5b4;font:11px/1.7 Inter,Arial,sans-serif}
+.holiday-note strong{color:#e4c77e}
+.holiday-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:14px}
+.holiday-links a{color:#e2bd6b;text-decoration:none;font:9px 'DM Mono';letter-spacing:.04em}
+.holiday-links a:hover{color:#fff0c4;text-decoration:underline}
+.holiday-foot{margin-top:10px;color:#8f7d70;font:8px 'DM Mono';line-height:1.6}
+@media(max-width:650px){.holiday-calendar{padding:17px 13px}.holiday-head{gap:8px}.holiday-head p{font-size:12px}.holiday-year{font-size:34px}.holiday-links{flex-direction:column;gap:11px}}
