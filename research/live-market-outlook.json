@@ -2,7 +2,7 @@
   "source": "Automated multi-source market snapshot",
   "snapshot_type": "live_heuristic",
   "snapshot_date": "2027-01-01",
-  "updated_at": "2027-01-01T16:09:06.989Z",
+  "updated_at": "2027-01-01T22:21:16.686Z",
   "live": true,
   "engine": "XAUS gold spot + cross-market Yahoo data + headline keyword heuristic",
   "caveat": "Automated quote snapshot, not calibrated prediction or verified analyst consensus. Each market input includes its own timestamp and freshness; stale or timestamp-unverified inputs are excluded from the heuristic. Headline links are Google News RSS redirects, not verified original article URLs; publisher labels are feed attribution. Check timestamps and broker price before decisions.",
@@ -90,9 +90,9 @@
       "detail": "Excluded: stale or timestamp-unverified nominal yield"
     },
     {
-      "bias": "negative",
+      "bias": "positive",
       "title": "Headline tone",
-      "detail": "1 positive / 2 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
+      "detail": "2 positive / 1 negative keyword hits from 20 headlines · headline sentiment is not causal evidence"
     }
   ],
   "analyst_consensus": {
@@ -108,8 +108,8 @@
       "high_5d": 4097.2,
       "low_5d": 3879.3,
       "source": "XAUS spot API",
-      "as_of": "2027-01-01T16:09:01.469Z",
-      "age_seconds": 6,
+      "as_of": "2027-01-01T22:21:02.397Z",
+      "age_seconds": 14,
       "freshness": "fresh"
     },
     "dxy": {
@@ -117,7 +117,7 @@
       "change_5d_pct": null,
       "source": "Yahoo Finance",
       "as_of": "2026-12-31T23:00:00.000Z",
-      "age_seconds": 61747,
+      "age_seconds": 84077,
       "freshness": "stale"
     },
     "silver": null,
@@ -126,23 +126,119 @@
       "change_5d_points": null,
       "source": "Yahoo Finance",
       "as_of": "2026-12-31T19:20:00.000Z",
-      "age_seconds": 74947,
+      "age_seconds": 97277,
       "freshness": "stale"
     },
     "oil": null,
     "real_yield_10y": null,
     "headline_sentiment": {
-      "positive": 1,
-      "negative": 2,
-      "net": -1
+      "positive": 2,
+      "negative": 1,
+      "net": 1
     },
     "headlines": [
+      {
+        "title": "Gold rises Rs1,600/tola on the first day of 2027 - The Express Tribune",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRGMzTUtic3RrX2RWbVZXWFF4R1daWDMtd1pBOHAyaTFJcTVlQ3ZvTldJdUFSRnl3Ym1lcFdSak9jMVVhRm40VGwtSm5rdzR1ektQSE9IVW5fQ1lwOG84MVFtb18xNjd3Ymd6NnozeE55RE8yc2tyR3h2ektxNzh4SVhtQTlJeGM0WlpN0gGTAUFVX3lxTE9uMDNwVV9GeUdwTWx2VVpPRUlQeU0yVGpZNHpRaEh2Tk5QY3JlUkdReDBqS1VvTEpHWGtuaC12eEcwcXkxbnFmNzJVSngxd05ITVZ5c0QxVEYzUFFZd2NGTldOT0ZNdTM2QVN2cUE4enZPOUt4MGktWGlWbmM2dlZFSlpqUUFlekRZbzB1NG4yV3RwRQ?oc=5",
+        "published_at": "Fri, 01 Jan 2027 22:07:30 GMT",
+        "source": "The Express Tribune",
+        "publisher_home": "https://tribune.com.pk",
+        "summary": ""
+      },
+      {
+        "title": "Gold Just Had Its Worst Year Since 2013. Last Time, It Kept Falling for 2 More Years - The Globe and Mail",
+        "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQLU9DVGJ0bThTM0Z2X09kMXNUekVWeTA2NEZrYUIzTmpQVXJ2dEcwbGlCY1lDZ0FHd3ZtVWgxRGJlNlo5b0szTjVHTjdhMkZOb0wyRWNjMUNFOHBLNW1fSWhhaWxoVFdMSDk3VDVhNXJVcTN3YWpIS3FDYjUxcHg2MTlzWUJaYkYxVERnMGhDUmlQcGd2WDlYQk9yUk5hRUhaMmVpVVFvZWROc05Md3FYVF9JRklodGRHaEs2alVQVmdhb0Z1N01UenFaRUt0NHI1RXp6Rlh0NU0tX1pmZ2VoelVnWDVwNFgtbEVibldiVjNUc05UcFl4YmliYw?oc=5",
+        "published_at": "Fri, 01 Jan 2027 21:04:49 GMT",
+        "source": "The Globe and Mail",
+        "publisher_home": "https://www.theglobeandmail.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Had a Terrible 2026. Can It Rebound in the New Year? - The Globe and Mail",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOalF4WkVVajZRVkVfWUVNX2dzT3UyUW1rbnA5a1VyLWw0Q1Q0SjI4MWhBX0FPbjVKX2FUb2laWjExbEstRUtRTGc5eXhRN2JmWFY2bHpfOTZBY0RZVjJndFlObHNfTzZ6T1pSb3lPeFFfMmRHLTRacVVtRFF1SXVrb3NSYmNCdUdxeklyd0o4NGhURm54RUJvNDJSalF2UmxZVVdVQkxQWld1OFRxY0RoeVhYT1Z4ZXF6QkQ0VUlvQ3ZHcDAyWHh2bERKckUwQUM2ZlQtSHlkbkh0Zw?oc=5",
+        "published_at": "Fri, 01 Jan 2027 19:42:13 GMT",
+        "source": "The Globe and Mail",
+        "publisher_home": "https://www.theglobeandmail.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold forecast: XAU/USD undermined by US dollar strength - www.stonex.com",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSEpmV3pXUVlqNWs5emNiOERGX3NLalhkLUhnS0NNZVBOUDY4b25JaTc1OC1rUmxMRkNkUThRUTBhOXV4SjJyOExDeXRscm5DcG0wb1dEOGplejBGMWFrd2xROFdaa2d5Sm1FNDlybkFQTTNINHowYXBGdXIyUnM2T1IwWlBMQ28weHNIbnNLQ2M0VEU0ZENIVUF1YUFVSTlHOU1PSw?oc=5",
+        "published_at": "Fri, 01 Jan 2027 19:25:25 GMT",
+        "source": "www.stonex.com",
+        "publisher_home": "https://www.stonex.com",
+        "summary": ""
+      },
+      {
+        "title": "Commodity Trading: 2 Cent Spreads and Up to 10:1 Leverage - ThinkMarkets",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9aWEhVV2RHQVVSMmVndy1CTFAtWTI1c0pvSlVzVEtPMXFuV01scEMtdG9Tb3BDcjZsVDVEMGJFZEJGcHRya1pBVzNpZy1yMlBNWVZTXzFKajhRM3dmNERHMjVUNDlPTGlxNTg5Tw?oc=5",
+        "published_at": "Fri, 01 Jan 2027 19:16:38 GMT",
+        "source": "ThinkMarkets",
+        "publisher_home": "https://www.thinkmarkets.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Price Canada Today | Live Gold Price in CAD - Kitco",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBVMHM0YXN3UkRUdlVZXzdrUjJmSHh5eFZ6Q0pSOVhYV1pLU0VzSXNhWGRVREpJbm9uX3pvSkZsMDNVRmg4a3JPYXlTY2N3OEF5Wm00MA?oc=5",
+        "published_at": "Fri, 01 Jan 2027 19:00:04 GMT",
+        "source": "Kitco",
+        "publisher_home": "https://www.kitco.com",
+        "summary": ""
+      },
+      {
+        "title": "What Happens to Gold and Silver Between the Fed’s Last Hike and Its First Cut? - GoldSilver",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oVUVYS1ZYZXpxbFhPYTBKM1Q0ZktvdzhvRURhUTg1eEI5TUlaenk4cm90TUlZLS03Rmd0RkExbmVxblFtR2N6dzNHQnpCRk1ucjlTWkluZFpaVS16c09ZeUhwcnFxelJfaFpJNEJkdV9PZ3dqaVE?oc=5",
+        "published_at": "Fri, 01 Jan 2027 17:20:07 GMT",
+        "source": "GoldSilver",
+        "publisher_home": "https://goldsilver.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Price Forecast — XAU/USD Rebounds to $3,578, $3,779 Target Opens Above $3,663 - TradingNEWS",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOElZUHE3V0t6WkZNOWxsNGUxMlNtQ2JGbU9hS2VSb1dhWTExZkpnNVRldzRycGx4Z1FNOVJFQW9sMVZYelY3RXp1RXViLVEwMGNGSENNcVhXN2lrZ0E2cHFwSUpXaHoyZXVIR21yYlI2YVQ1UlhtQ2xFSmtqVWs3YTdYSEV3R3VJNnRLQWI1OEVxcXVVQVk4SzhJcG54OFdXeTA5NjNjYVBRMWl4ZWc?oc=5",
+        "published_at": "Fri, 01 Jan 2027 17:18:58 GMT",
+        "source": "TradingNEWS",
+        "publisher_home": "https://www.tradingnews.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold edges lower as hawkish US Federal Reserve tone and strong dollar remain in focus - Traders Union",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQ2FuRkJvaUpvNWNyN2QxWjN2UHE1WlJLQXA5ampZNkdpdEhPUElPV1dzV2s2OGgyZ09URmYwOGMxSDltemQySUlSUXNjcmdRNDRUdXFxSzRaUXNlcnV4eWFOUDE4SjBId3dCYlExemJ1ODhTR1JoUlJEN2lMZkctNUhCMXlYRDJqWGZJaw?oc=5",
+        "published_at": "Fri, 01 Jan 2027 17:12:49 GMT",
+        "source": "Traders Union",
+        "publisher_home": "https://tradersunion.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Bears Have Had Four Months. Now Comes January - www.stonex.com",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbEZfRy10TzhCR1FfczFReW5aOFZhMDJGOE5NLXBfQnotSmVNZUVpZjBlZnd2QVlkckEzc1lkZVUxQXVPdnFuU3IxM0xxbllOcnl6ZlBSTUs1UlloUkpwak92aGszQmZGYXROdlBNV3lRZ2lfUm1jd28telZJdzJCdVBIQ1VfV2hyQWlUempjQVZITEdvSkM2WlJGbVlwQnJuU0p0UFFQSjRuXzlt?oc=5",
+        "published_at": "Fri, 01 Jan 2027 16:51:07 GMT",
+        "source": "www.stonex.com",
+        "publisher_home": "https://www.stonex.com",
+        "summary": ""
+      },
+      {
+        "title": "Interest Rates, the Dollar, and Fear Drive Gold Prices – Even Pros Can’t Forecast Them - Money Crashers",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE55OUd3N3dYUUxESjZTRmZZTDBzc3FTaEJUT0QyNzBKdG5GNmZ0bXNVY1NHSDlyNXp1X3N0Wmh1amtJbUZyV1BVOVBGZG9oZjBjQTUzRTFySWZMTDhFS3c?oc=5",
+        "published_at": "Fri, 01 Jan 2027 15:50:00 GMT",
+        "source": "Money Crashers",
+        "publisher_home": "https://www.moneycrashers.com",
+        "summary": ""
+      },
       {
         "title": "Gold fell 16% in 2026, and Wall Street sees near-term pressure but brighter prospects later - PrimeXBT",
         "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPN1FSemR4Zms1VVQ3eVpfQmp2WllweVpGWVJpRVpLRkRwWTJWU3ZUdkpadDh2SExJekJ2SUJZMWRlVTdKVnNuWUhQQUZFUzZmTW9WNWFNNDM0MVc0aVhKVWI1YzlYUXFtZnRfM2ZxUXhQdXZIMGdxZDVkUVFzMElScklKMFBaUF9YTVc5Y09jOGxFcHZIM2NOTlpqTUNBa29fYjdMMnAtanlJS2VENktjMHlMQzdRdw?oc=5",
         "published_at": "Fri, 01 Jan 2027 15:02:05 GMT",
         "source": "PrimeXBT",
         "publisher_home": "https://primexbt.com",
+        "summary": ""
+      },
+      {
+        "title": "Gold Faces Choppy Recovery in 2027 After Historic Pullback - FXLeaders",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSms3Qk5qcWtoOWJKc3QxUldKY0pQMzQyU1RsbE5zN1dodl92Z1Z5Z1VMejhyR2hxVEJNQWFDOTV2ZUxQdXA0MzhyTU1LVUtRTW16M3FtdnJRbWx0Ry1WVmZsQTZxSUVNV3NwUkFtZ3lJd2c0YjVwQ0t2Szd1bG1VRVMwNkt2WWoxWlhxT3ZwdEZzbW1IZFBEYVNreVRpSHZVOVRR?oc=5",
+        "published_at": "Fri, 01 Jan 2027 14:50:38 GMT",
+        "source": "FXLeaders",
+        "publisher_home": "https://www.fxleaders.com",
         "summary": ""
       },
       {
@@ -162,139 +258,43 @@
         "summary": ""
       },
       {
-        "title": "usdt-m cyber-security Perpetual Futures: cyber-security Market & Futures Trading - MEXC",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1CaE9GQmFpaG9XcWFBYlkydldQelFHMW5ZUzI4LU9ESGE4UHVzdi1jYXNQclZyZkdqTW1GbW1DaGhpZVRqZ1BKTVYxUXE4NzFqWmxONFZzQ0YxalF2TXQtZEFqRVNsQnAwUFE?oc=5",
-        "published_at": "Fri, 01 Jan 2027 12:11:38 GMT",
-        "source": "MEXC",
-        "publisher_home": "https://www.mexc.com",
+        "title": "Gold, Silver Prices Rise in 2027 Amid Renewed Buying - Rediff MoneyWiz",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZVh6UXpsQzQ5VEJXSlN3bmUxX2xlZXdhUi1mMmNsZ1dEUW5vaUY4bkpXczd4RzE1VWMxaXg2Wk9xajVNdnNtalBJeVgwZHRqZnY0bnJodG0wQzFHVjVTTWFmNXRwZ2V6V3FxVG9MeHZvcjJKQVJaS1FuQ094NVBxMXFrOVBPLXlORk5sTmVLZFNfSHlneTBBXzhCY1RTbzJBMzZ5a2FR0gGrAUFVX3lxTE5WYU1ZNUhRY2txZmVqSWZMWTVjM2NZOXMzeXkwOTJMUTFjU0hmNUlJeGVPeXVrd1FuakVEX21WWS1Xc3NTN2x2MDQ2TDNKVExFTWUtWmFiNjBJbFp2V1RvU3pVZElsRjlva2tyY25YQmx0Q1BYajNmRTlrbVJWS1ZISElRV3dDczAwWXg3aWIzLTdvSV9PcXRBZk1mQWJzV2lSaWw1LXRKS0ttQQ?oc=5",
+        "published_at": "Fri, 01 Jan 2027 13:39:07 GMT",
+        "source": "Rediff MoneyWiz",
+        "publisher_home": "https://money.rediff.com",
         "summary": ""
       },
       {
-        "title": "Peter Schiff Tells Bitcoin Holders to Stop Hoping but His Own Pick Fell Just as Far - BeInCrypto",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9jdW1Gb3NLRUhYaHRMckU4N0pKM1VwZG0zeUhyMWt5aFd3MXBOMTVyTmxSMzJGMUxvdFVnUVR0VlVQcndUbUx2S0QySk5keHAwSnpxQlhLcGZ3VnZMcDdMajN4dmYteV90?oc=5",
-        "published_at": "Fri, 01 Jan 2027 11:50:24 GMT",
-        "source": "BeInCrypto",
-        "publisher_home": "https://beincrypto.com",
-        "summary": ""
-      },
-      {
-        "title": "AUD/USD Outlook: Two Fed Hikes the Pass Mark to Deter Dollar Downside - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPN29Rb3V4cDgxY0ZYZXNkdDdUZkVXaVNaNWJteFJUd3pwcDUxajVTMUJvQ2RicDFtLURtc2tVX3BUcmw2a2hyOTdmSzc1enJfMTI2TUVKZzJzY2QwN0hRZ2dlRnl4ajZJTkVlSHBfejhiMGticzdGV0xvTENlTkVzODZxaFZNRU10eFh3RjNhVnNncWRCREw1Y0NibXMzWE5QMWhVczVJMjctQll4SlBiaDhR?oc=5",
-        "published_at": "Fri, 01 Jan 2027 11:38:48 GMT",
+        "title": "USD/JPY Analysis: Fed and Inflation Data Keep Pressure on the Yen - Forex.com",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ1FzZ0lCeXd4RnFfeDFOMFdQVUIzY2NySm4tT2VKQV9VSjFOLWNlNGswTkJGWTBnQU1TUkV4NHEyYlpmOUtYZEhZWmkzRS1yQ0ZqV1ZZRVRMT2cxbXRoaU94MHNLckV6LUFjMGswTkEtV0Y2TW9NZ1gxa1ZtX2pUSjJPTXBJR0VNTi1kcGNSS0NDd09ibGpYVlhvcG4yTTR4bEhZZUswVzM3QTNnMThfcA?oc=5",
+        "published_at": "Fri, 01 Jan 2027 13:37:36 GMT",
         "source": "Forex.com",
         "publisher_home": "https://www.forex.com",
         "summary": ""
       },
       {
-        "title": "EUR/USD and DXY Hit Opposite Momentum Extremes at Once - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVmVfeGR5XzhUeXBGWmFiUjVCNlVmZlF5a1dib3JhdnZIeXY5Sm9SeU8tTzAzeGxld3V2NTR6Z0FWaWc2VC14VDVjdklYenFzUTBZRWg1cFFxZ3hGa3JJTlRpZ1cteDJRcEtnSnlqYXU2T0tKQUpMc3BmM3R4aUZGY1Y2azJtYlRWaGtiUWppM3o1U1FxU0FOaU93X3pyQUwwUVJB?oc=5",
-        "published_at": "Fri, 01 Jan 2027 11:01:53 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
+        "title": "Gold Rate 2027 in India: New Year Begins After a Volatile 2026; Will Gold Prices Recover or Fall Further? - theopenpress.in",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONGxVTF9tekhyYTd2cHVDSTVoV1ZJZ0tCLVFkN2kzMHRXSkozQjlMNUpWR3IxRGQySzlQRFFUMzZJcmNnUFJHUjJiTndhSEJJZFUza3M5YW9TV0FGa2tqMVpPZXNjQVZzYWpmblZyMXFmSjJsbjQxT3FFVmNtR2N6RVZR?oc=5",
+        "published_at": "Fri, 01 Jan 2027 13:09:00 GMT",
+        "source": "theopenpress.in",
+        "publisher_home": "https://theopenpress.in",
         "summary": ""
       },
       {
-        "title": "The lure of gold returns, silver bounces in tandem - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE05d3JmUUxQVExfUUhmQVRLblo0VE5JaUV2em5sNkVMd04wOUhqQVNQdXBpNnQyQkdRMllqZS1mRExlMG9pa25NMGJDb2p4UVQ2Q0pOUlJaRDByVm1KQS1XNk80U1pENjBnNUw0THg1cGlwc0FsVXZsLWMxVQ?oc=5",
-        "published_at": "Fri, 01 Jan 2027 10:56:19 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
+        "title": "Real World Assets (RWA): Top Tokenized Assets by Market Cap - Coingecko",
+        "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9ydkViTHdfSkhRYkJuWEJqcXlzdjl2MjNoZ0M3WnF0WU9WRGZrVENuY2FkSU5fZERvbGVoNVpvQ183RWE1aFdR?oc=5",
+        "published_at": "Fri, 01 Jan 2027 13:06:25 GMT",
+        "source": "Coingecko",
+        "publisher_home": "https://www.coingecko.com",
         "summary": ""
       },
       {
-        "title": "2027 metals outlook ties gold to real yields and copper to physical capacity - PrimeXBT",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSzliaGJWWVNkZEFQejlXX0RPUU5GRkNGeGF5QXlOMjdQNE1QSUwwNTZKMXJxWUktQjB4MzlWUWpla1I3elc1Q0tzWTFLWGdZQ2FoY3ZUeEYzX24ycC1QS3lVbjlHdmxXb2hUSmZWVjJlVzZLNS1lVktJZ3ctVExJdVY5ZkswdVNvQUZyQ1FTcHY3VmRKbGU0emFjRENleENTaUI4YQ?oc=5",
-        "published_at": "Fri, 01 Jan 2027 10:02:48 GMT",
-        "source": "PrimeXBT",
-        "publisher_home": "https://primexbt.com",
-        "summary": ""
-      },
-      {
-        "title": "Video A Bad Day for Equity Bulls Sees Gold Hold Support - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQYzd4UHpNWlVZV21taVowQXVHbjRoZWlYa3NLbEFtQ1pKdE9hc3pMMWZCRk84NnF5VDdhbVFrbzE5MlJOZ3RfZDRaSEdwSk52SVhPejVzTFN1MDdMZDdsZmhKVXVfeF9kc0Y3RnlkTHo2T2oyVVRaUGY0RVFHRU1BWld1Nkh2TjB1YkVWNDJyaUt1azNTYXhBd2YzRkc3RFpLbGVkSw?oc=5",
-        "published_at": "Fri, 01 Jan 2027 09:58:27 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Video US Indices Outpace Europe EURUSD steady ahead of ECB - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQk5hcGRqUmMtTW1ULTlTdjdCOG9iSVd1SG5ickpXdGZIVW9pODgzWFlsZkhlb0FRNm5mZld2eFltdUxfU0xIS0NYUV9yN0t3TnkzMzFReEpxd2QwR0Zqc2lsX05pU2JyT3MyVmZ0UzIwNzA3dXBPMmNHb0NqRDhvOGFZbC0taXdtVnZjdkZJUEp2UldRLWxZazJic0pRb0x4N2FVRGJnUmw?oc=5",
-        "published_at": "Fri, 01 Jan 2027 09:37:24 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "FOMC Minutes Preview: How Many Fed Members Back a January Hike? - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa1pLMDVqaGNnVG9DQ0xiOFhuWnJmbVdxVFdRREJ2R04ySnlyZ1FwYUx1UE1pb19XTmljQmxyaUItOUx1X3lzTXBNQTc2WWR4cW1Ed2JLdEtrMnNndWZpdVJJZDNpaEItdkZJUkpmQzlaSDJpclpMME9Jd2Exc3lqMnFQX2ZQQzk2OEVnMVlKdHVpYzlhcElXOXVuMXhOZVNHRmQ0elNQank?oc=5",
-        "published_at": "Fri, 01 Jan 2027 09:28:20 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold technical analysis: Consolidation near $3,571 support with mixed intraday momentum signals - Traders Union",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcHI3ajFuRm1Gd2QycUxYQm1nbUQybWFlRXBvQWgybk94NURYLVN6cDNyc0xRaEVUb3otREk3Q215TzVpN19XQnNSaWdMRGIwZU9zSm1lc1dyUU9yaDNCQVpLeWh2NEJldHlwNl9vMXhQelZ6eHBSNGl6WVNCcjdrU2ZVY1Nfck0?oc=5",
-        "published_at": "Fri, 01 Jan 2027 09:08:28 GMT",
-        "source": "Traders Union",
-        "publisher_home": "https://tradersunion.com",
-        "summary": ""
-      },
-      {
-        "title": "WTI Could Get Choppy at Its highs - Forex.com",
-        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTkZRYVRRNkxlUVk0aWFwVkRxRHhXSGZWZkt3bnBnSl9ibEJxVXVTekhGMURlTXJNOWVtRDduSVgxNUxKV181S3hHcnNSeFd1U1Fjc1ZWRnNuaVJMU1RFWFhQMmlvNm5rYTZURjlxX2E1QXZMSnc0ZEZEbS1FUm5UY2s1QQ?oc=5",
-        "published_at": "Fri, 01 Jan 2027 09:05:38 GMT",
-        "source": "Forex.com",
-        "publisher_home": "https://www.forex.com",
-        "summary": ""
-      },
-      {
-        "title": "physicsdolphin/nv-uefi-unlocker Tops GitHub Trending with NVIDIA GPU Unlocker - Blockchain News",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5vU3hWem1UNi1UengzeEtOSFpudnNXQ1lOZ2RjMGxib1VjVldJNjQ5b0Z4R3M2M3ZfRlpXeEkzYWloMDlWaVFGTkpPQ2hVTFVYeENNS0pzQU02OGN0bklUWHNNeGNhRWFfZVJxb3dR?oc=5",
-        "published_at": "Fri, 01 Jan 2027 08:50:00 GMT",
-        "source": "Blockchain News",
-        "publisher_home": "https://blockchain.news",
-        "summary": ""
-      },
-      {
-        "title": "Gold Spot (XAU) Price Prediction: Gold holds above $3,550 as bearish momentum meets heavy derivative positioning - Blockchain News",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW1jTzAyazY2bC1GQ2d0ZmVreVpqbVplaFlsVUFBWkpYUW5mdzN4aVJkWjdQTkg4ZE9BMkk5VEx6azdHaVlSV2dlZVlNNzZXNFVIZEo3MGJ5alV4ZEdKaG05VzgxVDRxdEVkUlFUWlJNUXFiVmIzb2UwN1N4WlNkRnF2YlBRSWxYbVdrY2pTQUYzZ3NMcnc?oc=5",
-        "published_at": "Fri, 01 Jan 2027 08:49:00 GMT",
-        "source": "Blockchain News",
-        "publisher_home": "https://blockchain.news",
-        "summary": ""
-      },
-      {
-        "title": "Gold Price Forecast 2027: $3,420 Decides Between $4,050 and $3,125 - FXLeaders",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNTVhd1pjbFFLLXkwT0plVFcwU2JWem0zNmJnNnZvZWpsV3J1MFhuN0prSG9YaGJSV19FVENDZHhJSWtaUjBOYjM5ajJNeGdqblJmemVzMHNCMjFiZ0tkbHhQY3l5VUdXN1FVa0JFRWRNaFd5emFnVk1ENG9TOW05dUp5ZXdCME9UZ2wxdmxRSnBXdw?oc=5",
-        "published_at": "Fri, 01 Jan 2027 07:00:18 GMT",
-        "source": "FXLeaders",
-        "publisher_home": "https://www.fxleaders.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold (XAU/USD) Price Forecast: Support Holds as Bearish Trend Persists - FXEmpire",
-        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZ1luQTRSdGJwRWdwc3hLLUc1djE0RlVrOGFOS0tLQ29MM2FLY1J1b0lVa1RsblhXU1BpX0F2NENQUmZjQ2xBZms4ZzFKOU1jVXhzTlBYX29VNDRyelpkMWNXaG9paUZSTkIwNVZRMlVsZHFsbmVlRXA5YU9RZUFJdUdORDV6SFBlZEN2Q2dFa21VWDkydS02ZTdjVzYzVlpvanh0V05VTTVrRXdfVkduZVNKTHlQcE1JS3c?oc=5",
-        "published_at": "Fri, 01 Jan 2027 06:11:00 GMT",
-        "source": "FXEmpire",
-        "publisher_home": "https://www.fxempire.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold 2027 outlook: can XAU/USD regain its shine? - www.stonex.com",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb2RrVnMyRHZXcU9Ud3Vhd2hucmZIa1U3SUJQYnB1Z3o2ZFhLWEp4UVctdXdZUFg1VHg2bXljbGI1WFpfYUJ3RERhZ2htMlBGS2lFcTRjNDF4LWxDblFudHJYVUdoM2Q2eV9ISW5iaVBJdElVWTVJTkNaX1BrQ2t0YXQwckhQcVB0WVBRUFFpNTQxcnhHZ3FaTlpR?oc=5",
-        "published_at": "Fri, 01 Jan 2027 05:59:41 GMT",
-        "source": "www.stonex.com",
-        "publisher_home": "https://www.stonex.com",
-        "summary": ""
-      },
-      {
-        "title": "Gold Rises On Low Level Buying But Records Biggest Annual Decline Since 2013 By Kedia Advisory - Investing.com India",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQX3c1TDZwbHZnX2pVOVYtVlpPWHRoR2FGQjlwOGxCRkhDeTFydExCbWd4alhta0RScWVZWTFQV1Y0Q2RSR3NEa3BzV0hZOFA0a0NuN0pVTXdEZjE1cFpkN3lmMGFCUDlKSFpuNWI0YWlrVFF6Z3ZPcGNyaE5lazVjUXVDN0ZVOE4xWXJzX3hydzdCemgxV3Z6SVNhbnVPeFYyY0tVajB1NnhKY2Q2Z253bzI5RVVrWVhKYUctNFJOTEpFOXhiMXpMOUcyWQ?oc=5",
-        "published_at": "Fri, 01 Jan 2027 04:23:36 GMT",
-        "source": "Investing.com India",
-        "publisher_home": "https://in.investing.com",
+        "title": "US yields surge in 2026 as the Fed/Markets gets it wrong - Forex Factory",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMmNXRUpLdGdjd0Y4RHdOY2Y2NE1NOGtfbUZfUW1acjk5SmlYVTVZcU5sb0l3QVRlUWNUcUFONWlQUUhIaUVkV0hkT1JSNDJacS1aZVFhcTJYQUR2U2RJUzRKM1B1TkEtanpZY3dnb3RXS2xieDAzYXFGcXZKcjVnV3B4VWlWS2g0Z1lz0gGQAUFVX3lxTE9FSGkxYlVZNU8xTENKZDhHT3YtYWR4bEVuWlFsSmpVMGp3ZUNtdldmLUQ3QThHQnBZZVdPLVdiY29vU0xja2VoQ1dCVzNIME1HUjQ3R3BFbHJuemR5VGhLak81SVZqZzU5QWg3MFV0OGFkRUNtV0EzZ3k3dkQ4TVZnazFkTmdMMzhOOF9taVN6Yg?oc=5",
+        "published_at": "Fri, 01 Jan 2027 12:16:00 GMT",
+        "source": "Forex Factory",
+        "publisher_home": "https://www.forexfactory.com",
         "summary": ""
       }
     ]
@@ -318,7 +318,6 @@
   ],
   "errors": [
     "silver quote failed (optional)",
-    "oil quote failed (optional)",
-    "News feed: RSS HTTP 429"
+    "oil quote failed (optional)"
   ]
 }
